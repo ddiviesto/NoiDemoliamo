@@ -11,6 +11,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import ChipFiltro from '../components/ChipFiltro'
 import { supabase } from '@/lib/supabase'
 import { useAggiornaLive } from '@/lib/aggiornaLive'
 import { useRouter } from 'next/navigation'
@@ -391,13 +392,6 @@ function pillolaStato(p: PraticaDemolitore, gruppo: GruppoPratica): { label: str
 // completate, casistica sotto il nome del cliente. Sotto la pillola di
 // stato NIENTE ragione sociale (07/08: era il nome del demolitore stesso)
 // I filtri rapidi sotto le tessere (gemelli di quelli del CRM admin)
-function ChipFiltro({ attivo, onClick, children }: { attivo: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={`px-3 py-1.5 rounded-full font-medium transition-all ${attivo ? 'bg-blue-600 text-white' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'}`}>
-      {children}
-    </button>
-  )
-}
 
 function RigaPratica({ p, aperta, onOpen }: { p: PraticaDemolitore; aperta: boolean; onOpen: () => void }) {
   const gruppo = gruppoDi(p)

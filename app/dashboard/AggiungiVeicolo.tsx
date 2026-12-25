@@ -48,8 +48,8 @@ function Scelta({ href, icona, titolo, sotto }: { href: string; icona: React.Rea
 function LeDueScelte() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <Scelta href="/inizia" icona={<IconaVeicolo tipo="autovettura" />} titolo="Voglio rottamarlo" sotto="Demolizione gratuita, anche il ritiro" />
-      <Scelta href="/vendi-auto" icona={CARTELLINO} titolo="Voglio venderlo o sapere quanto vale" sotto="Valutazione gratuita, senza impegno" />
+      <Scelta href="/inizia" icona={<IconaVeicolo tipo="autovettura" />} titolo="Voglio rottamarlo" sotto="Demolizione Gratuita, anche il ritiro" />
+      <Scelta href="/vendi-auto" icona={CARTELLINO} titolo="Voglio venderlo o sapere quanto vale" sotto="Valutazione Gratuita, senza impegno" />
     </div>
   )
 }

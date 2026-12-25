@@ -1,12 +1,14 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { useAggiornaLive } from '@/lib/aggiornaLive'
 import { metaStato } from '@/lib/statiCrm'
 import { ALIMENTAZIONI, nomeAlimentazione } from '@/types/pratica'
 import AdminSidebar from './_components/AdminSidebar'
+import ChipFiltro from '../components/ChipFiltro'
+import PannelloDestra from './_components/PannelloDestra'
 import { SezTendinaMod, PillCondizioni, NotaClienteVeicolo, FERMO_LABEL, etichettaTarghe, etichettaCambio, indirizzoRitiroCompleto } from './_components/PezziTendina'
 // Card vere del dettaglio, aperte IN LINEA dentro la tendina (26/07)
 import DocumentiApprovazione, { nomeAdmin } from './pratiche/[id]/DocumentiApprovazione'
@@ -1499,23 +1501,6 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
   const [errore, setErrore] = useState<string | null>(null)
   const [confermaRimuovi, setConfermaRimuovi] = useState(false)
   const [rimuovendo, setRimuovendo] = useState(false)
-  // ⭐ Chiusura CON animazione (scivola via verso destra), poi si smonta
-  const [chiudendo, setChiudendo] = useState(false)
-  function chiudi() {
-    if (chiudendo) return
-    setChiudendo(true)
-    setTimeout(onChiudi, 240)
-  }
-  // Riclic sulla pillola mentre è aperto → chiusura animata
-  const segnaleGestito = useRef(chiudiSegnale ?? 0)
-  useEffect(() => {
-    if (chiudiSegnale != null && chiudiSegnale > segnaleGestito.current) {
-      segnaleGestito.current = chiudiSegnale
-      chiudi()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chiudiSegnale])
-
   async function caricaClassifica() {
     setVista('classifica')
     setCaricando(true)
@@ -1551,16 +1536,6 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
   // All'apertura del pannello la classifica si carica da sola
   useEffect(() => {
     if (!assegnata && puoAssegnare) caricaClassifica()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  // Col pannello aperto la pagina dietro non scorre; Esc chiude (come il visore)
-  useEffect(() => {
-    const prima = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const suTasto = (e: KeyboardEvent) => { if (e.key === 'Escape') chiudi() }
-    window.addEventListener('keydown', suTasto)
-    return () => { document.body.style.overflow = prima; window.removeEventListener('keydown', suTasto) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -1638,24 +1613,17 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
     )
   }
 
+  // ⭐ 20/11: il guscio (scivola da destra, testata azzurra, clic fuori, × ed
+  // Esc) è il pezzo condiviso PannelloDestra, lo stesso della "Proposta"
+  // nelle valutazioni. Qui dentro resta solo la classifica.
   return (
-    <div className="fixed inset-0 z-50" onClick={chiudi}>
-      {/* ⭐ Entra scivolando DA DESTRA e esce riscivolando VERSO DESTRA
-          (richiesta Davide): animazione al montaggio + transizione in uscita */}
-      <style>{'@keyframes assegna-drawer{from{transform:translateX(105%)}to{transform:none}}'}</style>
-      <div
-        className="absolute top-0 right-0 bottom-0 bg-white flex flex-col overflow-hidden"
-        style={{ width: 'min(470px, calc(100vw - 230px))', borderLeft: '1.5px solid #E5E7EB', boxShadow: '-18px 0 44px rgba(15,23,42,0.22)', animation: 'assegna-drawer .24s ease', transition: 'transform .24s ease', transform: chiudendo ? 'translateX(105%)' : undefined }}
-        onClick={e => e.stopPropagation()}
-      >
-        {/* Testata azzurra gemella del visore */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', borderBottom: '1px solid #DBEAFE', background: '#EFF6FF', flexShrink: 0 }}>
-          <span style={{ width: 34, height: 34, borderRadius: 9, background: '#DBEAFE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, color: '#2563EB' }}>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14" /><path d="M10 21v-6h4v6" /></svg>
-          </span>
-          <span style={{ minWidth: 0 }}>
-            <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#1D4ED8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>Assegnazione{pratica.targa ? ` · ${pratica.targa}` : ''}</span>
-            <span style={{ display: 'block', fontSize: 11, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+    <PannelloDestra
+      onChiudi={onChiudi}
+      chiudiSegnale={chiudiSegnale}
+      icona={<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14" /><path d="M10 21v-6h4v6" /></svg>}
+      titolo={`Assegnazione${pratica.targa ? ` · ${pratica.targa}` : ''}`}
+      sotto={
+            <>
               {/* ⭐ 07/08 (mockup A): DOVE si trova il mezzo, prima di tutto —
                   i km dei candidati si leggono con la partenza sotto gli occhi */}
               {(() => {
@@ -1668,13 +1636,9 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
                 : candidati.length > 0 ? `${candidati.length} ${candidati.length === 1 ? 'demolitore copre' : 'demolitori coprono'} la zona`
                 : vista === 'classifica' ? 'Nessun demolitore copre la zona'
                 : 'Scegli il demolitore'}
-            </span>
-          </span>
-          <span style={{ flex: 1 }} />
-          <button onClick={chiudi} aria-label="Chiudi" className="text-gray-400 hover:text-gray-700" style={{ fontSize: 21, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, lineHeight: 1 }}>×</button>
-        </div>
-
-        <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', padding: '12px 14px' }}>
+            </>
+      }
+    >
       {/* ⭐ 28/07 (richiesta Davide): via "Scegli tu" — è superfluo, per
           assegnare a mano basta cliccare Assegna nella lista qui sotto */}
       {puoAssegnare && !assegnata && (
@@ -1744,18 +1708,9 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
           </div>
         )
       )}
-        </div>
-      </div>
-    </div>
+    </PannelloDestra>
   )
 }
 
 
 
-function ChipFiltro({ attivo, onClick, children }: { attivo: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={`px-3 py-1.5 rounded-full font-medium transition-all ${attivo ? 'bg-blue-600 text-white' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'}`}>
-      {children}
-    </button>
-  )
-}

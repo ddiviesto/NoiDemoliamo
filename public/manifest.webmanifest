@@ -1,7 +1,7 @@
 {
   "name": "NoiDemoliamo",
   "short_name": "NoiDemoliamo",
-  "description": "Demolizione auto gratuita: segui la pratica, carica i documenti, ricevi gli aggiornamenti.",
+  "description": "Demolizione Auto Gratuita: segui la pratica, carica i documenti, ricevi gli aggiornamenti.",
   "lang": "it",
   "id": "/dashboard?da=app",
   "start_url": "/dashboard?da=app",

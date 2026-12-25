@@ -79,6 +79,19 @@ export function NotaClienteVeicolo({ testo }: { testo: string | null | undefined
   )
 }
 
+/** ⭐ 23/11: la RIGA delle schede (etichetta a sinistra, valore a destra, filo
+ *  sotto) per le schede fatte a mano, con le stesse misure di SezTendinaMod:
+ *  la usa la scheda "Proposta" delle valutazioni. `alta` = la riga che ospita
+ *  una pillola o un campo. */
+export function RigaScheda({ k, children, alta, forte, titolo }: { k: React.ReactNode; children: React.ReactNode; alta?: boolean; forte?: boolean; titolo?: string }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: alta ? 35 : 27, borderBottom: '1px solid #F5F7FA', fontSize: 11.5, flexShrink: 0 }}>
+      <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{k}</span>
+      <span title={titolo} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6, minWidth: 0, color: forte ? '#111827' : '#6B7280', fontWeight: forte ? 700 : 400, fontSize: forte ? 12.5 : 11.5, fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>{children}</span>
+    </div>
+  )
+}
+
 // La scheda a righe con la matita (modifica sul posto, 27/07)
 export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore, onMatita, onAnnulla, onSalva, righe, extra, avviso, soloLettura }: {
   titolo: string

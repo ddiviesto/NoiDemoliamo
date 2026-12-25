@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup - La forma della Proposta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ECEDF1;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0F1B33}
+.nota{background:#0F1B33;color:#fff;padding:12px 22px;font-size:13px;line-height:1.55}.nota b{color:#93C5FD}
+.pag{max-width:1560px;margin:0 auto;padding:22px 22px 70px}
+h1{font-size:18px;margin:34px 0 4px}h1 small{font-weight:500;color:#5B6779;font-size:13px;margin-left:8px}
+h2{font-size:15px;margin:26px 0 4px;display:flex;align-items:center;gap:10px}h2 .l{background:#2563EB;color:#fff;border-radius:8px;min-width:28px;height:28px;padding:0 6px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2 .cons{background:#DCF3E4;color:#1F7A43;font-size:10.5px;border-radius:999px;padding:3px 10px}
+h2 .ora{background:#E8ECF3;color:#5B6779;font-size:10.5px;border-radius:999px;padding:3px 10px}
+.sp{font-size:13px;color:#3E4C63;line-height:1.6;margin:0 0 12px;max-width:1000px}
+/* la pagina dell'admin, in piccolo */
+.scena{position:relative;display:flex;border-radius:14px;overflow:hidden;background:#ECEEF2;border:1px solid #D5DAE3;box-shadow:0 6px 20px rgba(15,23,42,.10)}
+.lato{width:150px;flex-shrink:0;background:linear-gradient(180deg,#2563EB,#3B82F6);color:#fff;padding:14px 10px;font-size:12px}
+.lato b{display:block;font-size:14px;margin-bottom:22px}.lato span{display:block;padding:8px 10px;border-radius:9px;margin-bottom:4px;opacity:.9}.lato .on{background:rgba(255,255,255,.22);font-weight:700;opacity:1}
+.centro{flex:1;min-width:0}
+.barra{background:#EFF6FF;border-bottom:1px solid #DBEAFE;padding:11px 18px}.barra b{font-size:15px;display:block}.barra small{font-size:11px;color:#6B7280}
+.corpo{padding:16px 18px 20px}
+.tes{display:flex;gap:8px;margin-bottom:12px}.tes div{width:150px;height:70px;background:#fff;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.07)}.tes div b{display:block;font-size:16px;color:#1D4ED8}
+.tela{border:2px solid #2563EB;border-radius:16px;background:#F7F8FB;box-shadow:0 4px 16px rgba(37,99,235,.16)}
+.testa{background:#EFF6FF;padding:13px 16px;display:flex;align-items:center;gap:14px;border-radius:13px 13px 0 0}
+.ico{width:46px;height:46px;border-radius:12px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.z{min-width:0}.z b{display:block;font-size:15px;color:#111827}.z small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px}.z2 b{font-size:13.5px}
+.pst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:#fff;color:#1D4ED8;border:1px solid #93C5FD}
+.met{flex-shrink:0;width:96px;text-align:center;background:#F3F5F9;border-radius:10px;padding:6px 8px}.met b{display:block;font-size:14px;color:#374151}.met small{font-size:10px;font-weight:600;text-transform:uppercase;color:#6B7280}
+.azioni{background:#EFF6FF;padding:0 16px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pa{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #BFDBFE;color:#1D4ED8;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pa.on{background:#DBEAFE}.pa .c{background:#EFF6FF;border-radius:999px;font-size:10px;padding:1px 7px}
+.schede{padding:14px 14px 16px;display:flex;gap:10px;align-items:stretch}
+.sch{flex:1;min-width:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 13px;min-height:260px}
+.sch h4{margin:0 0 8px;font-size:12px;display:flex;align-items:center;gap:7px}.sch h4:before{content:"";width:3px;height:13px;background:#2563eb;border-radius:2px}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px solid #F1F3F6}.r b{font-weight:600}.r span{color:#4B5563;text-align:right}
+.voce{display:flex;gap:10px;align-items:center;font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;margin-bottom:12px}.voce i{font-style:normal;background:#EEF1F5;color:#5B6779;border-radius:999px;padding:3px 10px;font-size:11px;text-transform:none}
+.campo{border:1.5px solid #E5E7EB;border-radius:999px;padding:8px 14px;font-size:12px;color:#9AA3B2}
+.riga2{margin-top:10px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 16px;font-size:14px;font-weight:700;color:#111827}
+/* il contenuto della proposta */
+.et{font-size:10.5px;font-weight:700;color:#5B6779;text-transform:uppercase;margin:12px 0 5px}
+.pre{display:flex;gap:6px;flex-wrap:wrap}.pre span{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1.5px solid #E5E7EB;color:#1F2937;background:#fff}.pre .on{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+.area{margin-top:6px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;padding:8px 10px;font-size:12.5px;line-height:1.55;color:#111827}
+.inv{display:inline-block;background:#2563EB;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:8px 16px;margin-top:12px}
+.vede{border:1.5px dashed #BFDBFE;border-radius:10px;background:#F8FAFF;padding:10px 12px}.vede .pt{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1D4ED8}.vede .pc{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:1px}.vede .ps{font-size:11.5px;color:#374151;margin-top:4px;line-height:1.5}.vede .pm{font-size:11.5px;color:#6B7280;margin-top:6px;line-height:1.5}
+/* i due bottoni in alto: tre modi */
+.b1{display:grid;grid-template-columns:1fr 1fr;gap:8px}.b1 div{border:1.5px solid #E5E7EB;border-radius:10px;padding:10px;font-size:12px;font-weight:700;background:#fff;color:#1F2937}.b1 .on{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+.b2{display:flex;gap:6px}.b2 div{font-size:12px;font-weight:600;border-radius:999px;padding:7px 14px;background:#fff;border:1px solid #E5E7EB;color:#6B7280}.b2 .on{background:#2563EB;border-color:#2563EB;color:#fff}
+.b3{display:flex;background:#EEF1F5;border-radius:999px;padding:3px}.b3 div{flex:1;text-align:center;font-size:12px;font-weight:700;border-radius:999px;padding:7px 10px;color:#5B6779}.b3 .on{background:#fff;color:#1D4ED8;box-shadow:0 1px 3px rgba(16,24,40,.14)}
+/* la testata azzurra del pannello */
+.tp{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #DBEAFE;background:#EFF6FF}
+.tp .q{width:34px;height:34px;border-radius:9px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#2563EB}
+.tp b{display:block;font-size:13px;color:#1D4ED8}.tp small{display:block;font-size:11px;color:#4B5563;margin-top:1px}.tp .x{margin-left:auto;font-size:21px;color:#9AA3B2;line-height:1}
+.dentro{padding:12px 14px 16px}
+/* A: pannello a tutta altezza */
+.pann{position:absolute;top:0;right:0;bottom:0;width:440px;background:#fff;border-left:1.5px solid #E5E7EB;box-shadow:-18px 0 44px rgba(15,23,42,.22)}
+/* B: finestra alta quanto serve */
+.fine{position:absolute;top:14px;right:14px;width:430px;background:#fff;border:1.5px solid #E5E7EB;border-radius:16px;box-shadow:0 14px 40px rgba(15,23,42,.24);overflow:hidden}
+/* C: nuvoletta sotto la pillola */
+.nuv{position:absolute;top:calc(100% + 8px);left:0;width:430px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.20);padding:13px 14px 16px;z-index:6;white-space:normal;font-weight:400;color:#0F1B33}
+.nuv .tt{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:10px}.nuv .tt span{color:#9AA3B2;font-weight:400;font-size:18px;line-height:.8}
+.tre{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.prov{width:440px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.misura{font-size:12px;color:#5B6779;margin-top:8px}
+</style></head><body>
+<div class="nota"><b>LA FORMA DELLA PROPOSTA</b> · due domande separate. Prima: come sono fatti i due bottoni in alto (1, 2, 3). Seconda: quanto è grande la finestra (A, B, C). Mi rispondi con un numero e una lettera, per esempio "2B". I nomi nuovi "Proponi Demolizione Gratuita" e "Proponi una cifra" sono già nel sito.</div>
+<div class="pag" id="pag"></div>
+<script>
+const MSG=`Grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.`
+const aereo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`
+const auto=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`
+const B1=`<div class="b1"><div class="on">Proponi Demolizione Gratuita</div><div>Proponi una cifra</div></div>`
+const B2=`<div class="b2"><div class="on">Proponi Demolizione Gratuita</div><div>Proponi una cifra</div></div>`
+const B3=`<div class="b3"><div class="on">Proponi Demolizione Gratuita</div><div>Proponi una cifra</div></div>`
+const pronti=`<div class="et">Messaggio per il cliente</div><div class="pre"><span class="on">Voleva venderla</span><span>Voleva demolirla</span></div>`
+const vede=`<div class="et">Il cliente vedrà</div><div class="vede"><div class="pt">La nostra proposta</div><div class="pc">Demolizione gratuita</div><div class="ps">Ritiro a domicilio incluso, costi di rottamazione inclusi, spese PRA incluse. Consegna del Certificato di Rottamazione.</div><div class="pm">${MSG}</div></div>`
+const dentro=b=>`${b}${pronti}<div class="area">${MSG}</div>${vede}<span class="inv">Invia la proposta</span>`
+const testaPann=`<div class="tp"><span class="q">${aereo(16)}</span><span><b>Proposta al cliente · DDSSSD</b><small>aaa aaa · piooo</small></span><span class="x">×</span></div>`
+
+// ---------- prima domanda: i due bottoni ----------
+const prova=(b)=>`<div class="prov">${testaPann}<div class="dentro">${b}${pronti}<div class="area">${MSG.slice(0,170)}…</div></div></div>`
+const Q1=`<h1>Prima domanda: i due bottoni in alto <small>dimmi 1, 2 o 3</small></h1>
+<div class="tre">
+<div><h2><span class="l">1</span>Tessere <span class="ora">com'è ora</span></h2><p class="sp" style="max-width:440px">Due riquadri affiancati, quello scelto col bordo blu.</p>${prova(B1)}</div>
+<div><h2><span class="l">2</span>Pillole come i filtri <span class="cons">la consiglio</span></h2><p class="sp" style="max-width:440px">Le stesse di "Tutte · Chiuse" nella lista: quella scelta è blu piena. Si distinguono subito dai messaggi pronti sotto.</p>${prova(B2)}</div>
+<div><h2><span class="l">3</span>Un interruttore unico</h2><p class="sp" style="max-width:440px">Una barra sola divisa in due: la metà scelta è bianca, l'altra grigia. Dice "o l'una o l'altra".</p>${prova(B3)}</div>
+</div>`
+
+// ---------- seconda domanda: quanto è grande ----------
+const r=(k,v)=>`<div class="r"><b>${k}</b><span>${v}</span></div>`
+const sch=(t,righe)=>`<div class="sch"><h4>${t}</h4>${righe}</div>`
+const cinque=sch('Cronologia e Note',`<div class="voce"><span>19 nov<br>16:27</span><i>Richiesta valutazione</i></div><div class="campo">Scrivi una nota privata…</div>`)
+ +sch('Cliente',r('Nome','piooo')+r('Telefono','5555665')+r('CF','DDDDDDDDDDDDDDDD')+r('Email','3test@test.com'))
+ +sch('Casistiche',r('Casistica','Persona fisica')+r('Fermo Amministrativo','No')+r('Targhe','Presenti sul mezzo'))
+ +sch('Veicolo',r('Targa','DDSSSD')+r('Marca','aaa')+r('Modello','aaa')+r('Anno','111')+r('Km','1.111')+r('Cambio','Manuale'))
+ +sch('Dove si trova',r('Indirizzo','Viale Leonardo da Vinci, Trezzano sul Naviglio'))
+const pagina=(pillola,sopra,alt)=>`<div class="scena" style="min-height:${alt}px;${sopra.includes('class="nuv"')||pillola.includes('class="nuv"')?'overflow:visible':''}">
+<div class="lato"><b>NoiDemoliamo</b><span>Pratiche</span><span class="on">Valutazioni</span><span>Demolitori</span></div>
+<div class="centro"><div class="barra"><b>Valutazioni</b><small>2 totali · 1 da valutare</small></div><div class="corpo">
+<div class="tes"><div><b>1</b>Da valutare</div><div><b>0</b>Risposta inviata</div><div><b>1</b>Passata a demolizione</div><div><b>0</b>Rifiutata</div><div><b>0</b>Chiusa</div></div>
+<div class="tela"><div class="testa"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>DDSSSD · aaa aaa · 111 · 1.111 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>piooo</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst">Da valutare</span></div><div class="met"><b>0g</b><small>da valutare</small></div></div>
+<div class="azioni"><span class="pa">Documenti e Foto <span class="c">3</span></span>${pillola}</div><div class="schede">${cinque}</div></div>
+<div class="riga2">EEEEEE · fiat panda · 2008 · 25.000 km</div>
+</div></div>${sopra}</div>`
+const pill=`<span class="pa on">${aereo(13)} Proposta</span>`
+const A=`<h2><span class="l">A</span>Pannello a tutta altezza <span class="ora">com'è ora</span></h2>
+<p class="sp">Come Assegnazione nelle pratiche: prende tutta l'altezza dello schermo. Sotto il bottone "Invia" resta bianco vuoto, e copre le schede di destra dall'alto in basso.</p>
+${pagina(pill,`<div class="pann">${testaPann}<div class="dentro">${dentro(B1)}</div></div>`,860)}`
+const B=`<h2><span class="l">B</span>Finestra alta quanto serve <span class="cons">la consiglio</span></h2>
+<p class="sp">Stessa posizione a destra, ma è una finestra staccata dal bordo, con gli angoli tondi, che finisce dove finisce il contenuto: niente bianco vuoto. La pagina sotto resta viva: puoi scorrere e aprire le foto mentre scrivi. Si chiude con la × o con Esc.</p>
+${pagina(pill,`<div class="fine">${testaPann}<div class="dentro">${dentro(B1)}</div></div>`,860)}`
+const C=`<h2><span class="l">C</span>Nuvoletta sotto la pillola</h2>
+<p class="sp">Come Trattativa nelle pratiche: si apre attaccata alla pillola "Proposta", alta quanto serve. Resta vicino a dove hai cliccato, però copre Cronologia e Cliente invece delle schede di destra.</p>
+${pagina(`<span class="pa on">${aereo(13)} Proposta<div class="nuv"><div class="tt">Proposta al cliente <span>×</span></div>${dentro(B1)}</div></span>`,'',900)}`
+const Q2=`<h1>Seconda domanda: quanto è grande la finestra <small>dimmi A, B o C</small></h1><p class="sp">Dentro c'è sempre la stessa scheda che ti piace. Qui i bottoni in alto sono quelli di oggi, per cambiare una cosa alla volta.</p>`
+const quale={'#q1':Q1,'#a':A,'#b':B,'#c':C}[location.hash]
+document.getElementById('pag').innerHTML=quale||(Q1+Q2+A+B+C)
+if(quale)document.querySelector('.nota').style.display='none'
+</script></body></html>

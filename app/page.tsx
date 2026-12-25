@@ -21,9 +21,9 @@ import ScenaHome from './components/ScenaHome'
 import { SezioneInstalla } from './components/InstallaApp'
 
 export const metadata: Metadata = {
-  title: 'NoiDemoliamo - Demolizione auto gratuita in tutta Italia',
+  title: 'NoiDemoliamo - Demolizione Auto Gratuita in tutta Italia',
   description:
-    'Demolizione auto gratuita con ritiro a domicilio, certificato di rottamazione e radiazione PRA inclusi. Oppure vendila: valutazione gratuita e proposta senza impegno.',
+    'Demolizione Auto Gratuita con ritiro a domicilio, certificato di rottamazione e radiazione PRA inclusi. Oppure vendila: Valutazione Gratuita e proposta senza impegno.',
 }
 
 // ---------- una delle due porte ----------
@@ -48,6 +48,8 @@ function Porta({ href, esterno, forte, icona, titolo, pillola, testo, punti, bot
             borderRadius: 26, padding: 28, color: '#fff',
             background: 'linear-gradient(150deg, #1B2E6B 0%, #2563eb 100%)',
             boxShadow: '0 22px 58px rgba(37,99,235,0.34)',
+            // stesso bordo (invisibile) dell'altra porta: senza, il contenuto sta 1px più in alto
+            border: '1px solid transparent',
           }
         : {
             borderRadius: 26, padding: 28,
@@ -76,7 +78,10 @@ function Porta({ href, esterno, forte, icona, titolo, pillola, testo, punti, bot
       {/* ⭐ 07/11: se c'è una richiesta lasciata a metà, lo dice qui */}
       {meta === 'demolizione' || meta === 'valutazione' ? <RipresaBozza modulo={meta} chiaro={!!forte} /> : null}
 
-      <ul style={{ marginBottom: 22 }}>
+      {/* ⭐ 22/11 (Davide: "le frasi non sono allineate"): le spunte stanno in fondo,
+          appena sopra il bottone, così nelle due porte sono alla stessa altezza
+          anche se il testo sopra è lungo una riga in una e due nell'altra */}
+      <ul style={{ marginTop: 'auto', marginBottom: 22 }}>
         {punti.map((p) => (
           <li key={p} className="flex items-start gap-2.5" style={{ fontSize: 14, padding: '6px 0', color: forte ? '#E8EFFF' : '#374151' }}>
             <span style={{ marginTop: 3 }}><Spunta size={17} colore={forte ? '#8FE3B0' : '#1F7A43'} /></span>{p}
@@ -85,7 +90,7 @@ function Porta({ href, esterno, forte, icona, titolo, pillola, testo, punti, bot
       </ul>
 
       <div
-        className="mt-auto flex items-center justify-center"
+        className="flex items-center justify-center"
         style={forte
           ? { fontSize: 15, fontWeight: 700, padding: '16px 22px', borderRadius: 999, background: '#fff', color: '#1B2E6B' }
           : { fontSize: 15, fontWeight: 700, padding: '16px 22px', borderRadius: 999, background: 'linear-gradient(135deg, #2563eb, #4f46e5)', color: '#fff', boxShadow: '0 10px 24px rgba(37,99,235,0.3)' }}
@@ -181,7 +186,7 @@ export default function Home() {
               'Certificato di rottamazione e radiazione PRA',
               "Burocrazia gestita da Noi dall'inizio alla fine",
             ]}
-            bottone="Vai alla demolizione gratuita"
+            bottone="Vai alla Demolizione Gratuita"
             icona={<>
               <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" />
               <circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" />
@@ -191,14 +196,14 @@ export default function Home() {
             href="/vendi-auto"
             meta="valutazione"
             titolo="Voglio venderla o sapere quanto vale"
-            pillola="Valutazione gratuita"
-            testo="Usata o a fine vita: ci dici com'è e ti facciamo una proposta. La risposta la trovi nella tua area personale."
+            pillola="Valutazione Gratuita"
+            testo="Usata o a fine vita: ci dici com'è e ti facciamo una proposta."
             punti={[
-              'Se vale qualcosa, ti proponiamo una cifra',
-              'Nessun impegno: accetti o rifiuti quando vuoi',
-              'Se non conviene, la demoliamo gratis',
+              'Valutazione Gratuita senza impegno',
+              'Ricevi la tua proposta direttamente nella tua area personale',
+              'Valutiamo auto, furgoni e altri mezzi in tutta Italia',
             ]}
-            bottone="Chiedi la valutazione gratuita"
+            bottone="Chiedi la Valutazione Gratuita"
             icona={<>
               <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
               <path d="M7 7h.01" />

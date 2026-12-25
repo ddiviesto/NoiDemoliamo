@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup - Due pillole al posto di Proposta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#DDE0E7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F1B33}
+.nota{background:#0F1B33;color:#fff;padding:12px 22px;font-size:13px;line-height:1.55}.nota b{color:#93C5FD}
+.pag{padding:10px 22px 70px}
+h1{font-size:18px;margin:34px 0 4px}h1 small{font-weight:500;color:#5B6779;font-size:13px;margin-left:8px}
+h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:10px}h2 .l{background:#2563EB;color:#fff;border-radius:8px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2 .cons{background:#DCF3E4;color:#1F7A43;font-size:10.5px;border-radius:999px;padding:3px 10px}
+h3{font-size:13px;margin:0 0 8px;color:#3E4C63}
+.sp{font-size:13px;color:#3E4C63;line-height:1.6;margin:0 0 12px;max-width:1050px}
+.sp2{font-size:12.5px;color:#3E4C63;line-height:1.55;margin:0 0 10px;width:430px;min-height:58px}
+.tre{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+/* lo schermo di Davide, misure vere, rimpicciolito */
+.schermo{zoom:.78;width:1920px;position:relative;display:flex;background:#ECEEF2;border:1px solid #C9CFDA;box-shadow:0 8px 26px rgba(15,23,42,.16);overflow:hidden}
+.lato{width:210px;flex-shrink:0;background:linear-gradient(180deg,#2563EB,#3B82F6);color:#fff;padding:16px 10px}
+.lato .m{font-size:17px;font-weight:800;padding:0 6px}.lato .ad{font-size:9px;font-weight:700;letter-spacing:1px;padding:4px 6px 26px;opacity:.85}
+.lato span{display:block;padding:10px 14px;border-radius:10px;margin-bottom:4px;font-size:14px}.lato .on{background:rgba(255,255,255,.22);font-weight:700}
+.centro{flex:1;min-width:0}
+.barra{background:#EFF6FF;border-bottom:1px solid #DBEAFE;padding:12px 24px}.barra b{font-size:18px;display:block}.barra small{font-size:12px;color:#6B7280}
+.corpo{padding:24px 24px 30px}
+.eti{font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.tes{display:flex;gap:8px;margin-bottom:12px}.tes div{width:178px;height:94px;background:#fff;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.07)}.tes div b{display:block;font-size:20px;color:#1D4ED8}
+.chips{display:flex;gap:6px;margin-bottom:14px;font-size:12px}.chips span{padding:6px 12px;border-radius:999px;font-weight:500;background:#fff;color:#6B7280;border:1px solid #E5E7EB}.chips .on{background:#2563EB;color:#fff;border-color:#2563EB}
+.tela{position:relative;border:2px solid #2563EB;border-radius:16px;background:#F7F8FB;box-shadow:0 4px 16px rgba(37,99,235,.16);overflow:hidden}
+.testa{background:#EFF6FF;padding:13px 16px;display:flex;align-items:center;gap:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.z{min-width:0}.z b{display:block;font-size:15px;color:#111827}.z small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px}.z2 b{font-size:13.5px}
+.pst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:#fff;color:#1D4ED8;border:1px solid #93C5FD}
+.met{flex-shrink:0;width:96px;text-align:center;background:#F3F5F9;border-radius:10px;padding:6px 8px}.met b{display:block;font-size:14px;color:#374151}.met small{font-size:10px;font-weight:600;text-transform:uppercase;color:#6B7280}
+.azioni{background:#EFF6FF;padding:0 16px 12px;display:flex;gap:8px;align-items:center}
+.pa{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #BFDBFE;color:#1D4ED8;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pa.on{background:#DBEAFE}.pa .c{background:#EFF6FF;border-radius:999px;font-size:10px;padding:1px 7px}
+.sotto{display:flex;align-items:stretch}.sotto .sx{flex:1;min-width:0;display:flex;flex-direction:column}
+.schede{padding:14px 10px 16px 14px;display:flex;gap:10px;align-items:stretch;flex:1}
+.sch{flex:1;min-width:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 13px;min-height:340px}
+.sch h4,.tit{margin:0 0 8px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;color:#0F1B33}.sch h4:before,.tit:before{content:"";width:3px;height:13px;background:#2563eb;border-radius:2px}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #F5F7FA}.r b{font-weight:600}.r span{color:#6B7280;text-align:right;overflow-wrap:anywhere}
+.voce{display:flex;gap:10px;align-items:center;font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;margin-bottom:12px}.voce i{font-style:normal;background:#EEF1F5;color:#5B6779;border-radius:999px;padding:3px 10px;font-size:11px;text-transform:none}
+.campo{border:1.5px solid #E5E7EB;border-radius:999px;padding:8px 14px;font-size:12px;color:#9AA3B2}
+.riga2{margin-top:12px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:14px}
+/* ---- la proposta: una scheda della stessa famiglia delle altre ---- */
+.pp{width:360px;flex-shrink:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 14px 14px;display:flex;flex-direction:column}
+.pp.in{margin:14px 14px 16px 0}
+.pp .tit{margin-bottom:11px}.pp .tit .x{margin-left:auto;font-size:19px;color:#9AA3B2;line-height:.7;font-weight:400}
+.scelta{display:flex;gap:6px;font-size:12px}.scelta span{padding:6px 12px;border-radius:999px;font-weight:500;background:#fff;color:#6B7280;border:1px solid #E5E7EB}.scelta .on{background:#2563EB;color:#fff;border-color:#2563EB}
+.rigaMsg{display:flex;align-items:center;gap:6px;margin-top:13px}
+.rigaMsg span.p{font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 11px;border:1.5px solid #E5E7EB;color:#55637A;background:#fff}.rigaMsg span.p.on{border-color:#93C5FD;background:#EFF6FF;color:#1D4ED8}
+.mat{margin-left:auto;width:26px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#1D4ED8}
+.mat.ok{background:#EFF6FF}
+.msg{font-size:13px;line-height:1.62;color:#3E4C63;margin-top:10px}
+.titolo{font-size:16px;font-weight:700;color:#111827;margin-top:14px;letter-spacing:-.2px}
+.fissa{font-size:11.5px;color:#6B7280;line-height:1.5;margin-top:3px}
+.filo{height:1px;background:#EEF1F5;margin:12px 0 0}
+.nuv{margin-top:10px;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:4px 14px 14px 14px;padding:11px 13px;font-size:13px;line-height:1.62;color:#33415C}
+.nuv .da{display:block;font-size:11px;font-weight:700;color:#1D4ED8;margin-bottom:4px}
+.anche{font-size:11.5px;color:#6B7280;line-height:1.5;margin-top:12px;padding-top:10px;border-top:1px solid #EEF1F5}
+.fondo{margin-top:auto;padding-top:14px;text-align:center}
+.inv{display:inline-block;background:#2563EB;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:8px 20px}
+.area{margin-top:10px;border:1.5px solid #60A5FA;box-shadow:0 0 0 3px rgba(37,99,235,.10);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.62;color:#111827}
+.spunta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#3E4C63}
+.spunta i{width:16px;height:16px;border-radius:5px;background:#2563EB;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.imp{display:flex;align-items:baseline;gap:7px;margin-top:16px}.imp .c{width:130px;border:1.5px solid #60A5FA;box-shadow:0 0 0 3px rgba(37,99,235,.10);border-radius:10px;padding:6px 11px;font-size:20px;font-weight:700;color:#111827}.imp b{font-size:20px;font-weight:700;color:#111827}
+.lab{font-size:11.5px;font-weight:600;color:#55637A;margin:14px 0 5px}
+.righe{border:1.5px solid #E5E7EB;border-radius:10px;padding:8px 10px;font-size:13px;color:#9AA7BC;min-height:58px}
+.cf{display:inline-flex;align-items:center;gap:8px;border:1.5px solid #E2E8F0;border-radius:999px;background:#fff;padding:6px 14px 6px 16px}
+.cf b{font-size:15px;font-weight:700;color:#111827;min-width:54px}.cf i{font-style:normal;font-size:13px;color:#6B7280;font-weight:600}
+.cfr{display:flex;align-items:center;gap:10px;margin-top:2px}.cfr .et{font-size:11.5px;font-weight:600;color:#55637A}
+.msg b{color:#111827;font-weight:700}
+.info{font-size:12px;color:#1E3A8A;background:#EFF6FF;border:1.5px solid #DBEAFE;border-radius:10px;padding:8px 11px;line-height:1.55}
+.sec{display:inline-block;background:#fff;color:#1F2937;border:1.5px solid #E5E7EB;font-size:12px;font-weight:700;border-radius:999px;padding:7px 16px;margin:0 4px}
+.pp .rigaMsg.prima{margin-top:2px}
+.striscia{background:#EFF6FF;border:1px solid #DBEAFE;border-radius:12px;padding:12px 16px;display:inline-flex;gap:8px;align-items:center}
+.fila{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.verde{margin-left:2px}
+</style></head><body>
+<div class="nota"><b>DUE PILLOLE AL POSTO DI "PROPOSTA"</b> · ho capito così: nella fila in alto, al posto di "Proposta", ci sono "Proponi Demolizione Gratuita" e "Proponi una cifra". Ognuna apre la sua scheda, che prende il nome della pillola e non ha più le due pillole blu dentro. Guarda se è quello che intendevi.</div>
+<div class="pag" id="pag"></div>
+<script>
+const MSG=`Ciao Piooo, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.`
+const MSGC=`Ciao Piooo, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, possiamo proporti <b>300 €</b>. Se accetti, ritiriamo il veicolo a domicilio, dove si trova.`
+const aereo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`
+const icoDem=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg>`
+const icoCif=`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6.5a7 7 0 1 0 0 11"/><line x1="4" y1="10" x2="13" y2="10"/><line x1="4" y1="14" x2="13" y2="14"/></svg>`
+const verde=`<svg class="verde" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+const matita=`<span class="mat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>`
+const auto=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`
+const doc=`<span class="pa">Documenti e Foto <span class="c">3</span></span>`
+const pDem=on=>`<span class="pa ${on?'on':''}">${icoDem} Proponi Demolizione Gratuita</span>`
+const pCif=(on,nome)=>`<span class="pa ${on?'on':''}">${icoCif} ${nome||'Proponi una cifra'}</span>`
+const tit=t=>`<div class="tit">${t} <span class="x">×</span></div>`
+const pronti=`<div class="rigaMsg prima"><span class="p on">Vuole venderla</span><span class="p">Vuole demolire</span><span class="p">Altro</span>${matita}</div>`
+const invia=`<div class="fondo"><span class="inv">Invia la proposta</span></div>`
+const V={
+ CH:{az:doc+pDem()+pCif(),alt:700},
+ DEM:{az:doc+pDem(1)+pCif(),h:`${tit('Proponi Demolizione Gratuita')}${pronti}<div class="msg">${MSG}</div>${invia}`},
+ CIF:{az:doc+pDem()+pCif(1),h:`${tit('Proponi una cifra')}<div class="cfr"><span class="et">Cifra</span><span class="cf"><b>300</b><i>€</i></span></div><div class="rigaMsg">${pronti.replace('<div class="rigaMsg prima">','').replace(/<\/div>$/,'')}</div><div class="msg">${MSGC}</div>${invia}`},
+ DOPO:{az:doc+`<span class="pa on">${aereo(13)} Proposta inviata ${verde}</span>`,h:`${tit('Proposta inviata')}<div class="info">Inviata il 22/11/2026 alle 10:20.<br>Il cliente non ha ancora risposto.</div><div class="titolo" style="margin-top:13px">Demolizione gratuita</div><div class="msg" style="margin-top:6px">${MSG}</div><div class="fondo"><span class="sec">Cambia la proposta</span><span class="sec">Chiudi senza seguito</span></div>`},
+}
+const pp=(q,cls)=>`<div class="pp ${cls||''}">${V[q].h}</div>`
+const FILA=`<h1>La fila in alto <small>al posto di "Proposta"</small></h1>
+<p class="sp">Due pillole, una per proposta. Quella aperta si accende. Ritoccandola si richiude; toccando l'altra, la scheda cambia senza chiudersi.</p>
+<div class="fila">
+<div><h3>Con "Proponi una cifra"</h3><div class="striscia">${doc}${pDem()}${pCif()}</div></div>
+<div><h3>Con "Proponi acquisto"</h3><div class="striscia">${doc}${pDem()}${pCif(0,'Proponi acquisto')}</div></div>
+</div>
+<h1>Le due schede <small>misura vera</small></h1>
+<p class="sp">Niente più "Proposta al cliente" né le due pillole blu: il titolo è quello della pillola toccata, e sotto si parte subito dal contenuto. La scheda è più corta di una riga.</p>
+<div class="tre"><div><h3>Aperta da "Proponi Demolizione Gratuita"</h3>${pp('DEM')}</div><div><h3>Aperta da "Proponi una cifra"</h3>${pp('CIF')}</div><div><h3>Dopo l'invio: le due pillole diventano una</h3>${pp('DOPO')}</div></div>`
+const r=(k,v)=>`<div class="r"><b>${k}</b><span>${v}</span></div>`
+const sch=(t,righe)=>`<div class="sch"><h4>${t}</h4>${righe}</div>`
+const cinque=sch('Cronologia e Note',`<div class="voce"><span>19 nov<br>16:27</span><i>Richiesta valutazione</i></div><div class="campo">Scrivi una nota privata…</div>`)
+ +sch('Cliente',r('Nome','piooo')+r('Telefono','5555665')+r('CF','DDDDDDDDDDDDDDDD')+r('Email','3test@test.com'))
+ +sch('Casistiche',r('Casistica','Persona fisica')+r('Fermo Amministrativo','No')+r('Targhe','Presenti sul mezzo'))
+ +sch('Veicolo',r('Targa','DDSSSD')+r('Marca','aaa')+r('Modello','aaa')+r('Anno','111')+r('Km','1.111')+r('Cambio','Manuale')+r('Alimentazione','Benzina'))
+ +sch('Dove si trova',r('Indirizzo','Viale Leonardo da Vinci, Trezzano sul Naviglio'))
+const schermo=(q)=>`<div class="schermo" style="height:${V[q].alt||820}px">
+<div class="lato"><div class="m">NoiDemoliamo</div><div class="ad">ADMIN</div><span>Pratiche</span><span class="on">Valutazioni</span><span>Demolitori</span></div>
+<div class="centro"><div class="barra"><b>Valutazioni</b><small>2 totali · 1 da valutare</small></div><div class="corpo">
+<div class="eti">Flusso valutazioni</div>
+<div class="tes"><div><b>1</b>Da valutare</div><div><b>0</b>Proposta inviata</div><div><b style="color:#1F7A43">1</b>Passata a demolizione</div><div><b>0</b>Rifiutata</div><div><b style="color:#9AA3B2">0</b>Chiusa</div></div>
+<div class="chips"><span class="on">Tutte 2</span><span>Chiuse 0</span></div>
+<div class="tela"><div class="testa"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>DDSSSD · aaa aaa · 111 · 1111 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>piooo</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst">Da valutare</span></div><div class="met"><b>0g</b><small>da valutare</small></div></div>
+<div class="azioni">${V[q].az}</div>
+<div class="sotto"><div class="sx"><div class="schede">${cinque}</div></div>${V[q].h?pp(q,'in'):''}</div></div>
+<div class="riga2"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>EEEEEE · fiat panda · 2008 · 25.000 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>mario</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst" style="background:#DCF3E4;color:#1F7A43;border-color:transparent">Passata a demolizione</span></div><div class="met" style="background:#EFF6FF"><b style="color:#1D4ED8">Gratis</b><small style="color:#1D4ED8">offerta</small></div></div>
+</div></div></div>`
+const NOMI={CH:'Tutto chiuso',DEM:'Aperta la demolizione gratuita',CIF:'Aperta la cifra',DOPO:'Dopo l\'invio'}
+const SCENA=q=>{let h=schermo(q);if(q==='DOPO')h=h.replace('<span class="pst">Da valutare</span>','<span class="pst">Proposta inviata</span>').replace('<div class="met"><b>0g</b><small>da valutare</small></div>','<div class="met" style="background:#EFF6FF"><b style="color:#1D4ED8">Gratis</b><small style="color:#1D4ED8">offerta</small></div>').replace('<div><b>1</b>Da valutare</div><div><b>0</b>Proposta inviata</div>','<div><b>0</b>Da valutare</div><div><b>1</b>Proposta inviata</div>');return `<h1>${NOMI[q]} <small>sul tuo schermo, misure vere (il disegno è ridotto per stare nella pagina)</small></h1>${h}`}
+const quale={'#fila':FILA,'#ch':SCENA('CH'),'#dem':SCENA('DEM'),'#cif':SCENA('CIF'),'#dopo':SCENA('DOPO')}[location.hash]
+document.getElementById('pag').innerHTML=quale||(FILA+SCENA('CH')+SCENA('DEM')+SCENA('CIF')+SCENA('DOPO'))
+if(quale)document.querySelector('.nota').style.display='none'
+</script></body></html>

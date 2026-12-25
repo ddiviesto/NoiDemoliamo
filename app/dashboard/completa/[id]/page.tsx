@@ -18,6 +18,7 @@ import { GuscioFlusso } from '../../../inizia/steps/GuscioFlusso'
 import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../../../inizia/steps/PezziFlusso'
 import { Casistica, CdcStato, ConsegnaMezzo, LibrettoStato, SpazioCarroAttrezzi, TipoMezzo, delegaAmmessa } from '../../../../types/pratica'
 import { articolo, articoloDel, nomeVeicolo } from '@/lib/nomiVeicolo'
+import { euro } from '@/lib/statiValutazione'
 
 type Passo = 'spazio' | 'consegna' | 'libretto' | 'cdc'
 
@@ -145,7 +146,7 @@ export default function CompletaPratica() {
     )
   }
 
-  const cifra = r.offerta_tipo === 'acquisto' && r.offerta_importo != null ? `${r.offerta_importo.toLocaleString('it-IT')} €` : 'demolizione gratuita'
+  const cifra = r.offerta_tipo === 'acquisto' && r.offerta_importo != null ? euro(r.offerta_importo) : 'Demolizione Gratuita'
 
   return (
     <GuscioFlusso

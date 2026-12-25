@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Vendere o far valutare: tutte le parole del sito</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#ECEEF2;color:#0F172A}
+.nota{background:#05070F;color:#9AA7C4;padding:14px 16px;text-align:center;font-size:12.5px;line-height:1.65}.nota b{color:#fff}
+.pag{max-width:1240px;margin:0 auto;padding:10px 22px 60px}
+.intro{background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:16px 20px;margin-top:18px;font-size:14px;line-height:1.7;color:#3E4C63}.intro b{color:#0F1B33}
+.intro .idea{margin-top:8px;background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:10px;padding:10px 14px;color:#1E3A8A;font-weight:600}
+h2{font-size:12.5px;letter-spacing:1.2px;text-transform:uppercase;color:#1D4ED8;margin:34px 0 4px}
+.sub{font-size:12.5px;color:#6B7280;margin:0 0 12px}
+.punto{background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;margin-bottom:12px;overflow:hidden}
+.testa{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #F1F4F8;font-size:13px;font-weight:700;color:#0F1B33}
+.n{width:24px;height:24px;border-radius:999px;background:#2563EB;color:#fff;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dove{font-weight:500;color:#6B7280;font-size:12px}
+.esito{margin-left:auto;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}.esito.c{background:#DCF3E4;color:#1F7A43}.esito.r{background:#EEF1F5;color:#5B6779}.esito.nu{background:#DBEAFE;color:#1D4ED8}.esito.a{background:#FEF3C7;color:#92400E}
+.msg{margin-top:8px;background:#F8FAFC;border:1px solid #EEF1F5;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.6;color:#374151;font-weight:400}.msg mark{line-height:1.6}
+.vers{display:block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#5B6779;margin-bottom:3px}
+.pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.pre span{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1.5px solid #E5E7EB;color:#1F2937;background:#fff}.pre .on{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}.pre .vuota{border-style:dashed;color:#8A94A6;font-weight:600}
+.area{margin-top:6px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;padding:8px 10px;font-size:12.5px;line-height:1.55;color:#111827}
+.tuo{margin-top:8px;border:1.5px dashed #F0C36D;background:#FFFBEB;color:#92400E;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5}
+.due{display:grid;grid-template-columns:1fr 1fr}
+.col{padding:14px 16px 16px;min-width:0}.col+.col{border-left:1px solid #F1F4F8;background:#FBFDFC}
+.et{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#9AA7B5;margin-bottom:8px}.col+.col .et{color:#1F7A43}
+.riga{font-size:13.5px;line-height:1.6;color:#374151;margin-bottom:6px}.riga:last-child{margin-bottom:0}
+.riga .k{display:inline-block;min-width:92px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#9AA7B5;vertical-align:top;padding-top:3px}
+.riga .v{display:inline-block;max-width:calc(100% - 100px)}
+mark{background:#D7F5E1;color:#14532D;border-radius:4px;padding:0 3px;font-weight:600}
+.perche{padding:9px 16px 11px;border-top:1px solid #F1F4F8;font-size:12.5px;color:#6B7280;line-height:1.6;background:#FAFBFC}.perche b{color:#374151}
+/* la porta in piccolo */
+.porta{border-radius:18px;border:1.5px solid #E5E7EB;background:#fff;padding:16px 18px;max-width:440px}
+.porta .ti{font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.2}.porta .pi{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;background:#DCF3E4;color:#1F7A43;border-radius:999px;padding:3px 10px}
+.porta p{font-size:13px;color:#5B6779;line-height:1.6;margin:10px 0}.porta li{font-size:12.5px;color:#374151;margin-bottom:4px;list-style:none}.porta li:before{content:"✓";color:#1F7A43;font-weight:800;margin-right:7px}.porta ul{padding:0;margin:0 0 12px}
+.porta .bt{display:block;text-align:center;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-weight:700;font-size:13.5px;border-radius:999px;padding:11px}
+.prop .pt{font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1D4ED8}.prop .pc{font-size:26px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:2px}.prop .ps{font-size:12.5px;color:#374151;margin-top:6px}.prop .pn{font-size:12px;color:#6B7280;margin-top:6px}
+.tess{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:440px}.tess div{border:1.5px solid #E5E7EB;border-radius:10px;padding:9px 11px;font-size:12.5px;font-weight:700}.tess small{display:block;font-weight:500;color:#6B7280;font-size:11px;margin-top:2px}
+.fine{background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:16px 20px;margin-top:26px;font-size:13.5px;line-height:1.7;color:#3E4C63}.fine h3{margin:0 0 6px;font-size:14px;color:#0F1B33}.fine li{margin-bottom:4px}
+</style></head><body>
+<div class="nota"><b>VENDERE O FAR VALUTARE: TUTTE LE PAROLE DEL SITO</b> · ho raccolto ogni punto dove oggi si parla di valutare, proporre o comprare. Per ognuno: a sinistra com'è, a destra come diventerebbe. In <mark style="background:#D7F5E1">verde</mark> le parole che cambiano. Niente di questa pagina è ancora nel sito. <b>Secondo giro (20/11):</b> non si dice mai chi compra e non si dice mai "non ha mercato"; in <span style="background:#FEF3C7;color:#92400E;border-radius:999px;padding:1px 8px;font-weight:700;font-size:11px">giallo</span> i punti dove aspetto le tue parole.</div>
+<div class="pag">
+<div class="intro">
+<b>L'idea, in una riga.</b> Le linee restano due. La prima è "la voglio rottamare". La seconda oggi dice "voglio sapere quanto vale"; diventa <b>"voglio venderla o sapere quanto vale"</b>, così parla sia a chi ha un usato da vendere sia a chi ha un rottame e spera valga qualcosa.
+<div class="idea">Il patto col cliente, detto sempre uguale: ci dici com'è, ti facciamo una proposta. Se vale qualcosa ti proponiamo una cifra, altrimenti ti proponiamo la demolizione gratuita. Non diciamo mai chi la compra: la cifra può venire da Noi, dal demolitore, da un commerciante.</div>
+</div>
+<div id="lista"></div>
+<div class="fine"><h3>Cosa NON cambia</h3><ul>
+<li>Il titolone della home, "La tua auto da rottamare, ritirata e demolita gratis": il sito resta prima di tutto quello della demolizione.</li>
+<li>La prima porta "Voglio rottamarla", i 4 passi, "Zero Stress, Zero Costi", il modulo di demolizione.</li>
+<li>La parola <b>"valutazione"</b> come nome della pratica: pillola "Valutazione gratuita", "Richiesta di valutazione", "In valutazione", la voce "Valutazioni" nell'admin. È il nome di quello che facciamo noi; "vendere" è quello che vuole il cliente.</li>
+<li>La scena della home con la 500 e l'acquirente coi contanti: racconta già la vendita.</li>
+<li>Email, Privacy e Termini: oggi non parlano di valutazione né di acquisto. Se si comincia a comprare davvero, i Termini andranno aggiornati.</li>
+</ul></div>
+<div class="fine"><h3>Cosa manca, oltre alle parole (da fare dopo, un pezzo alla volta)</h3><ul>
+<li><b>Il modulo per un usato vero.</b> Oggi chiede quello che serve per un rottame. Per fare un'offerta su un'auto che cammina servono foto, versione, tagliandi, numero di proprietari, danni. Si possono chiedere solo a chi dice che l'auto va in moto e cammina, dentro lo stesso modulo.</li>
+<li><b>Dopo il "sì" a una cifra.</b> Oggi la richiesta accettata diventa comunque una pratica di demolizione. Quando c'è una cifra serve un percorso suo, e dipende da chi la riconosce: se è il demolitore resta una demolizione con un importo al cliente, se è un commerciante o siamo Noi serve passaggio di proprietà, pagamento, ritiro.</li>
+</ul></div>
+</div>
+<script>
+const P=[
+ {g:'Il sito', d:'Home · la frase sotto il titolone', e:'c',
+  o:`<div class="riga">Pensiamo a tutto Noi: documenti, carro attrezzi e certificati. Oppure, se preferisci, prima ti diciamo quanto vale.</div>`,
+  n:`<div class="riga">Pensiamo a tutto Noi: documenti, carro attrezzi e certificati. <mark>E se la tua auto vale ancora qualcosa, ti facciamo una proposta.</mark></div>`,
+  p:`<b>Secondo giro:</b> tolto "per comprarla", per lo stesso motivo del punto 10. Non promette una cifra e non dice chi compra: dice "una proposta".`},
+ {g:'', d:'Home · la seconda porta', e:'c',
+  o:`<div class="porta"><div class="ti">Voglio sapere quanto vale</div><span class="pi">Valutazione gratuita</span><p>Prima di rottamarla, scopri se vale qualcosa: la risposta la trovi nella tua area personale.</p><ul><li>Ricevi la nostra proposta con la cifra</li><li>Nessun impegno: accetti o rifiuti quando vuoi</li><li>Se non conviene, la demoliamo gratis</li></ul><span class="bt">Chiedi la valutazione gratuita</span></div>`,
+  n:`<div class="porta"><div class="ti"><mark>Voglio venderla o sapere quanto vale</mark></div><span class="pi">Valutazione gratuita</span><p><mark>Usata o a fine vita: ci dici com'è e ti facciamo una proposta.</mark> La risposta la trovi nella tua area personale.</p><ul><li><mark>Se vale qualcosa, ti proponiamo una cifra</mark></li><li>Nessun impegno: accetti o rifiuti quando vuoi</li><li>Se non conviene, la demoliamo gratis</li></ul><span class="bt">Chiedi la valutazione gratuita</span></div>`,
+  p:`Il titolo tiene "venderla" per chi ha un usato e "quanto vale" per chi è in dubbio. <b>Secondo giro:</b> via "ha mercato / non ha mercato"; la terza spunta resta quella di oggi. Pillola e bottone restano: "valutazione" è il nome della pratica.`},
+ {g:'', d:'Piede del sito · colonna "Servizio"', e:'nu',
+  o:`<div class="riga">Richiedi la demolizione</div><div class="riga">Come funziona</div>`,
+  n:`<div class="riga">Richiedi la demolizione</div><div class="riga"><mark>Vendi o fai valutare la tua auto</mark></div><div class="riga">Come funziona</div>`,
+  p:`Oggi nel piede la seconda linea non c'è proprio. Una voce in più, che porta al modulo di valutazione.`},
+ {g:'', d:'Il messaggio già scritto quando si apre WhatsApp dal sito', e:'c',
+  o:`<div class="riga">Ciao, vorrei sapere quanto vale la mia auto prima di rottamarla.</div>`,
+  n:`<div class="riga">Ciao, <mark>vorrei vendere la mia auto o sapere quanto vale.</mark></div>`,
+  p:`Lo vede solo chi clicca WhatsApp dalla parte "valutazione" del sito.`},
+ {g:'', d:'La descrizione che appare su Google', e:'c',
+  o:`<div class="riga">Demolizione auto gratuita con ritiro a domicilio, certificato di rottamazione e radiazione PRA inclusi. Oppure scopri gratis quanto vale la tua auto prima di rottamarla.</div>`,
+  n:`<div class="riga">Demolizione auto gratuita con ritiro a domicilio, certificato di rottamazione e radiazione PRA inclusi. <mark>Oppure vendila: valutazione gratuita e proposta senza impegno.</mark></div>`,
+  p:`Il titolo su Google resta "NoiDemoliamo - Demolizione auto gratuita in tutta Italia". Cambia solo la seconda frase.`},
+ {g:'Il modulo di valutazione', d:'La pillolina in alto, in ogni passo', e:'r',
+  o:`<div class="riga">Richiesta valutazione gratuita</div>`,
+  n:`<div class="riga">Richiesta valutazione gratuita</div>`,
+  p:`Resta. È il nome della pratica, uguale in tutto il sito.`},
+ {g:'', d:'L\'ultimo passo, sotto "Ultimo passo!"', e:'c',
+  o:`<div class="riga">Crea il tuo account gratuito: lì troverai la nostra risposta e potrai accettarla.</div>`,
+  n:`<div class="riga">Crea il tuo account gratuito: lì troverai la nostra <mark>proposta</mark> e potrai accettarla <mark>o rifiutarla</mark>.</div>`,
+  p:`"Proposta" è la parola che il cliente ritrova poi nell'area personale ("La nostra proposta").`},
+ {g:'L\'area del cliente', d:'"Aggiungi un altro veicolo" · la seconda scelta', e:'c',
+  o:`<div class="riga"><b>Voglio sapere quanto vale</b></div><div class="riga" style="color:#6B7280;font-size:12.5px">Valutazione gratuita</div>`,
+  n:`<div class="riga"><b><mark>Voglio venderlo o sapere quanto vale</mark></b></div><div class="riga" style="color:#6B7280;font-size:12.5px">Valutazione gratuita<mark>, senza impegno</mark></div>`,
+  p:`Le stesse parole della porta della home, come già oggi.`},
+ {g:'', d:'La riga della richiesta', e:'c',
+  o:`<div class="riga"><span class="k">Etichetta</span><span class="v">Richiesta di valutazione</span></div><div class="riga"><span class="k">Pillola</span><span class="v">In valutazione</span></div><div class="riga"><span class="k">Sotto</span><span class="v">A breve riceverai la tua risposta</span></div>`,
+  n:`<div class="riga"><span class="k">Etichetta</span><span class="v">Richiesta di valutazione</span></div><div class="riga"><span class="k">Pillola</span><span class="v">In valutazione</span></div><div class="riga"><span class="k">Sotto</span><span class="v">A breve riceverai la tua <mark>proposta</mark></span></div>`,
+  p:`Cambia una parola sola, per usare sempre "proposta".`},
+ {g:'', d:'La proposta arrivata, quando proponiamo una cifra', e:'r',
+  o:`<div class="prop"><div class="pt">La nostra proposta</div><div class="pc">300 €</div><div class="pn">Se accetti, ti chiediamo quattro cose in più e fissiamo il ritiro.</div></div>`,
+  n:`<div class="prop"><div class="pt">La nostra proposta</div><div class="pc">300 €</div><div class="pn">Se accetti, ti chiediamo quattro cose in più e fissiamo il ritiro.</div></div>`,
+  p:`<b>Secondo giro:</b> niente "La compriamo noi". Resta solo la cifra: chi la riconosce (Noi, il demolitore, un commerciante) al cliente non serve saperlo. Se vuoi aggiungere due righe, le scrivi tu nella risposta, come oggi.`},
+ {g:'', d:'La proposta arrivata, quando proponiamo la demolizione', e:'a',
+  o:`<div class="prop"><div class="pt">La nostra proposta</div><div class="pc" style="font-size:20px;letter-spacing:-.4px">Demolizione gratuita</div><div class="pn">Se accetti, ti chiediamo quattro cose in più e la richiesta diventa una pratica di demolizione.</div></div>`,
+  n:`<div class="prop"><div class="pt">La nostra proposta</div><div class="pc" style="font-size:20px;letter-spacing:-.4px">Demolizione gratuita</div><div class="ps"><mark>Ritiro a domicilio incluso, costi di rottamazione inclusi, spese PRA incluse. Consegna del Certificato di Rottamazione.</mark></div><div class="msg"><span class="vers">Per chi voleva venderla</span><mark>Grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.</mark></div><div class="pn">Se accetti, ti chiediamo quattro cose in più e la richiesta diventa una pratica di demolizione.</div></div>`,
+  p:`<b>Quarto giro.</b> Scelto il <b>tu</b> (la B). La riga fissa sotto "Demolizione gratuita" è la tua. Per la tua domanda, chi voleva demolirla e sperava in qualcosa: a lui "acquisto" e "se non trovi un acquirente" non parlano. Propongo un secondo messaggio pronto, gemello del primo: <div class="msg" style="margin-top:10px"><span class="vers">Per chi voleva demolirla e sperava in una cifra</span>Grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, <mark>non possiamo riconoscerti una cifra</mark>: per il valore e le condizioni generali risulterebbe antieconomico. <mark>Ti offriamo però</mark> la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.</div>`},
+ {g:'L\'admin', d:'Valutazioni · il riquadro delle due risposte', e:'a',
+  o:`<div class="tess"><div>Non la paghiamo<small>proponiamo la demolizione gratuita</small></div><div>Riconosciamo una cifra<small>NoiDemoliamo la compra</small></div></div>`,
+  n:`<div class="tess"><div><mark>Proponiamo la demolizione gratuita</mark></div><div><mark>Proponiamo una cifra</mark></div></div><div class="et" style="margin-top:12px">Messaggio per il cliente</div><div class="pre"><span class="on">Voleva venderla</span><span>Voleva demolirla</span><span class="vuota">+ quelli che aggiungerai tu</span></div><div class="area"><mark>Grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni…</mark></div><div class="tuo"><b>Da rifare con te.</b> Com'è fatto il riquadro e dove sta nella pratica me lo dici tu. Qui mostro solo il meccanismo dei messaggi.</div>`,
+  p:`<b>Terzo giro:</b> scegli "Proponiamo la demolizione gratuita" e il messaggio principale è già scritto. Le pillole sopra sono i messaggi pronti: ne tocchi una e il testo cambia. Prima di inviare lo puoi ritoccare a mano, pratica per pratica. Gli altri messaggi pronti me li detti tu.`},
+ {g:'', d:'La cronologia (la vedi solo tu) · quando proponi una cifra', e:'c',
+  o:`<div class="riga"><span class="k">Pillola</span><span class="v">Proposta inviata</span></div><div class="riga"><span class="k">Sotto</span><span class="v">Proposto l'acquisto a 300 €</span></div>`,
+  n:`<div class="riga"><span class="k">Pillola</span><span class="v">Proposta inviata</span></div><div class="riga"><span class="k">Sotto</span><span class="v"><mark>Proposta la cifra di 300 €</mark></span></div>`,
+  p:`<b>Nuovo punto, di conseguenza:</b> anche qui c'era "acquisto". Diventa gemella di "Proposta la demolizione gratuita". Le altre voci (Valutazione richiesta, Accettata dal cliente, Rifiutata dal cliente) non parlano di comprare e restano.`},
+]
+const nomi={c:'cambia',r:'resta com\'è',nu:'nuovo',a:'aspetto le tue parole'}
+let html='',i=0
+for(const x of P){
+  if(x.g) html+=`<h2>${x.g}</h2>`
+  i++
+  html+=`<div class="punto"><div class="testa"><span class="n">${i}</span>${x.d}<span class="esito ${x.e}">${nomi[x.e]}</span></div><div class="due"><div class="col"><div class="et">Oggi</div>${x.o}</div><div class="col"><div class="et">Come diventa</div>${x.n}</div></div><div class="perche">${x.p}</div></div>`
+}
+document.getElementById('lista').innerHTML=html
+// per le foto: #p1 #p2 #p3 mostrano un terzo della pagina alla volta
+const parte={'#p4':[11,12],'#p1':[1,3],'#p2':[4,9],'#p3':[10,13]}[location.hash];if(parte){document.querySelector('.nota').style.display='none';[...document.querySelectorAll('.punto')].forEach((el,i)=>{if(i+1<parte[0]||i+1>parte[1])el.style.display='none'});[...document.querySelectorAll('h2')].forEach(h=>{let n=h.nextElementSibling;let vis=false;while(n&&n.tagName!=='H2'){if(n.classList.contains('punto')&&n.style.display!=='none')vis=true;n=n.nextElementSibling}if(!vis)h.style.display='none'});if(location.hash!=='#p1')document.querySelector('.intro').style.display='none';if(location.hash!=='#p3')document.querySelectorAll('.fine').forEach(e=>e.style.display='none')}
+</script></body></html>

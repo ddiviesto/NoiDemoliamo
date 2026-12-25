@@ -4,8 +4,11 @@
 // VALUTAZIONI — la lista delle richieste "Voglio sapere quanto vale"
 // ⭐ 18/09 (mockup A approvato da Davide): pagina GEMELLA di /admin.
 // Stessa barra azzurra, stessa fila di pillole del flusso, stesse righe
-// e stessa tendina sotto la riga con le schede in fila: Cronologia e
-// Note · Cliente · Veicolo · Foto · Risposta al cliente.
+// e stessa tendina sotto la riga con le stesse cinque schede in fila:
+// Cronologia e Note · Cliente · Casistiche · Veicolo · Dove si trova.
+// In più, a destra, la sesta scheda FISSA: "Proposta" (23/11, Davide,
+// mockup dal vivo "proposta-in-fila"): c'è già quando la pratica cala,
+// non si apre e non sposta niente. Vedi SchedaProposta.tsx.
 // I dati passano da /api/admin-valutazioni (service role): la tabella
 // veicoli_vendita è visibile solo al proprietario.
 // ============================================================
@@ -14,11 +17,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import AdminSidebar from '../_components/AdminSidebar'
+import ChipFiltro from '../../components/ChipFiltro'
+import SchedaProposta from './SchedaProposta'
 import IconaVeicolo from '../../components/IconaVeicolo'
 import VisoreDocumenti from '../../components/VisoreDocumenti'
 import { TessereFlusso, TesseraFase } from '../../components/TessereFlusso'
 import { nomeAlimentazione } from '@/types/pratica'
-import { STATI_VALUTAZIONE, metaValutazione, NOMI_CASISTICHE, OffertaTipo, EVENTI_VALUTAZIONE, testoOfferta, voceProposta } from '@/lib/statiValutazione'
+import { STATI_VALUTAZIONE, metaValutazione, NOMI_CASISTICHE, EVENTI_VALUTAZIONE, voceProposta, euro } from '@/lib/statiValutazione'
 import { SezTendinaMod, PillCondizioni, NotaClienteVeicolo, FERMO_LABEL, etichettaTarghe, etichettaCambio, indirizzoRitiroCompleto } from '../_components/PezziTendina'
 import { VoceCronologia, DettaglioVoce, CampoNota, PillolaCronologia, ICONA_NOTA, PILLOLA_NOTA_PRIVATA } from '../_components/VoceCronologia'
 
@@ -54,6 +59,9 @@ interface Richiesta {
   nome_richiedente: string | null
   telefono: string | null
   email?: string | null
+  // ⭐ 22/11: quanto vorrebbe ricavare il cliente (o "fatemi voi la valutazione")
+  cifra_richiesta?: number | null
+  chiede_valutazione?: boolean | null
   offerta_tipo: string | null
   offerta_importo: number | null
   offerta_messaggio: string | null
@@ -67,35 +75,12 @@ interface Richiesta {
   foto: Foto[]
 }
 
-// "2 ore fa", "ieri", "il 15/09"
-function daQuanto(iso: string | null): string {
-  if (!iso) return ''
-  const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
-  if (min < 2) return 'adesso'
-  if (min < 60) return `${min} minuti fa`
-  const ore = Math.floor(min / 60)
-  if (ore < 24) return `${ore} ${ore === 1 ? 'ora' : 'ore'} fa`
-  const giorni = Math.floor(ore / 24)
-  if (giorni === 1) return 'ieri'
-  if (giorni < 7) return `${giorni} giorni fa`
-  return `il ${new Date(iso).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}`
-}
-function dataOra(iso: string | null): string {
-  if (!iso) return '—'
-  const d = new Date(iso)
-  return `${d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric' })} alle ${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`
-}
-function euro(n: number | null): string { return n == null ? '—' : `${n.toLocaleString('it-IT')} €` }
-
-// Com'è scritta la risposta data, in lista e nella scheda
-function testoRisposta(r: Richiesta): string {
-  return testoOfferta(r.offerta_tipo, r.offerta_importo)
-}
-
 export default function Valutazioni() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
   const [richieste, setRichieste] = useState<Richiesta[]>([])
+  // ⭐ 21/11: i messaggi pronti ritoccati e salvati da Davide (chiave → testo)
+  const [testiSalvati, setTestiSalvati] = useState<Record<string, string>>({})
   const [filtro, setFiltro] = useState<string>('tutte')
   const [ricerca, setRicerca] = useState('')
   const [selId, setSelId] = useState<string | null>(null)
@@ -130,6 +115,7 @@ export default function Valutazioni() {
     try {
       const json = await chiama({ azione: 'lista' })
       setRichieste(json.richieste || [])
+      setTestiSalvati(json.messaggi || {})
     } catch (e) {
       setErrore(e instanceof Error ? e.message : 'Errore di caricamento')
     }
@@ -280,7 +266,7 @@ export default function Valutazioni() {
                       <div style={{ display: 'grid', gridTemplateRows: aperta ? '1fr' : '0fr', transition: 'grid-template-rows .28s ease' }}>
                         <div style={{ overflow: 'hidden' }}>
                           {(aperta || r.id === renderId) && (
-                            <Tendina r={r} chiama={chiama} ricarica={ricarica} />
+                            <Tendina r={r} chiama={chiama} ricarica={ricarica} testiSalvati={testiSalvati} />
                           )}
                         </div>
                       </div>
@@ -299,55 +285,67 @@ export default function Valutazioni() {
 // ============================================================
 // LA TENDINA: cinque schede in fila
 // ============================================================
-// I filtri rapidi sotto le tessere (gemelli di quelli delle pratiche)
-function ChipFiltro({ attivo, onClick, children }: { attivo: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={`px-3 py-1.5 rounded-full font-medium transition-all ${attivo ? 'bg-blue-600 text-white' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'}`}>
-      {children}
-    </button>
-  )
-}
 
 // Il riquadro a destra della riga (⭐ 07/11, mockup B): giorni da quando è
-// arrivata finché non rispondi, poi la cifra offerta (o "Gratis" se hai
-// proposto la demolizione gratuita); rifiutate e chiuse: spazio vuoto come
+// arrivata finché non rispondi, poi la cifra proposta (o "Demolizione
+// Gratuita" su due righe); rifiutate e chiuse: spazio vuoto come
 // le pratiche chiuse, così le righe restano allineate
 function giorniDa(iso: string): number { return Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86400000)) }
 
+// ⭐ 20/11 (Davide): larghezza FISSA, uguale in tutti gli stati. Prima si allargava
+// col testo ("da valutare" più largo di "offerta") e spostava le colonne della riga:
+// le pillole dello stato non erano in colonna.
 function MetricaValutazione({ r }: { r: Richiesta }) {
   const giorni = giorniDa(r.creato_il)
   if (r.stato === 'da_valutare') {
     const tardi = giorni >= 2
     return (
-      <div style={{ flexShrink: 0, textAlign: 'center', background: tardi ? '#FCEBEB' : '#F3F5F9', borderRadius: 10, padding: '6px 12px', minWidth: 74 }}>
+      <div style={{ flexShrink: 0, textAlign: 'center', background: tardi ? '#FCEBEB' : '#F3F5F9', borderRadius: 10, padding: '6px 8px', width: 96, boxSizing: 'border-box' }}>
         <div className="text-[14px] font-bold" style={{ color: tardi ? '#A32D2D' : '#374151' }}>{giorni}g</div>
         <div className="text-[10px] font-semibold uppercase" style={{ color: tardi ? '#A32D2D' : '#6B7280' }}>da valutare</div>
       </div>
     )
   }
   if (r.stato === 'risposta_inviata' || r.stato === 'passata_demolizione') {
-    const cifra = r.offerta_tipo === 'acquisto' && r.offerta_importo ? euro(r.offerta_importo) : 'Gratis'
+    // ⭐ 22/11 (Davide, mockup "riquadro-gratis", scelte 1 e B): niente più
+    // "Gratis / offerta". Con una cifra: il numero e sotto "proposta" (la parola
+    // che usiamo ovunque). Con la Demolizione Gratuita si legge il nome dall'alto
+    // in basso: "demolizione" piccolo sopra e "Gratuita" sotto, più piccola e meno
+    // grassa dei numeri, perché non deve spiccare come loro.
+    const conCifra = r.offerta_tipo === 'acquisto' && !!r.offerta_importo
     return (
-      <div style={{ flexShrink: 0, textAlign: 'center', background: '#EFF6FF', borderRadius: 10, padding: '6px 12px', minWidth: 74 }}>
-        <div className="text-[14px] font-bold" style={{ color: '#1D4ED8' }}>{cifra}</div>
-        <div className="text-[10px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>offerta</div>
+      <div style={{ flexShrink: 0, textAlign: 'center', background: '#EFF6FF', borderRadius: 10, padding: '6px 8px', width: 96, boxSizing: 'border-box' }}>
+        {conCifra ? (
+          <>
+            <div className="text-[14px] font-bold" style={{ color: '#1D4ED8' }}>{euro(r.offerta_importo)}</div>
+            <div className="text-[10px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>proposta</div>
+          </>
+        ) : (
+          <>
+            <div className="text-[10px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>demolizione</div>
+            <div className="text-[12.5px] font-semibold" style={{ color: '#1D4ED8' }}>Gratuita</div>
+          </>
+        )}
       </div>
     )
   }
-  return <div style={{ flexShrink: 0, minWidth: 74 }} />
+  return <div style={{ flexShrink: 0, width: 96 }} />
 }
 
-function Tendina({ r, chiama, ricarica }: { r: Richiesta; chiama: (b: Record<string, unknown>) => Promise<unknown>; ricarica: () => Promise<void> }) {
-  const pieno = r.stato === 'da_valutare' || r.stato === 'chiusa'
+function Tendina({ r, chiama, ricarica, testiSalvati }: { r: Richiesta; chiama: (b: Record<string, unknown>) => Promise<unknown>; ricarica: () => Promise<void>; testiSalvati: Record<string, string> }) {
   // ⭐ 19/11 (Davide): le foto si aprono dalla pillola "Documenti e Foto",
   // nel visore, come nelle pratiche (il riquadro "Foto" nella fila è tolto)
   const [triggerDoc, setTriggerDoc] = useState(0)
   const [docAperti, setDocAperti] = useState(false)
   const nFoto = r.foto.length
+  // ⭐ 23/11 (Davide, mockup dal vivo "proposta-in-fila", scelta la A): la
+  // proposta al cliente NON si apre più da pillole nella fila delle azioni.
+  // È la sesta scheda fissa della fila, "Proposta", a destra di "Dove si
+  // trova": c'è in tutti i momenti della richiesta e non sposta niente.
   return (
     <>
-    {/* FILA AZIONI: seconda riga della testata azzurra, come nelle pratiche.
-        Per ora una pillola sola; Chat ed Elimina arrivano dopo. */}
+    {/* FILA AZIONI: seconda riga della testata azzurra, come nelle pratiche:
+        Documenti e Foto. Chat ed Elimina arrivano dopo. */}
     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', background: '#EFF6FF', padding: '0 16px 12px' }}>
       <button
         onClick={() => { if (nFoto > 0) setTriggerDoc(x => x + 1) }}
@@ -370,6 +368,7 @@ function Tendina({ r, chiama, ricarica }: { r: Richiesta; chiama: (b: Record<str
       cliente={r.nome_richiedente}
       onStatoAperto={setDocAperti}
     />
+    {/* le cinque schede e la Proposta, la sesta della fila, alta quanto loro */}
     <div style={{ padding: '14px 14px 16px' }}>
       <div style={{ display: 'flex', gap: 10, alignItems: 'stretch', flexWrap: 'wrap' }}>
         <SchedaNote key={r.id} r={r} />
@@ -414,28 +413,10 @@ function Tendina({ r, chiama, ricarica }: { r: Richiesta; chiama: (b: Record<str
           { k: 'Indirizzo', vista: indirizzoRitiroCompleto({ indirizzo_ritiro: r.indirizzo, comune_ritiro: r.comune, provincia_ritiro: r.provincia, cap_ritiro: r.cap }) || '—', multiriga: true },
         ]} />
 
-        {/* ⭐ 19/11 (Davide): quando la richiesta è passata a demolizione la scheda era
-            solo un riassunto, e quello lo dice già la Cronologia: non si mostra.
-            Negli altri stati resta, perché è lì che si scrive la risposta, la si
-            cambia o si chiude la richiesta. */}
-        {r.stato !== 'passata_demolizione' && (
-          <SchedaRisposta key={`${r.id}-${r.stato}`} r={r} chiama={chiama} ricarica={ricarica} pieno={pieno} />
-        )}
+        <SchedaProposta r={r} chiama={chiama} ricarica={ricarica} testiSalvati={testiSalvati} />
       </div>
     </div>
     </>
-  )
-}
-
-function TitoloScheda({ titolo, destra }: { titolo: string; destra?: React.ReactNode }) {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7 }}>
-      <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, fontWeight: 700, color: '#0F1B33', flex: 1, minWidth: 0 }}>
-        <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
-        {titolo}
-      </span>
-      {destra}
-    </div>
   )
 }
 
@@ -539,113 +520,3 @@ function SchedaNote({ r }: { r: Richiesta }) {
     </div>
   )
 }
-
-// ============================================================
-// LA SCHEDA "RISPOSTA AL CLIENTE" (il cuore della pagina)
-// Due tessere: "Non la paghiamo" (proponiamo la demolizione gratuita,
-// col motivo che il cliente legge) e "Riconosciamo una cifra"
-// (NoiDemoliamo la compra, con l'importo). Dopo l'invio mostra la
-// risposta data e permette di cambiarla o chiudere.
-// ============================================================
-function SchedaRisposta({ r, chiama, ricarica, pieno }: { r: Richiesta; chiama: (b: Record<string, unknown>) => Promise<unknown>; ricarica: () => Promise<void>; pieno: boolean }) {
-  const [tipo, setTipo] = useState<OffertaTipo>(r.offerta_tipo === 'acquisto' ? 'acquisto' : 'demolizione')
-  const [importo, setImporto] = useState(r.offerta_importo ? String(r.offerta_importo) : '')
-  const [messaggio, setMessaggio] = useState(r.offerta_messaggio || '')
-  const [lavoro, setLavoro] = useState(false)
-  const [errore, setErrore] = useState<string | null>(null)
-  const [conferma, setConferma] = useState<'chiudi' | 'riapri' | null>(null)
-  // (la scheda è montata con key = id + stato: a ogni cambio di stato
-  // riparte pulita coi valori della richiesta, senza effetti)
-
-  async function azione(body: Record<string, unknown>) {
-    setLavoro(true); setErrore(null)
-    try { await chiama({ ...body, id: r.id }); await ricarica(); setConferma(null) }
-    catch (e) { setErrore(e instanceof Error ? e.message : 'Errore') }
-    finally { setLavoro(false) }
-  }
-
-  const tessera = (t: OffertaTipo, titolo: string, sotto: string) => (
-    <button type="button" onClick={() => { setTipo(t); setErrore(null) }} style={{ textAlign: 'left', border: `1.5px solid ${tipo === t ? '#2563EB' : '#E5E7EB'}`, background: tipo === t ? '#EFF6FF' : '#fff', color: tipo === t ? '#1D4ED8' : '#1F2937', borderRadius: 10, padding: '9px 10px', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
-      {titolo}<span style={{ display: 'block', fontWeight: 500, color: '#6B7280', fontSize: 11, marginTop: 2 }}>{sotto}</span>
-    </button>
-  )
-  const etichetta = (t: string) => <div style={{ fontSize: 10.5, fontWeight: 700, color: '#5B6779', textTransform: 'uppercase', marginBottom: 4 }}>{t}</div>
-  const bottone = (testo: string, onClick: () => void, blu?: boolean) => (
-    <button type="button" onClick={onClick} disabled={lavoro} className="disabled:opacity-50 transition-colors" style={{ borderRadius: 999, fontSize: 11.5, fontWeight: 700, padding: '7px 14px', border: `1.5px solid ${blu ? '#2563EB' : '#E5E7EB'}`, background: blu ? '#2563EB' : '#fff', color: blu ? '#fff' : '#1F2937', cursor: 'pointer' }}>{testo}</button>
-  )
-
-  return (
-    <div style={{ flex: 1.5, minWidth: 260, background: '#fff', border: '1.5px solid #93C5FD', borderRadius: 12, padding: '11px 13px' }}>
-      <TitoloScheda titolo="Risposta al cliente" />
-
-      {r.stato === 'rifiutata' && (
-        <>
-          <div style={{ fontSize: 12, color: '#A94444', background: '#F3D9D9', border: '1.5px solid #E8BFBF', borderRadius: 9, padding: '9px 11px', lineHeight: 1.55 }}>
-            <b>{testoRisposta(r)}</b> · il cliente ha rifiutato {daQuanto(r.risposta_il)}.
-          </div>
-          <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>{bottone('Fai una nuova proposta', () => azione({ azione: 'riapri' }))}</div>
-        </>
-      )}
-
-      {r.stato === 'risposta_inviata' && (
-        <>
-          <div style={{ fontSize: 12, color: '#1E3A8A', background: '#EFF6FF', border: '1.5px solid #BFDBFE', borderRadius: 9, padding: '9px 11px', lineHeight: 1.55 }}>
-            <b style={{ color: '#1D4ED8' }}>{testoRisposta(r)}</b> · inviata {dataOra(r.offerta_inviata_il)}<br />
-            {r.offerta_messaggio && <span style={{ color: '#3E4C63' }}>“{r.offerta_messaggio}”<br /></span>}
-            {r.risposta_cliente === 'accettata' ? <b style={{ color: '#1F7A43' }}>Il cliente ha accettato {daQuanto(r.risposta_il)}: sta completando la pratica.</b> : 'Il cliente non ha ancora risposto.'}
-          </div>
-          {conferma === null ? (
-            <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
-              {bottone('Cambia la risposta', () => setConferma('riapri'))}
-              {bottone('Chiudi senza seguito', () => setConferma('chiudi'))}
-            </div>
-          ) : (
-            <div style={{ display: 'flex', gap: 8, marginTop: 10, alignItems: 'center', fontSize: 11.5, color: '#3E4C63' }}>
-              {conferma === 'riapri' ? 'La risposta inviata sparisce dall’area del cliente. Vai avanti?' : 'La richiesta si chiude senza seguito. Vai avanti?'}
-              {bottone('Sì', () => azione({ azione: conferma }), true)}
-              {bottone('No', () => setConferma(null))}
-            </div>
-          )}
-        </>
-      )}
-
-      {pieno && (
-        <>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 4 }}>
-            {tessera('demolizione', 'Non la paghiamo', 'proponiamo la demolizione gratuita')}
-            {tessera('acquisto', 'Riconosciamo una cifra', 'NoiDemoliamo la compra')}
-          </div>
-          {tipo === 'acquisto' ? (
-            <>
-              <div style={{ marginTop: 8 }}>
-                {etichetta('Importo')}
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <input value={importo} onChange={e => setImporto(e.target.value.replace(/\D/g, ''))} inputMode="numeric" placeholder="250" className="text-[12.5px] text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-400" style={{ width: 110, border: '1.5px solid #E5E7EB', borderRadius: 9, padding: '7px 10px', fontWeight: 700 }} />
-                  <span style={{ fontSize: 12.5, fontWeight: 700, color: '#3E4C63' }}>€</span>
-                </div>
-              </div>
-              <div style={{ marginTop: 8 }}>
-                {etichetta('Due righe per il cliente (facoltativo)')}
-                <textarea value={messaggio} onChange={e => setMessaggio(e.target.value)} rows={2} placeholder="Es. Ritiro a domicilio gratuito, pagamento al ritiro." className="w-full text-[12.5px] text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-400" style={{ border: '1.5px solid #E5E7EB', borderRadius: 9, padding: '7px 10px', resize: 'vertical' }} />
-              </div>
-            </>
-          ) : (
-            <div style={{ marginTop: 8 }}>
-              {etichetta('Motivo (lo legge il cliente)')}
-              <textarea value={messaggio} onChange={e => setMessaggio(e.target.value)} rows={2} placeholder="Es. Anno e chilometri: il valore di mercato non copre i costi di ritiro e pratica." className="w-full text-[12.5px] text-gray-900 placeholder:text-gray-400 outline-none focus:border-blue-400" style={{ border: '1.5px solid #E5E7EB', borderRadius: 9, padding: '7px 10px', resize: 'vertical' }} />
-            </div>
-          )}
-          {errore && <div style={{ fontSize: 11.5, color: '#9B1C1C', marginTop: 8 }}>{errore}</div>}
-          <div style={{ display: 'flex', gap: 8, marginTop: 10, alignItems: 'center' }}>
-            {bottone(lavoro ? 'Invio…' : 'Invia la risposta', () => azione({ azione: 'rispondi', tipo, importo: importo ? Number(importo) : null, messaggio }), true)}
-            {r.stato === 'chiusa' && <span style={{ fontSize: 11, color: '#6B7280' }}>La richiesta è chiusa: inviando una risposta si riapre.</span>}
-          </div>
-          <div style={{ fontSize: 11.5, color: '#1E3A8A', background: '#EFF6FF', border: '1.5px solid #BFDBFE', borderRadius: 9, padding: '8px 10px', marginTop: 8, lineHeight: 1.5 }}>
-            Il cliente la trova nella sua area personale. Se accetta la demolizione, la richiesta diventa una pratica e lui completa le domande che mancano.
-          </div>
-        </>
-      )}
-    </div>
-  )
-}
-

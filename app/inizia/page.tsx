@@ -955,7 +955,7 @@ export default function IniziaPage() {
     // come home e pratica — bianco fino ai bordi, banner blu fuso con la
     // cornice del browser (theme-color già blu). Su PC resta la card centrata.
     <GuscioFlusso
-      servizio="Richiesta demolizione gratuita"
+      servizio="Richiesta Demolizione Gratuita"
       mezzo={nomeVeicolo(tipo, tipoAltro)}
       passo={idxCorrente + 1}
       totale={total}

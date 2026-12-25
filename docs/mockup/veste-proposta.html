@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup - La veste della Proposta</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#DDE0E7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F1B33}
+.nota{background:#0F1B33;color:#fff;padding:12px 22px;font-size:13px;line-height:1.55}.nota b{color:#93C5FD}
+.pag{padding:10px 22px 70px}
+h1{font-size:18px;margin:34px 0 4px}h1 small{font-weight:500;color:#5B6779;font-size:13px;margin-left:8px}
+h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:10px}h2 .l{background:#2563EB;color:#fff;border-radius:8px;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2 .cons{background:#DCF3E4;color:#1F7A43;font-size:10.5px;border-radius:999px;padding:3px 10px}
+h3{font-size:13px;margin:0 0 8px;color:#3E4C63}
+.sp{font-size:13px;color:#3E4C63;line-height:1.6;margin:0 0 12px;max-width:1050px}
+.sp2{font-size:12.5px;color:#3E4C63;line-height:1.55;margin:0 0 10px;width:430px;min-height:58px}
+.tre{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+/* lo schermo di Davide, misure vere, rimpicciolito */
+.schermo{zoom:.78;width:1920px;position:relative;display:flex;background:#ECEEF2;border:1px solid #C9CFDA;box-shadow:0 8px 26px rgba(15,23,42,.16);overflow:hidden}
+.lato{width:210px;flex-shrink:0;background:linear-gradient(180deg,#2563EB,#3B82F6);color:#fff;padding:16px 10px}
+.lato .m{font-size:17px;font-weight:800;padding:0 6px}.lato .ad{font-size:9px;font-weight:700;letter-spacing:1px;padding:4px 6px 26px;opacity:.85}
+.lato span{display:block;padding:10px 14px;border-radius:10px;margin-bottom:4px;font-size:14px}.lato .on{background:rgba(255,255,255,.22);font-weight:700}
+.centro{flex:1;min-width:0}
+.barra{background:#EFF6FF;border-bottom:1px solid #DBEAFE;padding:12px 24px}.barra b{font-size:18px;display:block}.barra small{font-size:12px;color:#6B7280}
+.corpo{padding:24px 24px 30px}
+.eti{font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.tes{display:flex;gap:8px;margin-bottom:12px}.tes div{width:178px;height:94px;background:#fff;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.07)}.tes div b{display:block;font-size:20px;color:#1D4ED8}
+.chips{display:flex;gap:6px;margin-bottom:14px;font-size:12px}.chips span{padding:6px 12px;border-radius:999px;font-weight:500;background:#fff;color:#6B7280;border:1px solid #E5E7EB}.chips .on{background:#2563EB;color:#fff;border-color:#2563EB}
+.tela{position:relative;border:2px solid #2563EB;border-radius:16px;background:#F7F8FB;box-shadow:0 4px 16px rgba(37,99,235,.16);overflow:hidden}
+.testa{background:#EFF6FF;padding:13px 16px;display:flex;align-items:center;gap:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.z{min-width:0}.z b{display:block;font-size:15px;color:#111827}.z small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px}.z2 b{font-size:13.5px}
+.pst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:#fff;color:#1D4ED8;border:1px solid #93C5FD}
+.met{flex-shrink:0;width:96px;text-align:center;background:#F3F5F9;border-radius:10px;padding:6px 8px}.met b{display:block;font-size:14px;color:#374151}.met small{font-size:10px;font-weight:600;text-transform:uppercase;color:#6B7280}
+.azioni{background:#EFF6FF;padding:0 16px 12px;display:flex;gap:8px;align-items:center}
+.pa{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #BFDBFE;color:#1D4ED8;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pa.on{background:#DBEAFE}.pa .c{background:#EFF6FF;border-radius:999px;font-size:10px;padding:1px 7px}
+.sotto{display:flex;align-items:stretch}.sotto .sx{flex:1;min-width:0;display:flex;flex-direction:column}
+.schede{padding:14px 10px 16px 14px;display:flex;gap:10px;align-items:stretch;flex:1}
+.sch{flex:1;min-width:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 13px;min-height:340px}
+.sch h4,.tit{margin:0 0 8px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;color:#0F1B33}.sch h4:before,.tit:before{content:"";width:3px;height:13px;background:#2563eb;border-radius:2px}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #F5F7FA}.r b{font-weight:600}.r span{color:#6B7280;text-align:right;overflow-wrap:anywhere}
+.voce{display:flex;gap:10px;align-items:center;font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;margin-bottom:12px}.voce i{font-style:normal;background:#EEF1F5;color:#5B6779;border-radius:999px;padding:3px 10px;font-size:11px;text-transform:none}
+.campo{border:1.5px solid #E5E7EB;border-radius:999px;padding:8px 14px;font-size:12px;color:#9AA3B2}
+.riga2{margin-top:12px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:14px}
+/* ---- la proposta: una scheda della stessa famiglia delle altre ---- */
+.pp{width:430px;flex-shrink:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 14px 14px;display:flex;flex-direction:column}
+.pp.in{margin:14px 14px 16px 0}
+.pp .tit{margin-bottom:11px}.pp .tit .x{margin-left:auto;font-size:19px;color:#9AA3B2;line-height:.7;font-weight:400}
+.scelta{display:flex;gap:6px;font-size:12px}.scelta span{padding:6px 12px;border-radius:999px;font-weight:500;background:#fff;color:#6B7280;border:1px solid #E5E7EB}.scelta .on{background:#2563EB;color:#fff;border-color:#2563EB}
+.rigaMsg{display:flex;align-items:center;gap:6px;margin-top:13px}
+.rigaMsg span.p{font-size:11.5px;font-weight:600;border-radius:999px;padding:4px 11px;border:1.5px solid #E5E7EB;color:#55637A;background:#fff}.rigaMsg span.p.on{border-color:#93C5FD;background:#EFF6FF;color:#1D4ED8}
+.mat{margin-left:auto;width:26px;height:24px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#1D4ED8}
+.mat.ok{background:#EFF6FF}
+.msg{font-size:13px;line-height:1.62;color:#3E4C63;margin-top:10px}
+.titolo{font-size:16px;font-weight:700;color:#111827;margin-top:14px;letter-spacing:-.2px}
+.fissa{font-size:11.5px;color:#6B7280;line-height:1.5;margin-top:3px}
+.filo{height:1px;background:#EEF1F5;margin:12px 0 0}
+.nuv{margin-top:10px;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:4px 14px 14px 14px;padding:11px 13px;font-size:13px;line-height:1.62;color:#33415C}
+.nuv .da{display:block;font-size:11px;font-weight:700;color:#1D4ED8;margin-bottom:4px}
+.anche{font-size:11.5px;color:#6B7280;line-height:1.5;margin-top:12px;padding-top:10px;border-top:1px solid #EEF1F5}
+.fondo{margin-top:auto;padding-top:14px;text-align:center}
+.inv{display:inline-block;background:#2563EB;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:8px 20px}
+.area{margin-top:10px;border:1.5px solid #60A5FA;box-shadow:0 0 0 3px rgba(37,99,235,.10);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.62;color:#111827}
+.spunta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:#3E4C63}
+.spunta i{width:16px;height:16px;border-radius:5px;background:#2563EB;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.imp{display:flex;align-items:baseline;gap:7px;margin-top:16px}.imp .c{width:130px;border:1.5px solid #60A5FA;box-shadow:0 0 0 3px rgba(37,99,235,.10);border-radius:10px;padding:6px 11px;font-size:20px;font-weight:700;color:#111827}.imp b{font-size:20px;font-weight:700;color:#111827}
+.lab{font-size:11.5px;font-weight:600;color:#55637A;margin:14px 0 5px}
+.righe{border:1.5px solid #E5E7EB;border-radius:10px;padding:8px 10px;font-size:13px;color:#9AA7BC;min-height:58px}
+</style></head><body>
+<div class="nota"><b>LA VESTE DELLA PROPOSTA</b> · stesso posto di adesso (colonna dentro la pratica), cambia solo come si presenta. In tutte e tre ho tolto la testata azzurra, il bordo celeste e il piede grigio: adesso è una scheda bianca della stessa famiglia delle altre cinque. Scegli tra A, B e C quanto deve mostrare.</div>
+<div class="pag" id="pag"></div>
+<script>
+const MSG=`Ciao Piooo, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.`
+const FISSA=`Ritiro a domicilio incluso, costi di rottamazione inclusi, spese PRA incluse. Consegna del Certificato di Rottamazione.`
+const aereo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`
+const matita=`<span class="mat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>`
+const fatto=`<span class="mat ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
+const vu=`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+const auto=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`
+const tit=`<div class="tit">Proposta al cliente <span class="x">×</span></div>`
+const scelta=q=>`<div class="scelta"><span class="${q==='cifra'?'':'on'}">Proponi Demolizione Gratuita</span><span class="${q==='cifra'?'on':''}">Proponi una cifra</span></div>`
+const rigaMsg=t=>`<div class="rigaMsg"><span class="p on">Vuole venderla</span><span class="p">Vuole demolire</span>${t||matita}</div>`
+const invia=`<div class="fondo"><span class="inv">Invia la proposta</span></div>`
+const corpo={
+ A:`${tit}${scelta()}${rigaMsg()}<div class="msg">${MSG}</div>${invia}`,
+ B:`${tit}${scelta()}<div class="titolo">Demolizione gratuita</div><div class="fissa">${FISSA}</div><div class="filo"></div>${rigaMsg()}<div class="msg">${MSG}</div>${invia}`,
+ C:`${tit}${scelta()}${rigaMsg()}<div class="nuv"><span class="da">NoiDemoliamo scrive al cliente</span>${MSG}</div><div class="anche">Sopra il messaggio il cliente legge anche "Demolizione gratuita" e cosa comprende.</div>${invia}`,
+ mod:`${tit}${scelta()}${rigaMsg(fatto)}<div class="area">${MSG.replace('risulterebbe antieconomico','non conviene a nessuno dei due')}</div><div class="spunta"><i>${vu}</i>Salva come nuovo testo di "Vuole venderla"</div>${invia}`,
+ cifra:`${tit}${scelta('cifra')}<div class="imp"><span class="c">300</span><b>€</b></div><div class="lab">Due righe per il cliente (facoltativo)</div><div class="righe">Es. Pagamento al ritiro.</div>${invia}`,
+}
+const pp=(q,cls)=>`<div class="pp ${cls||''}">${corpo[q]}</div>`
+
+const TRE=`<h1>Le tre vesti <small>dimmi A, B o C</small></h1>
+<div class="tre">
+<div><h2><span class="l">A</span>Solo il messaggio <span class="cons">la consiglio</span></h2><p class="sp2">Le due pillole, i messaggi pronti con la matita, e il messaggio. Nient'altro. "Demolizione gratuita" e la riga di cosa comprende non le ripeto: sono fisse e le dice già la pillola blu.</p>${pp('A')}</div>
+<div><h2><span class="l">B</span>Con il titolo e la riga fissa</h2><p class="sp2">Come la A, ma sopra il messaggio restano "Demolizione gratuita" e la riga di cosa comprende: vedi tutto quello che legge il cliente, in ordine.</p>${pp('B')}</div>
+<div><h2><span class="l">C</span>Il messaggio in evidenza</h2><p class="sp2">Il messaggio sta in un riquadro celeste, come quando arriva al cliente: si capisce al volo che quello è ciò che gli scrivi. Sotto, una riga ricorda cosa legge in più.</p>${pp('C')}</div>
+</div>`
+const ALTRI=`<h1>Gli altri due momenti <small>qui nella veste A, valgono per tutte</small></h1>
+<div class="tre">
+<div><h3>Dopo un ritocco a mano: compare la spunta per salvarlo</h3>${pp('mod')}</div>
+<div><h3>Proponi una cifra</h3>${pp('cifra')}</div>
+</div>`
+
+const r=(k,v)=>`<div class="r"><b>${k}</b><span>${v}</span></div>`
+const sch=(t,righe)=>`<div class="sch"><h4>${t}</h4>${righe}</div>`
+const cinque=sch('Cronologia e Note',`<div class="voce"><span>19 nov<br>16:27</span><i>Richiesta valutazione</i></div><div class="campo">Scrivi una nota privata…</div>`)
+ +sch('Cliente',r('Nome','piooo')+r('Telefono','5555665')+r('CF','DDDDDDDDDDDDDDDD')+r('Email','3test@test.com'))
+ +sch('Casistiche',r('Casistica','Persona fisica')+r('Fermo Amministrativo','No')+r('Targhe','Presenti sul mezzo'))
+ +sch('Veicolo',r('Targa','DDSSSD')+r('Marca','aaa')+r('Modello','aaa')+r('Anno','111')+r('Km','1.111')+r('Cambio','Manuale')+r('Alimentazione','Benzina'))
+ +sch('Dove si trova',r('Indirizzo','Viale Leonardo da Vinci, Trezzano sul Naviglio'))
+const schermo=(q)=>`<div class="schermo" style="height:900px">
+<div class="lato"><div class="m">NoiDemoliamo</div><div class="ad">ADMIN</div><span>Pratiche</span><span class="on">Valutazioni</span><span>Demolitori</span></div>
+<div class="centro"><div class="barra"><b>Valutazioni</b><small>2 totali · 1 da valutare</small></div><div class="corpo">
+<div class="eti">Flusso valutazioni</div>
+<div class="tes"><div><b>1</b>Da valutare</div><div><b>0</b>Proposta inviata</div><div><b style="color:#1F7A43">1</b>Passata a demolizione</div><div><b>0</b>Rifiutata</div><div><b style="color:#9AA3B2">0</b>Chiusa</div></div>
+<div class="chips"><span class="on">Tutte 2</span><span>Chiuse 0</span></div>
+<div class="tela"><div class="testa"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>DDSSSD · aaa aaa · 111 · 1111 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>piooo</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst">Da valutare</span></div><div class="met"><b>0g</b><small>da valutare</small></div></div>
+<div class="azioni"><span class="pa">Documenti e Foto <span class="c">3</span></span><span class="pa on">${aereo(13)} Proposta</span></div>
+<div class="sotto"><div class="sx"><div class="schede">${cinque}</div></div>${pp(q,'in')}</div></div>
+<div class="riga2"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>EEEEEE · fiat panda · 2008 · 25.000 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>mario</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst" style="background:#DCF3E4;color:#1F7A43;border-color:transparent">Passata a demolizione</span></div><div class="met" style="background:#EFF6FF"><b style="color:#1D4ED8">Gratis</b><small style="color:#1D4ED8">offerta</small></div></div>
+</div></div></div>`
+const SCENA=q=>`<h1>La ${q} sul tuo schermo <small>misure vere, rimpicciolito</small></h1>${schermo(q)}`
+const quale={'#tre':TRE,'#altri':ALTRI,'#a':SCENA('A'),'#b':SCENA('B'),'#c':SCENA('C')}[location.hash]
+document.getElementById('pag').innerHTML=quale||(TRE+ALTRI+SCENA('A')+SCENA('B')+SCENA('C'))
+if(quale)document.querySelector('.nota').style.display='none'
+</script></body></html>

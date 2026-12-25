@@ -297,7 +297,7 @@ export default function DashboardCliente() {
                 <IconaScatolaVuota />
               </div>
               <h2 style={{ fontSize: 15, fontWeight: 600, color: '#111827', margin: 0 }}>Nessuna pratica</h2>
-              <p style={{ fontSize: 13, color: '#6B7280', margin: '4px 0 18px' }}>Inizia ora la tua prima richiesta di demolizione gratuita.</p>
+              <p style={{ fontSize: 13, color: '#6B7280', margin: '4px 0 18px' }}>Inizia ora la tua prima richiesta di Demolizione Gratuita.</p>
               <button
                 onClick={() => router.push('/inizia')}
                 className="btn-pagina btn-pagina--auto"

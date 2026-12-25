@@ -298,28 +298,17 @@ export default function AutocompleteIndirizzo({
     onSelezione({ indirizzo: scritto })
   }
 
-  if (erroreCaricamento) {
-    return (
-      <div className="w-full">
-        <input
-          type="text"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); confermaAMano() } }}
-          placeholder={placeholder}
-          className={compatto ? classiInput.replace('pl-9', 'px-3') : 'campo-pillola'}
-        />
-        <RipiegoAMano query={query} onConferma={confermaAMano} compatto={compatto} />
-      </div>
-    )
-  }
-
+  // ⭐ 22/11 (trovato da Davide: "dopo Viale smette di scrivere e devo
+  // ricliccare"): il campo è UNO SOLO, con Google e senza. Prima, quando Google
+  // non rispondeva (dopo 5 secondi di attesa), al suo posto ne nasceva un altro
+  // e il cursore spariva a metà parola. Ora cambia solo il comportamento:
+  // senza Google niente suggerimenti, e Invio conferma quello che è scritto.
   return (
     <div ref={containerRef} className="w-full relative">
       <div className="relative">
         {/* ⚠️ 24/08 (Davide): nel flusso NIENTE lente dentro il campo, era
             brutta e pestava il testo grigio. Resta solo nei form dell'admin. */}
-        {compatto && (
+        {compatto && !erroreCaricamento && (
           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8" />
@@ -330,11 +319,11 @@ export default function AutocompleteIndirizzo({
         <input
           type="text"
           value={query}
-          onChange={onInputChange}
+          onChange={erroreCaricamento ? e => setQuery(e.target.value) : onInputChange}
           onFocus={() => { if (suggestions.length > 0) setOpen(true) }}
-          onKeyDown={onKeyDown}
+          onKeyDown={erroreCaricamento ? e => { if (e.key === 'Enter') { e.preventDefault(); confermaAMano() } } : onKeyDown}
           placeholder={placeholder}
-          className={classiInput}
+          className={compatto && erroreCaricamento ? classiInput.replace('pl-9', 'px-3') : classiInput}
         />
         {loading && (
           <span className={`absolute ${compatto ? 'right-3' : 'right-5'} top-1/2 -translate-y-1/2 text-gray-400`}>
@@ -395,7 +384,7 @@ export default function AutocompleteIndirizzo({
         </div>
       )}
 
-      {aMano
+      {aMano || erroreCaricamento
         ? <RipiegoAMano query={query} onConferma={confermaAMano} compatto={compatto} />
         : !compatto && (
           <p className="text-[11.5px] text-gray-500 mt-2 px-4">

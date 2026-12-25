@@ -12,12 +12,16 @@
 // per il carro attrezzi, chi consegna, libretto, certificato di proprietà).
 //
 // I passi (quelli tra parentesi compaiono solo quando servono):
-//   tipo · intestazione · (eredi) · (società) · informazioni sul veicolo ·
+//   tipo · quanto vorresti (22/11) · intestazione · (eredi) · (società) · informazioni sul veicolo ·
 //   condizioni · dove si trova · targa · (codice fiscale) · foto ·
 //   (fermo amministrativo) · account
 //
 // Stessa grafica e STESSI COMPONENTI di /inizia: se cambiano lì,
 // cambiano anche qui.
+// ⭐ 22/11 (Davide), DIFFERENZA DECISA rispetto alla demolizione: subito
+// dopo il tipo di veicolo c'è il passo "Quanto vorresti ricavare"
+// (PassoPrezzo.tsx): la cifra che il cliente ha in mente, oppure "Fatemi
+// voi la vostra valutazione". Sta in alto perché invoglia a continuare.
 // ============================================================
 
 import { useCallback, useEffect, useState, useRef } from 'react'
@@ -33,19 +37,20 @@ import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib
 import { SchedaChi, CampiAccesso } from '../inizia/steps/PassoAccount'
 import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
-import { articolo, articoloDel, articoloSul, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
+import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
+import { PassoPrezzo, SCELTA_VALUTAZIONE } from './PassoPrezzo'
 
 // ============================================================
 // I PASSI
 // ============================================================
 type Passo =
-  | 'tipo-veicolo' | 'intestazione' | 'eredi' | 'societa-fallita' | 'identifica'
+  | 'tipo-veicolo' | 'prezzo' | 'intestazione' | 'eredi' | 'societa-fallita' | 'identifica'
   | 'condizioni' | 'indirizzo' | 'targa' | 'cf' | 'foto' | 'fermo' | 'account'
 
-// Stesso ordine e stesse condizioni di getSteps() in /inizia
+// Stesso ordine e stesse condizioni di getSteps() in /inizia, più "prezzo" (solo qui)
 function calcolaPassi(intestazione: Intestazione | null, erediRinuncia: 'si' | 'no' | null, societaFallita: 'si' | 'no' | null): Passo[] {
-  const p: Passo[] = ['tipo-veicolo', 'intestazione']
+  const p: Passo[] = ['tipo-veicolo', 'prezzo', 'intestazione']
   if (intestazione === 'deceduto') p.push('eredi')
   if (intestazione === 'societa') p.push('societa-fallita')
   p.push('identifica', 'condizioni', 'indirizzo', 'targa')
@@ -58,7 +63,7 @@ function calcolaPassi(intestazione: Intestazione | null, erediRinuncia: 'si' | '
 }
 
 const ETICHETTE: Record<Passo, string> = {
-  'tipo-veicolo': 'Tipo di veicolo', intestazione: 'Intestazione', eredi: 'Eredità', 'societa-fallita': 'Società',
+  'tipo-veicolo': 'Tipo di veicolo', prezzo: 'Quanto vorresti', intestazione: 'Intestazione', eredi: 'Eredità', 'societa-fallita': 'Società',
   identifica: 'Informazioni sul veicolo', condizioni: 'Condizioni', indirizzo: 'Dove si trova',
   targa: 'Targa', cf: 'Codice fiscale', foto: 'Foto', fermo: 'Fermo amministrativo', account: 'Invia la richiesta',
 }
@@ -78,6 +83,10 @@ function metaDi(passo: Passo, tipo: TipoMezzo | null, tipoAltro: string, intesta
   switch (passo) {
     case 'tipo-veicolo':
       return { banner: 'Tipo di veicolo', titolo: 'Che tipo di *veicolo* è?', sotto: 'Seleziona il tipo di mezzo per iniziare.' }
+    case 'prezzo':
+      // ⭐ 22/11 (Davide): la domanda è sui soldi. Non "cosa vuoi fare", non
+      // "vendere": chi è qui ha già scelto la porta in home.
+      return { banner: 'Quanto vorresti', titolo: `Quanto vorresti *ricavare* ${isFemminile(tipo) ? 'dalla' : 'dal'} ${pronomeTuo(tipo, tipoAltro)}?`, sotto: 'Scrivi la cifra che hai in mente, oppure chiedi la nostra valutazione.' }
     case 'intestazione':
       return { banner: 'Intestazione', titolo: `A chi è *intestat${a}* ${art}?`, sotto: 'Scegli in base a chi risulta proprietario sui documenti.' }
     case 'eredi':
@@ -128,6 +137,10 @@ export default function VendiAuto() {
     tipoCambio: null, alimentazione: null, incidentato: null, marciante: null, vaInMoto: null, partiMancanti: null, note: '',
   })
   const aggiornaVeicolo = (d: Partial<DatiVeicolo>) => setVeicolo(prev => ({ ...prev, ...d }))
+
+  // ---- quanto vorrebbe ricavare (22/11): la cifra, solo cifre, oppure "fatemi voi" ----
+  const [cifraRichiesta, setCifraRichiesta] = useState('')
+  const [chiedeValutazione, setChiedeValutazione] = useState(false)
 
   // ---- intestazione e rami (decidono la casistica quando diventa demolizione) ----
   const [intestazione, setIntestazione] = useState<Intestazione | null>(null)
@@ -184,6 +197,8 @@ export default function VendiAuto() {
       if (raw) {
         const b = JSON.parse(raw)
         if (b?.veicolo) setVeicolo(v => ({ ...v, ...b.veicolo }))
+        if (typeof b?.cifraRichiesta === 'string') setCifraRichiesta(b.cifraRichiesta)
+        if (typeof b?.chiedeValutazione === 'boolean') setChiedeValutazione(b.chiedeValutazione)
         if (b?.intestazione !== undefined) setIntestazione(b.intestazione)
         if (b?.erediRinuncia !== undefined) setErediRinuncia(b.erediRinuncia)
         if (b?.societaFallita !== undefined) setSocietaFallita(b.societaFallita)
@@ -207,11 +222,11 @@ export default function VendiAuto() {
   useEffect(() => {
     if (!bozzaRipristinata.current) return
     try {
-      sessionStorage.setItem(BOZZA_KEY, JSON.stringify({ veicolo, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx }))
+      sessionStorage.setItem(BOZZA_KEY, JSON.stringify({ veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx }))
     } catch {
       // storage pieno o bloccato: il modulo continua senza bozza
     }
-  }, [veicolo, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx])
+  }, [veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx])
   const passo: Passo = passi[Math.min(idx, passi.length - 1)]
   const meta = metaDi(passo, veicolo.tipo, veicolo.tipoAltro, intestazione, !!utenteLoggato, giaRegistrata)
 
@@ -234,6 +249,7 @@ export default function VendiAuto() {
 
   // Controlli del passo prima di andare avanti
   function avantiControllato() {
+    if (passo === 'prezzo' && !cifraRichiesta && !chiedeValutazione) return setErrore(`Scrivi una cifra oppure scegli "${SCELTA_VALUTAZIONE}"`)
     if (passo === 'intestazione' && !intestazione) return setErrore('Scegli a chi è intestato il mezzo')
     if (passo === 'eredi' && !erediRinuncia) return setErrore("Seleziona un'opzione per continuare")
     if (passo === 'societa-fallita' && !societaFallita) return setErrore("Seleziona un'opzione per continuare")
@@ -296,9 +312,7 @@ export default function VendiAuto() {
       //    così il passaggio a demolizione è una copia campo per campo)
       setMessaggioInvio('Salvo la tua richiesta...')
       const cas = derivaCasistica(intestazione, erediRinuncia, societaFallita)
-      const { data: creata, error: errDb } = await supabase
-        .from('veicoli_vendita')
-        .insert({
+      const riga = {
           user_id: userId,
           stato: 'da_valutare',
           tipo_mezzo: veicolo.tipo,
@@ -330,9 +344,16 @@ export default function VendiAuto() {
           fermo_amministrativo: fermo,
           nome_richiedente: nome.trim() || utenteLoggato?.nome || email.trim(),
           telefono: telefono.trim() || utenteLoggato?.telefono || null,
-        })
-        .select('id')
-        .single()
+      }
+      // ⭐ 22/11: quanto vorrebbe ricavare. Le due colonne nascono con l'SQL del
+      // 22/11: se non è ancora stato lanciato la richiesta SI SALVA LO STESSO,
+      // senza la cifra (una richiesta persa è peggio di una cifra persa).
+      const prezzo = { cifra_richiesta: !chiedeValutazione && cifraRichiesta ? parseInt(cifraRichiesta) : null, chiede_valutazione: chiedeValutazione }
+      let { data: creata, error: errDb } = await supabase.from('veicoli_vendita').insert({ ...riga, ...prezzo }).select('id').single()
+      if (errDb && /cifra_richiesta|chiede_valutazione/.test(`${errDb.message} ${errDb.details || ''}`)) {
+        console.warn('veicoli_vendita senza le colonne della cifra (SQL del 22/11 da lanciare): salvo senza')
+        ;({ data: creata, error: errDb } = await supabase.from('veicoli_vendita').insert(riga).select('id').single())
+      }
       if (errDb) throw errDb
       const richiestaId = creata!.id
 
@@ -389,7 +410,7 @@ export default function VendiAuto() {
   // ============================================================
   return (
     <GuscioFlusso
-      servizio="Richiesta valutazione gratuita"
+      servizio="Richiesta Valutazione Gratuita"
       mezzo={nomeVeicolo(veicolo.tipo, veicolo.tipoAltro)}
       passo={idx + 1}
       totale={passi.length}
@@ -407,6 +428,15 @@ export default function VendiAuto() {
         {/* ---------- contenuto ---------- */}
         {passo === 'tipo-veicolo' && (
           <StepTipoVeicolo dati={veicolo} onUpdate={aggiornaVeicolo} onNext={avanti} />
+        )}
+
+        {passo === 'prezzo' && (
+          <PassoPrezzo
+            cifra={cifraRichiesta}
+            chiedeValutazione={chiedeValutazione}
+            onCifra={c => { setCifraRichiesta(c); setChiedeValutazione(false); setErrore('') }}
+            onChiedeValutazione={si => { setChiedeValutazione(si); if (si) setCifraRichiesta(''); setErrore('') }}
+          />
         )}
 
         {passo === 'intestazione' && (

@@ -7,20 +7,25 @@
  * /api/pratica-dati).
  *
  * Azioni (POST, body { azione, ...}):
- *   lista                         → tutte le richieste con le foto
+ *   lista                         → tutte le richieste con le foto, e i messaggi
+ *                                   pronti ritoccati da Davide (`messaggi`)
+ *   salva_messaggio { chiave, testo }
+ *                                 → il nuovo testo di un messaggio pronto
+ *                                   (tabella messaggi_pronti, SQL del 21/11)
  *   rispondi { id, tipo, importo, messaggio }
- *                                 → salva la risposta e mette "risposta_inviata"
- *                                   (tipo 'demolizione' = "Non la paghiamo",
- *                                    tipo 'acquisto' = "Riconosciamo X €")
+ *                                 → salva la proposta e mette "risposta_inviata"
+ *                                   (tipo 'demolizione' = demolizione gratuita,
+ *                                    tipo 'acquisto' = una cifra)
  *   chiudi { id }                 → "chiusa" (senza seguito)
- *   riapri { id }                 → torna "da_valutare" (anche per cambiare la risposta)
+ *   riapri { id }                 → torna "da_valutare" (anche per cambiare la proposta)
  *
  * ⚠️ Le email al cliente si faranno col lavoro Resend: qui va ricordato
- * che "rispondi" è il momento dell'email "risposta pronta".
+ * che "rispondi" è il momento dell'email "proposta pronta".
  */
 
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import { MESSAGGI_PRONTI } from '@/lib/statiValutazione'
 
 const ADMIN_EMAIL = 'ddiviesto@gmail.com'
 
@@ -42,8 +47,14 @@ export async function POST(req: NextRequest) {
     const supabase = createClient(supabaseUrl, process.env.SUPABASE_SERVICE_ROLE_KEY!)
 
     if (azione === 'lista') {
-      const { data: righe, error } = await supabase.from('veicoli_vendita').select(CAMPI).order('creato_il', { ascending: false })
-      if (error) throw error
+      // ⭐ 23/11: con la cifra che il cliente vorrebbe ricavare (SQL del 22/11).
+      // Se le due colonne non ci sono ancora la lista si carica lo stesso, senza.
+      type Riga = Record<string, unknown> & { id: string; user_id: string }
+      const leggi = (campi: string) => supabase.from('veicoli_vendita').select(campi).order('creato_il', { ascending: false })
+      let risposta = await leggi(`${CAMPI}, cifra_richiesta, chiede_valutazione`)
+      if (risposta.error && /cifra_richiesta|chiede_valutazione/.test(risposta.error.message)) risposta = await leggi(CAMPI)
+      if (risposta.error) throw risposta.error
+      const righe = (risposta.data || []) as unknown as Riga[]
       const ids = (righe || []).map(r => r.id)
       const { data: foto } = ids.length
         ? await supabase.from('foto_veicoli_vendita').select('veicolo_vendita_id, url, posizione, creato_il').in('veicolo_vendita_id', ids).order('creato_il')
@@ -58,7 +69,29 @@ export async function POST(req: NextRequest) {
         : { data: [] }
       const emailDi: Record<string, string | null> = {}
       for (const u of utenti || []) emailDi[u.id] = u.email || null
-      return NextResponse.json({ richieste: (righe || []).map(r => ({ ...r, email: emailDi[r.user_id] || null, foto: perRichiesta[r.id] || [] })) })
+      // ⭐ 21/11: i messaggi pronti che Davide ha ritoccato e salvato. Se la
+      // tabella non c'è ancora (SQL non lanciato) si va avanti coi testi di partenza.
+      const { data: salvati } = await supabase.from('messaggi_pronti').select('chiave, testo')
+      const messaggi: Record<string, string> = {}
+      for (const m of salvati || []) messaggi[m.chiave] = m.testo
+      return NextResponse.json({ richieste: (righe || []).map(r => ({ ...r, email: emailDi[r.user_id] || null, foto: perRichiesta[r.id] || [] })), messaggi })
+    }
+
+    if (azione === 'salva_messaggio') {
+      const chiave: string = body.chiave
+      // i ritocchi della demolizione stanno sotto la chiave, quelli della cifra sotto chiave + "_cifra"
+      if (!MESSAGGI_PRONTI.some(m => !m.libero && (chiave === m.chiave || chiave === `${m.chiave}_cifra`))) return NextResponse.json({ error: 'Messaggio pronto sconosciuto' }, { status: 400 })
+      const testo = typeof body.testo === 'string' ? body.testo.trim() : ''
+      if (!testo) return NextResponse.json({ error: 'Il testo è vuoto' }, { status: 400 })
+      if (testo.length > 3000) return NextResponse.json({ error: 'Il testo è troppo lungo' }, { status: 400 })
+      const { error } = await supabase.from('messaggi_pronti').upsert({ chiave, testo, aggiornato_il: new Date().toISOString() })
+      if (error) {
+        console.error('Errore salva_messaggio:', error)
+        // tabella mancante: lo dice chiaro, così si sa cosa fare
+        const manca = error.code === '42P01' || error.code === 'PGRST205'
+        return NextResponse.json({ error: manca ? 'Manca la tabella dei messaggi pronti: va lanciato in Supabase il file SQL del 21/11' : 'Errore del server' }, { status: 500 })
+      }
+      return NextResponse.json({ ok: true })
     }
 
     const id: string | undefined = body.id
@@ -70,11 +103,11 @@ export async function POST(req: NextRequest) {
 
     if (azione === 'rispondi') {
       const tipo: string = body.tipo
-      if (tipo !== 'demolizione' && tipo !== 'acquisto') return NextResponse.json({ error: 'Tipo di risposta non valido' }, { status: 400 })
+      if (tipo !== 'demolizione' && tipo !== 'acquisto') return NextResponse.json({ error: 'Tipo di proposta non valido' }, { status: 400 })
       const importo = tipo === 'acquisto' ? Math.round(Number(body.importo)) : null
       if (tipo === 'acquisto' && (!importo || importo <= 0)) return NextResponse.json({ error: 'Scrivi un importo' }, { status: 400 })
       const messaggio = typeof body.messaggio === 'string' ? body.messaggio.trim() : ''
-      if (tipo === 'demolizione' && !messaggio) return NextResponse.json({ error: 'Scrivi il motivo: lo legge il cliente' }, { status: 400 })
+      if (tipo === 'demolizione' && !messaggio) return NextResponse.json({ error: 'Scrivi il messaggio per il cliente' }, { status: 400 })
       if (richiesta.stato === 'passata_demolizione') return NextResponse.json({ error: 'La richiesta è già diventata una pratica' }, { status: 400 })
       const { error } = await supabase.from('veicoli_vendita').update({
         stato: 'risposta_inviata',

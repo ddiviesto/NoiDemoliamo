@@ -58,8 +58,8 @@ export default function SitoPiede() {
 
           <div className="flex flex-wrap" style={{ gap: '38px 58px' }}>
             <Colonna titolo="Servizio">
-              <Link href="/inizia" style={stileVoce} className={classeVoce}>Richiedi la demolizione</Link>
-              <Link href="/vendi-auto" style={stileVoce} className={classeVoce}>Vendi o fai valutare la tua auto</Link>
+              <Link href="/inizia" style={stileVoce} className={classeVoce}>Richiedi la Demolizione Gratuita</Link>
+              <Link href="/vendi-auto" style={stileVoce} className={classeVoce}>Vendi o fai Valutare il tuo veicolo</Link>
               <Link href="/#come-funziona" style={stileVoce} className={classeVoce}>Come funziona</Link>
             </Colonna>
             <Colonna titolo="Contatti">
@@ -77,7 +77,7 @@ export default function SitoPiede() {
 
         <div className="flex flex-wrap justify-between gap-3" style={{ paddingTop: 20, fontSize: 12.5, color: '#A9C4FF' }}>
           <div><Marchio misura={15} chiaro /></div>
-          <div>Demolizione auto gratuita in tutta Italia</div>
+          <div>Demolizione Auto Gratuita in tutta Italia</div>
         </div>
       </div>
     </footer>

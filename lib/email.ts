@@ -72,7 +72,7 @@ export function templateEmail({ titolo, corpo, bottoneTesto, bottoneUrl }: {
   </td></tr>
   ${bottone}
   <tr><td style="padding:14px 32px 22px;border-top:1px solid #f3f4f6;">
-    <p style="margin:0;font-size:11px;color:#9aa7b5;font-family:Arial,Helvetica,sans-serif;">NoiDemoliamo · Demolizione auto gratuita in tutta Italia</p>
+    <p style="margin:0;font-size:11px;color:#9aa7b5;font-family:Arial,Helvetica,sans-serif;">NoiDemoliamo · Demolizione Auto Gratuita in tutta Italia</p>
   </td></tr>
 </table>
 </td></tr>

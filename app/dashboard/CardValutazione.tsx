@@ -15,7 +15,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import IconaVeicolo from '../components/IconaVeicolo'
-import { INCLUSO_DEMOLIZIONE } from '@/lib/statiValutazione'
+import { euro } from '@/lib/statiValutazione'
 
 export interface RichiestaValutazione {
   id: string
@@ -56,7 +56,7 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
   const proposta = r.stato === 'risposta_inviata' && !r.risposta_cliente
   const accettata = r.stato === 'risposta_inviata' && r.risposta_cliente === 'accettata'
   const rifiutata = r.stato === 'rifiutata'
-  const cifra = r.offerta_tipo === 'acquisto' && r.offerta_importo != null ? `${r.offerta_importo.toLocaleString('it-IT')} €` : 'Demolizione gratuita'
+  const cifra = r.offerta_tipo === 'acquisto' && r.offerta_importo != null ? euro(r.offerta_importo) : 'Demolizione Gratuita'
 
   async function rispondi(azione: 'accetta' | 'rifiuta' | 'riapri') {
     setLavoro(true); setErrore(null)
@@ -182,8 +182,9 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
           <div style={{ flex: 1.4, minWidth: 0 }}>
             <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
             <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-1px' : '-0.4px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
-            {/* ⭐ 20/11 (Davide): cosa comprende, detto sempre uguale */}
-            {r.offerta_tipo === 'demolizione' && <div style={{ fontSize: 12.5, color: '#374151', lineHeight: 1.5, marginTop: 6 }}>{INCLUSO_DEMOLIZIONE}</div>}
+            {/* ⭐ 22/11 (Davide, mockup B "riga-fissa"): sotto il titolo NON c'è più la
+                riga fissa di cosa comprende. Ritiro, costi e certificato li dice già il
+                messaggio scritto dall'admin: il cliente li leggeva due volte. */}
           </div>
           <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
             {r.offerta_messaggio && <div style={{ fontSize: 13, color: '#374151', lineHeight: 1.55, whiteSpace: 'pre-line', marginBottom: 8 }}>{r.offerta_messaggio}</div>}
@@ -219,9 +220,11 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
         <div className="sm:hidden" style={{ padding: '0 14px 14px 16px' }}>
           <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
           <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-1px' : '-0.4px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
-          {r.offerta_tipo === 'demolizione' && <div style={{ fontSize: 12.5, color: '#374151', lineHeight: 1.5, marginTop: 6 }}>{INCLUSO_DEMOLIZIONE}</div>}
+          {/* ⭐ 22/11 (Davide, mockup C "messaggio-telefono"): sul telefono il messaggio sta sul
+              bianco della card, senza il riquadro grigino, un po' più grande e più scuro:
+              è la cosa principale da leggere. Su PC resta com'è. */}
           {r.offerta_messaggio && (
-            <div style={{ marginTop: 8, fontSize: 13, color: '#374151', lineHeight: 1.55, background: '#F8FAFC', border: '1px solid #EEF1F5', borderRadius: 10, padding: '9px 11px', whiteSpace: 'pre-line' }}>{r.offerta_messaggio}</div>
+            <div style={{ marginTop: 10, fontSize: 14.5, color: '#1F2937', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{r.offerta_messaggio}</div>
           )}
           <div style={{ marginTop: 8, fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>
             {r.offerta_tipo === 'acquisto'

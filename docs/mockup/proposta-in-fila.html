@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup - La proposta in fila coi riquadri</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#ECEEF2;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0F1B33;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+::selection{background:#BFDBFE}
+/* la barra del mockup (non fa parte del sito) */
+.mk{height:40px;background:#0F1B33;color:#fff;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:13px}
+.mk b{color:#93C5FD;margin-right:6px}
+.mk button{padding:5px 13px;border-radius:999px;border:1px solid #3B4A6B;color:#C7D2E5;font-weight:600;font-size:12.5px}
+.mk button.on{background:#2563EB;border-color:#2563EB;color:#fff}
+.mk .sp{margin-left:auto;color:#9FB0CC}
+.mk .rif{border-color:transparent;text-decoration:underline;color:#C7D2E5}
+#app{height:calc(100% - 40px);display:flex}
+/* ===== l'admin di oggi ===== */
+.lato{width:210px;flex-shrink:0;background:linear-gradient(180deg,#2563EB,#3B82F6);color:#fff;padding:16px 10px}
+.lato .m{font-size:17px;font-weight:800;padding:0 6px}.lato .ad{font-size:9px;font-weight:700;letter-spacing:1px;padding:4px 6px 26px;opacity:.85}
+.lato span{display:block;padding:10px 14px;border-radius:10px;margin-bottom:4px;font-size:14px}.lato .on{background:rgba(255,255,255,.22);font-weight:700}
+.centro{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.lista{overflow:auto;flex:1}
+.barra{background:#EFF6FF;border-bottom:1px solid #DBEAFE;padding:12px 24px}.barra b{font-size:18px;display:block}.barra small{font-size:12px;color:#6B7280}
+.corpo{padding:24px 24px 30px}
+.eti{font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.tes{display:flex;gap:8px;margin-bottom:12px}.tes div{width:178px;height:94px;background:#fff;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(16,24,40,.07)}.tes div b{display:block;font-size:20px;color:#1D4ED8}
+.chips{display:flex;gap:6px;margin-bottom:14px;font-size:12px}.chips span{padding:6px 12px;border-radius:999px;font-weight:500;background:#fff;color:#6B7280;border:1px solid #E5E7EB}.chips .on{background:#2563EB;color:#fff;border-color:#2563EB}
+.tela{border:2px solid #2563EB;border-radius:16px;background:#F7F8FB;box-shadow:0 4px 16px rgba(37,99,235,.16);overflow:hidden}
+.testa{background:#EFF6FF;padding:13px 16px;display:flex;align-items:center;gap:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.z{min-width:0}.z b{display:block;font-size:15px;color:#111827}.z small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px}.z2 b{font-size:13.5px}
+.pst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:#fff;color:#1D4ED8;border:1px solid #93C5FD}
+.met{flex-shrink:0;width:96px;text-align:center;background:#F3F5F9;border-radius:10px;padding:6px 8px}.met b{display:block;font-size:14px;color:#374151}.met small{display:block;font-size:10px;font-weight:600;text-transform:uppercase;color:#6B7280}
+.met.blu{background:#EFF6FF}.met.blu b,.met.blu small{color:#1D4ED8}
+.azioni{background:#EFF6FF;padding:0 16px 12px;display:flex;gap:8px;align-items:center}
+.pa{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #BFDBFE;color:#1D4ED8;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pa .c{background:#EFF6FF;border-radius:999px;font-size:10px;padding:1px 7px}
+.sch{min-width:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 13px}
+.sch h4{margin:0 0 8px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;color:#0F1B33;min-height:26px}.sch h4:before{content:"";width:3px;height:13px;background:#2563eb;border-radius:2px;flex-shrink:0}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;padding:6px 0;border-bottom:1px solid #F5F7FA}.r b{font-weight:600}.r>span{color:#6B7280;text-align:right;overflow-wrap:anywhere}
+.voce{display:flex;gap:10px;align-items:center;font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;margin-bottom:12px}.voce i{font-style:normal;background:#EEF1F5;color:#5B6779;border-radius:999px;padding:3px 10px;font-size:11px;text-transform:none}
+.campo{border:1.5px solid #E5E7EB;border-radius:999px;padding:8px 14px;font-size:12px;color:#9AA3B2}
+.riga2{margin-top:12px;background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:14px}
+/* ===== la proposta: stessi pezzi delle altre schede ===== */
+.r.c{align-items:center;padding:4px 0;min-height:35px}
+.r .forte{color:#111827;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}
+.due{display:flex;gap:6px}
+.ch{font-weight:600;font-size:11.5px;padding:4px 11px;border-radius:999px;border:1.5px solid #E5E7EB;color:#55637A;background:#fff;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.ch:hover{border-color:#BFDBFE}
+.ch.on{border-color:#93C5FD;background:#EFF6FF;color:#1D4ED8}
+.cfd{display:inline-flex;align-items:baseline;gap:5px;border:1.5px solid #BFDBFE;border-radius:999px;padding:4px 13px;background:#fff;font-size:13px;line-height:16px;font-weight:700;color:#0F172A;font-variant-numeric:tabular-nums;cursor:text;transition:border-color .15s,box-shadow .15s}
+.cfd:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.cfd input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0;text-align:right;outline:none;caret-color:#2563EB}
+.cfd input::placeholder{color:#A9B4C4;font-weight:500;font-size:11.5px}
+.mt{border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#1D4ED8;background:#EFF6FF;width:28px;height:26px;margin-left:auto;flex-shrink:0;transition:background .15s}
+.mt:hover{background:#DBEAFE}
+.mt.ok{background:#2563EB;color:#fff}
+.pm{flex:1;min-height:0;overflow:auto;background:#F7F9FC;border-radius:10px;padding:8px 12px;font-size:12.5px;line-height:19px;color:#1F2937;white-space:pre-line}
+textarea.edit{display:block;width:100%;flex:1;min-height:0;font:inherit;font-size:12.5px;line-height:19px;color:#111827;border:1.5px solid #60A5FA;box-shadow:0 0 0 3px rgba(37,99,235,.12);border-radius:10px;background:#fff;resize:none;outline:none;padding:7px 11px}
+.spunta{display:flex;align-items:center;gap:7px;color:#3E4C63;cursor:pointer;width:fit-content;font-size:11.5px}
+.spunta i{width:16px;height:16px;border-radius:5px;border:1.5px solid #C5CEDB;display:inline-flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.spunta.si i{background:#2563EB;border-color:#2563EB}
+.err{color:#A94444;font-weight:600;font-size:11.5px}
+b.cf{font-weight:700;color:#0F172A}
+.pinv{height:36px;border-radius:999px;background:#2563EB;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;transition:background .15s}
+.pinv:hover{background:#1D4ED8}
+.vuoto{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#8A94A6;line-height:1.55;padding:0 22px}
+.attesa{font-size:11.5px;color:#6B7280}
+/* ===== A: la sesta scheda ===== */
+.vA .schede{padding:14px;display:flex;gap:10px;align-items:stretch}
+.vA .sch{flex:1;height:384px}
+.pm.fermo{flex:none}
+.vA .prop{flex:0 0 372px;display:flex;flex-direction:column}
+.vA .prn{display:flex;gap:6px;align-items:center;margin:8px 0}
+.vA .spunta{margin-top:7px}
+.vA .err{margin-top:7px}
+.vA .pinv{margin-top:9px;align-self:center;padding:0 22px;height:34px}
+/* ===== B: la riga sotto, in colonna con le schede ===== */
+.vB .schede{padding:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.vB .sch{min-height:236px}
+.vB .p1{grid-column:1/3;min-height:0;height:186px}
+.vB .p2{grid-column:3/6;min-height:0;height:186px;display:flex;flex-direction:column}
+.vB .p2 h4{gap:6px}
+.vB .p2 h4 .nome{margin-right:8px}
+.vB .pm{font-size:13px;line-height:21px;padding:9px 14px}
+.vB textarea.edit{font-size:13px;line-height:21px;padding:8px 13px}
+.vB .piede{display:flex;align-items:center;gap:16px;margin-top:9px;min-height:36px;flex-shrink:0}
+.vB .pinv{margin-left:auto;padding:0 30px}
+</style></head><body>
+<div class="mk"><b>MOCKUP DAL VIVO</b>
+  <button data-az="ver" data-v="A" id="vA">A · la sesta scheda</button>
+  <button data-az="ver" data-v="B" id="vB">B · la riga sotto, in colonna</button>
+  <button class="rif" data-az="ver" data-v="">Ricomincia</button>
+  <span class="sp">La Proposta è un riquadro fisso della pratica: non si apre e non sposta niente. Qui non parte niente davvero.</span>
+</div>
+<div id="app"></div>
+<script>
+const NOME='Luca'
+const MESSAGGI={
+  vendere:{nome:'Vuole venderla',
+    demo:"Ciao Luca, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la Demolizione Gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.",
+    cifra:"Ciao Luca, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, possiamo proporti {cifra}. Se accetti, ritiriamo il veicolo a domicilio, dove si trova."},
+  demolire:{nome:'Vuole demolire',
+    demo:"Ciao Luca, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non possiamo riconoscerti una cifra: per il valore e le condizioni generali risulterebbe antieconomico. Ti offriamo però la Demolizione Gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.",
+    cifra:"Ciao Luca, grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, per la demolizione possiamo riconoscerti {cifra}. Se accetti, ritiriamo il veicolo a domicilio, dove si trova."},
+  altro:{nome:'Altro',demo:'Ciao Luca, ',cifra:'Ciao Luca, ',libero:true},
+}
+const nuovo=v=>({ver:v,tipo:null,cifra:'',pronto:'vendere',testi:{},modifica:false,salva:true,inviata:null,errore:''})
+let S=nuovo('A')
+
+// ---------- disegni ----------
+const svg=(d,l)=>`<svg width="${l}" height="${l}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+const AUTO='<span style="color:#2563eb;display:flex">'+svg('<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',22)+'</span>'
+const MATITA=svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',14)
+const FATTO=svg('<polyline points="20 6 9 17 4 12"/>',14)
+
+// ---------- testi ----------
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+const mila=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')
+const euro=n=>mila(n)+' €'
+const chiave=()=>S.pronto+'_'+S.tipo
+const base=()=>S.testi[chiave()]??MESSAGGI[S.pronto][S.tipo]
+const cifraDetta=()=>S.cifra?euro(S.cifra):'[cifra]'
+const testoHtml=()=>esc(base()).split('{cifra}').join('<b class="cf">'+cifraDetta()+'</b>')
+const testoCampo=()=>base().split('{cifra}').join(cifraDetta())
+const ritoccato=()=>!MESSAGGI[S.pronto].libero&&S.testi[chiave()]!==undefined
+function chiudiModifica(){salvaModifica();S.modifica=false}
+function salvaModifica(){
+  const t=document.querySelector('textarea.edit'); if(!t)return
+  let v=t.value; if(S.tipo==='cifra')v=v.split(cifraDetta()).join('{cifra}')
+  if(v===MESSAGGI[S.pronto][S.tipo])delete S.testi[chiave()]; else S.testi[chiave()]=v
+}
+
+// ---------- i pezzi della proposta, uguali in A e in B ----------
+const r=(k,v)=>`<div class="r"><b>${k}</b><span>${v}</span></div>`
+const larghezza=()=>S.cifra?(mila(S.cifra).length+.4)+'ch':'5.4ch'
+const rigaRichiesta=()=>`<div class="r"><b>Cifra richiesta</b><span class="forte">2.500 €</span></div>`
+const rigaScelta=()=>`<div class="r c"><b>Cosa proponi</b><div class="due"><button class="ch ${S.tipo==='demo'?'on':''}" data-az="tipo" data-tipo="demo">Demolizione Gratuita</button><button class="ch ${S.tipo==='cifra'?'on':''}" data-az="tipo" data-tipo="cifra">Una cifra</button></div></div>`
+const rigaCifra=()=>S.tipo==='cifra'?`<div class="r c"><b><label for="cifra">La tua cifra</label></b><label class="cfd"><input id="cifra" inputmode="numeric" autocomplete="off" placeholder="scrivi" value="${S.cifra?mila(S.cifra):''}" style="width:${larghezza()}"><span>€</span></label></div>`:''
+const pronti=()=>Object.entries(MESSAGGI).map(([k,m])=>`<button class="ch ${S.pronto===k?'on':''}" data-az="pronto" data-k="${k}">${m.nome}</button>`).join('')
+const matita=()=>`<button class="mt ${S.modifica?'ok':''}" data-az="matita" aria-label="${S.modifica?'Chiudi la modifica':'Modifica il messaggio'}" title="${S.modifica?'Fatto':'Modifica il messaggio'}">${S.modifica?FATTO:MATITA}</button>`
+const messaggio=()=>S.modifica?`<textarea class="edit" aria-label="Messaggio per il cliente">${esc(testoCampo())}</textarea>`:`<div class="pm" id="msg">${testoHtml()}</div>`
+const spunta=()=>ritoccato()||S.modifica&&!MESSAGGI[S.pronto].libero?`<button class="spunta ${S.salva?'si':''}" data-az="salva"><i>${S.salva?svg('<polyline points="20 6 9 17 4 12"/>',10):''}</i>Salva come nuovo testo di "${MESSAGGI[S.pronto].nome}"</button>`:''
+const errore=()=>S.errore?`<div class="err" role="alert">${S.errore}</div>`:''
+const inviataRighe=()=>r('Cifra richiesta','2.500 €')+`<div class="r"><b>Proposta inviata</b><span class="forte">${S.inviata.tipo==='cifra'?euro(S.inviata.cifra):'Demolizione Gratuita'}</span></div>`+r('Inviata','oggi')+r('Risposta del cliente','in attesa')
+const inviataTesto=()=>`<div class="pm fermo">${S.inviata.testo}</div>`
+
+// ---------- A: la sesta scheda ----------
+function schedaA(){
+  if(S.inviata)return `<div class="sch prop"><h4>Proposta</h4>${inviataRighe()}<div style="height:8px;flex-shrink:0"></div>${inviataTesto()}</div>`
+  return `<div class="sch prop"><h4>Proposta</h4>${rigaRichiesta()}${rigaScelta()}${rigaCifra()}${S.tipo
+    ?`<div class="prn">${pronti()}${matita()}</div>${messaggio()}${spunta()}${errore()}<button class="pinv" data-az="invia">Invia la proposta</button>`
+    :`<div class="vuoto">Scegli cosa proporre.<br>Qui sotto compare il messaggio, già scritto.</div>`}</div>`
+}
+// ---------- B: la riga sotto ----------
+function rigaB(){
+  if(S.inviata)return `<div class="sch p1"><h4>Proposta</h4>${inviataRighe()}</div><div class="sch p2"><h4>Messaggio inviato al cliente</h4>${inviataTesto()}</div>`
+  return `<div class="sch p1"><h4>Proposta</h4>${rigaRichiesta()}${rigaScelta()}${rigaCifra()}</div>
+  <div class="sch p2"><h4><span class="nome">Messaggio per il cliente</span>${S.tipo?pronti()+matita():''}</h4>${S.tipo
+    ?`${messaggio()}<div class="piede">${spunta()}${errore()}<button class="pinv" data-az="invia">Invia la proposta</button></div>`
+    :`<div class="vuoto">Scegli cosa proporre nel riquadro qui a sinistra: il messaggio compare qui, già scritto.</div>`}</div>`
+}
+
+// ---------- la lista ----------
+const sch=(t,righe)=>`<div class="sch"><h4>${t}</h4>${righe}</div>`
+function lista(){
+  const inv=S.inviata
+  const met=inv?(inv.tipo==='cifra'?`<div class="met blu"><b>${euro(inv.cifra)}</b><small>proposta</small></div>`:`<div class="met blu"><small>demolizione</small><b style="font-size:12.5px">Gratuita</b></div>`):`<div class="met"><b>0g</b><small>da valutare</small></div>`
+  return `<div class="lista v${S.ver}"><div class="barra"><b>Valutazioni</b><small>2 totali · ${inv?0:1} da valutare</small></div><div class="corpo">
+<div class="eti">Flusso valutazioni</div>
+<div class="tes"><div><b>${inv?0:1}</b>Da valutare</div><div><b>${inv?1:0}</b>Proposta inviata</div><div><b style="color:#1F7A43">1</b>Passata a demolizione</div><div><b>0</b>Rifiutata</div><div><b style="color:#9AA3B2">0</b>Chiusa</div></div>
+<div class="chips"><span class="on">Tutte 2</span><span>Chiuse 0</span></div>
+<div class="tela"><div class="testa"><div class="ico">${AUTO}</div><div class="z" style="flex:1.6"><b>AB123CD · Fiat Punto · 2010 · 140.000 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>Luca Bianchi</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst">${inv?'Proposta inviata':'Da valutare'}</span></div>${met}</div>
+<div class="azioni"><span class="pa">Documenti e Foto <span class="c">4</span></span></div>
+<div class="schede">${sch('Cronologia e Note',(inv?`<div class="voce"><span>oggi</span><i>Proposta inviata</i></div>`:'')+`<div class="voce"><span>19 nov<br>16:27</span><i>Richiesta valutazione</i></div><div class="campo">Scrivi una nota privata…</div>`)
+ +sch('Cliente',r('Nome','Luca Bianchi')+r('Telefono','333 1234567')+r('CF','BNCLCU80A01F205X')+r('Email','luca.bianchi@esempio.it'))
+ +sch('Casistiche',r('Casistica','Persona fisica')+r('Fermo Amministrativo','No')+r('Targhe','Presenti sul mezzo'))
+ +sch('Veicolo',r('Targa','AB123CD')+r('Marca','Fiat')+r('Modello','Punto')+r('Anno','2010')+r('Km','140.000')+r('Cambio','Manuale')+r('Alimentazione','Benzina'))
+ +sch('Dove si trova',r('Indirizzo','Viale Leonardo da Vinci 12, Trezzano sul Naviglio'))
+ +(S.ver==='A'?schedaA():rigaB())}</div>
+</div>
+<div class="riga2"><div class="ico">${AUTO}</div><div class="z" style="flex:1.6"><b>EF456GH · Fiat Panda · 2008 · 25.000 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>Mario Rossi</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst" style="background:#DCF3E4;color:#1F7A43;border-color:transparent">Passata a demolizione</span></div><div class="met blu"><small>demolizione</small><b style="font-size:12.5px">Gratuita</b></div></div>
+</div></div>`
+}
+
+// ---------- il motore ----------
+const app=document.getElementById('app')
+function disegna(fuoco){
+  document.getElementById('vA').className=S.ver==='A'?'on':''
+  document.getElementById('vB').className=S.ver==='B'?'on':''
+  app.innerHTML='<div class="lato"><div class="m">NoiDemoliamo</div><div class="ad">ADMIN</div><span>Pratiche</span><span class="on">Valutazioni</span><span>Demolitori</span></div><div class="centro">'+lista()+'</div>'
+  const t=document.querySelector('textarea.edit')
+  if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+  else if(fuoco){const c=document.getElementById('cifra'); if(c&&!S.cifra)c.focus()}
+}
+function invia(){
+  if(S.modifica)salvaModifica()
+  if(S.tipo==='cifra'&&!S.cifra){S.errore='Scrivi la cifra.';disegna(true);return}
+  if(!testoCampo().trim()||testoCampo().trim()==='Ciao Luca,'){S.errore='Scrivi il messaggio per il cliente.';disegna();return}
+  S.modifica=false;S.inviata={tipo:S.tipo,cifra:S.cifra,testo:testoHtml()};S.errore='';disegna()
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-az]'); if(!b)return
+  const az=b.dataset.az
+  if(az==='ver'){S=nuovo(b.dataset.v||S.ver);disegna();return}
+  if(az==='tipo'){if(S.modifica)chiudiModifica();S.tipo=b.dataset.tipo;S.modifica=!!MESSAGGI[S.pronto].libero;S.errore='';disegna(true);return}
+  if(az==='pronto'){if(S.modifica)chiudiModifica();S.pronto=b.dataset.k;S.modifica=!!MESSAGGI[S.pronto].libero;S.errore=''}
+  if(az==='matita'){if(S.modifica)chiudiModifica();else S.modifica=true}
+  if(az==='salva'){if(S.modifica)salvaModifica();S.salva=!S.salva}
+  if(az==='invia'){invia();return}
+  disegna()
+})
+document.addEventListener('input',e=>{
+  if(e.target.id!=='cifra')return
+  S.cifra=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,6)
+  e.target.value=S.cifra?mila(S.cifra):''
+  e.target.style.width=larghezza()
+  const m=document.getElementById('msg'); if(m)m.innerHTML=testoHtml()
+  if(S.errore){S.errore='';const q=document.querySelector('.err'); if(q)q.remove()}
+})
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='cifra'){e.preventDefault();e.target.blur()}
+  if(e.key==='Escape'&&S.modifica){chiudiModifica();disegna()}
+})
+// per le foto di controllo: #v=B&t=cifra&c=2000&m=1&inv=1
+const P=new URLSearchParams(location.hash.slice(1))
+if(P.get('v'))S=nuovo(P.get('v'))
+if(P.get('t'))S.tipo=P.get('t')
+if(P.get('c'))S.cifra=P.get('c')
+if(P.get('m'))S.modifica=true
+if(P.get('inv'))S.inviata={tipo:S.tipo,cifra:S.cifra,testo:testoHtml()}
+disegna(true)
+</script></body></html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup - La proposta dall'admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ECEDF1;font-family:Inter,Segoe UI,Arial,sans-serif;color:#0F1B33}
+.nota{background:#0F1B33;color:#fff;padding:12px 22px;font-size:13px;line-height:1.55}.nota b{color:#93C5FD}
+.pag{max-width:1560px;margin:0 auto;padding:22px 22px 60px}
+h2{font-size:15px;margin:30px 0 4px;display:flex;align-items:center;gap:10px}h2 .l{background:#2563EB;color:#fff;border-radius:8px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2 .cons{background:#DCF3E4;color:#1F7A43;font-size:10.5px;border-radius:999px;padding:3px 10px}
+.sp{font-size:13px;color:#3E4C63;line-height:1.6;margin:0 0 12px;max-width:1000px}
+.tela{position:relative;border:2px solid #2563EB;border-radius:16px;background:#F7F8FB;box-shadow:0 4px 16px rgba(37,99,235,.16);overflow:hidden}
+.testa{background:#EFF6FF;padding:13px 16px;display:flex;align-items:center;gap:14px}
+.ico{width:46px;height:46px;border-radius:12px;background:#DBEAFE;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.z{min-width:0}.z b{display:block;font-size:15px;color:#111827}.z small{display:block;font-size:12.5px;color:#4B5563;margin-top:2px}
+.z2 b{font-size:13.5px}
+.pst{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 11px;background:#fff;color:#1D4ED8;border:1px solid #93C5FD}
+.met{flex-shrink:0;width:96px;text-align:center;background:#F3F5F9;border-radius:10px;padding:6px 8px}.met b{display:block;font-size:14px;color:#374151}.met small{font-size:10px;font-weight:600;text-transform:uppercase;color:#6B7280}
+.azioni{background:#EFF6FF;padding:0 16px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pa{position:relative;display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #BFDBFE;color:#1D4ED8;font-size:11.5px;font-weight:700;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.pa.on{background:#DBEAFE}.pa .c{background:#EFF6FF;border-radius:999px;font-size:10px;padding:1px 7px}.pa.nuova{box-shadow:0 0 0 3px #D7F5E1}
+.schede{padding:14px 14px 16px;display:flex;gap:10px;align-items:stretch}
+.sch{flex:1;min-width:0;background:#fff;border:1.5px solid #E5E7EB;border-radius:12px;padding:11px 13px;min-height:300px}
+.sch h4{margin:0 0 8px;font-size:12px;display:flex;align-items:center;gap:7px}.sch h4:before{content:"";width:3px;height:13px;background:#2563eb;border-radius:2px}
+.r{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0;border-bottom:1px solid #F1F3F6}.r b{font-weight:600}.r span{color:#4B5563;text-align:right}
+.voce{display:flex;gap:10px;align-items:center;font-size:10px;color:#6B7280;font-weight:700;text-transform:uppercase;margin-bottom:12px}.voce i{font-style:normal;background:#EEF1F5;color:#5B6779;border-radius:999px;padding:3px 10px;font-size:11px;text-transform:none}
+.campo{border:1.5px solid #E5E7EB;border-radius:999px;padding:8px 14px;font-size:12px;color:#9AA3B2}
+/* i pezzi della proposta */
+.tess{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tess div{border:1.5px solid #E5E7EB;border-radius:10px;padding:9px 10px;font-size:12px;font-weight:700;background:#fff;color:#1F2937}.tess .on{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+.et{font-size:10.5px;font-weight:700;color:#5B6779;text-transform:uppercase;margin:11px 0 5px}
+.pre{display:flex;gap:6px;flex-wrap:wrap}.pre span{font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;border:1.5px solid #E5E7EB;color:#1F2937;background:#fff}.pre .on{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+.area{margin-top:6px;border:1.5px solid #E5E7EB;border-radius:9px;background:#fff;padding:8px 10px;font-size:12.5px;line-height:1.55;color:#111827}
+.inv{display:inline-block;background:#2563EB;color:#fff;font-size:11.5px;font-weight:700;border-radius:999px;padding:8px 16px;margin-top:11px}
+.sec{display:inline-block;background:#fff;color:#1F2937;border:1.5px solid #E5E7EB;font-size:11.5px;font-weight:700;border-radius:999px;padding:7px 14px;margin-top:11px}
+.vede{margin-top:6px;border:1.5px dashed #BFDBFE;border-radius:10px;background:#F8FAFF;padding:10px 12px}.vede .pt{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1D4ED8}.vede .pc{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:1px}.vede .ps{font-size:11.5px;color:#374151;margin-top:4px;line-height:1.5}.vede .pm{font-size:11.5px;color:#6B7280;margin-top:6px;line-height:1.5}
+.imp{display:flex;align-items:center;gap:6px}.imp span.c{width:110px;border:1.5px solid #E5E7EB;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:700;background:#fff}
+/* A: pannello da destra */
+.velo{position:absolute;inset:0;background:rgba(15,23,42,.28)}
+.pann{position:absolute;top:0;right:0;bottom:0;width:440px;background:#fff;box-shadow:-12px 0 34px rgba(15,23,42,.22);padding:18px 20px;overflow:hidden}
+.pann h3{margin:0;font-size:15px;display:flex;justify-content:space-between}.pann h3 span{color:#6B7280;font-weight:500}.pann .chi{font-size:12px;color:#5B6779;margin-top:3px}
+/* B: nuvoletta */
+.nuv{position:absolute;top:calc(100% + 8px);left:0;width:430px;background:#fff;border:1.5px solid #E5E7EB;border-radius:13px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:13px 14px;z-index:6;white-space:normal;font-weight:400;color:#0F1B33}
+.nuv .tt{font-size:12px;font-weight:700}.nuv.stretta{width:300px}
+.dopo{margin-top:12px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.dopo .cap{font-size:11px;font-weight:700;color:#5B6779;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.fin{background:#fff;border:1.5px solid #E5E7EB;border-radius:14px;padding:12px 14px}
+ul.pc{margin:6px 0 0;padding-left:18px;font-size:13px;color:#3E4C63;line-height:1.7}
+</style></head><body>
+<div class="nota"><b>LA PROPOSTA DALL'ADMIN</b> · dove scegli tra demolizione gratuita e cifra, e come scrivi al cliente. Tre strade: A, B, C. In tutte: il messaggio arriva già scritto, lo cambi coi messaggi pronti o a mano. Niente di questa pagina è ancora nel sito.</div>
+<div class="pag" id="pag"></div>
+<script>
+const MSG=`Grazie per aver scelto NoiDemoliamo. Dopo un'attenta valutazione del tuo veicolo, non siamo interessati all'acquisto: per il valore e le condizioni generali risulterebbe antieconomico. Se non dovessi trovare un acquirente, ti offriamo la demolizione gratuita: ritiriamo il veicolo a domicilio, dove si trova, e tutti i costi sono a carico nostro. Riceverai il Certificato di Rottamazione.`
+const MSGC=MSG.slice(0,150)+'…'
+const auto=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`
+const testa=`<div class="testa"><div class="ico">${auto}</div><div class="z" style="flex:1.6"><b>DDSSSD · aaa aaa · 111 · 1.111 km</b><small>autovettura</small></div><div class="z z2" style="flex:1.3"><b>piooo</b><small>Persona fisica</small></div><div class="z" style="flex:1.4"><span class="pst">Da valutare</span></div><div class="met"><b>0g</b><small>da valutare</small></div></div>`
+const doc=`<span class="pa">Documenti e Foto <span class="c">3</span></span>`
+const sch=(t,righe)=>`<div class="sch"><h4>${t}</h4>${righe}</div>`
+const r=(k,v)=>`<div class="r"><b>${k}</b><span>${v}</span></div>`
+const cinque=sch('Cronologia e Note',`<div class="voce"><span>19 nov<br>16:27</span><i>Richiesta valutazione</i></div><div class="campo">Scrivi una nota privata…</div>`)
+ +sch('Cliente',r('Nome','piooo')+r('Telefono','5555665')+r('CF','DDDDDDDDDDDDDDDD')+r('Email','3test@test.com'))
+ +sch('Casistiche',r('Casistica','Persona fisica')+r('Fermo Amministrativo','No')+r('Targhe','Presenti sul mezzo'))
+ +sch('Veicolo',r('Targa','DDSSSD')+r('Marca','aaa')+r('Modello','aaa')+r('Anno','111')+r('Km','1.111')+r('Cambio','Manuale')+r('Alimentazione','Benzina'))
+ +sch('Dove si trova',r('Indirizzo','Viale Leonardo da Vinci, Trezzano sul Naviglio'))
+const tessere=`<div class="tess"><div class="on">Proponiamo la demolizione gratuita</div><div>Proponiamo una cifra</div></div>`
+const pronti=`<div class="et">Messaggio per il cliente</div><div class="pre"><span class="on">Voleva venderla</span><span>Voleva demolirla</span></div>`
+const vede=`<div class="et">Il cliente vedrà</div><div class="vede"><div class="pt">La nostra proposta</div><div class="pc">Demolizione gratuita</div><div class="ps">Ritiro a domicilio incluso, costi di rottamazione inclusi, spese PRA incluse. Consegna del Certificato di Rottamazione.</div><div class="pm">${MSGC}</div></div>`
+
+const A=`<h2><span class="l">A</span>Una pillola "Proposta" e il pannello da destra <span class="cons">la consiglio</span></h2>
+<p class="sp">Come <b>Assegnazione</b> nelle pratiche: una pillola nella fila delle azioni apre il pannello che scivola da destra. Il riquadro "Risposta al cliente" sparisce e le schede restano le stesse cinque della demolizione. C'è spazio per il messaggio intero e per vedere cosa leggerà il cliente.</p>
+<div class="tela" style="min-height:640px">${testa}<div class="azioni">${doc}<span class="pa on nuova">Proposta</span></div><div class="schede">${cinque}</div>
+<div class="velo"></div><div class="pann"><h3>Proposta al cliente <span>✕</span></h3><div class="chi">DDSSSD · aaa aaa · piooo</div><div style="height:12px"></div>${tessere}${pronti}<div class="area">${MSG}</div>${vede}<span class="inv">Invia la proposta</span></div></div>
+<div class="dopo"><div><div class="cap">Dopo l'invio, la fila delle azioni</div><div class="fin"><div class="azioni" style="background:none;padding:0">${doc}<span class="pa">Proposta <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div></div></div><div style="max-width:560px"><div class="cap">E nel pannello</div><div class="fin" style="font-size:12.5px;line-height:1.6;color:#3E4C63">La proposta inviata, con <b>Cambia la proposta</b> e <b>Chiudi senza seguito</b>. Quello che è successo si legge comunque nella Cronologia.</div></div></div>`
+
+const B=`<h2><span class="l">B</span>Due pillole nella fila delle azioni, ognuna con la sua nuvoletta</h2>
+<p class="sp">Come <b>Trattativa</b> nelle pratiche: clicchi "Proponi demolizione gratuita" e sotto la pillola si apre la nuvoletta col messaggio già scritto; "Proponi una cifra" apre la sua, con l'importo. È la più veloce (due clic per inviare), ma la nuvoletta è stretta per un messaggio lungo e non mostra cosa vedrà il cliente.</p>
+<div class="tela" style="min-height:520px;overflow:visible">${testa}<div class="azioni">${doc}<span class="pa on nuova">Proponi demolizione gratuita<div class="nuv"><div class="tt">Proponi la demolizione gratuita</div>${pronti}<div class="area">${MSG}</div><div style="text-align:right"><span class="inv">Invia la proposta</span></div></div></span><span class="pa nuova">Proponi una cifra</span></div><div class="schede">${cinque}</div></div>
+<div class="dopo"><div><div class="cap">La nuvoletta di "Proponi una cifra"</div><div class="nuv stretta" style="position:static"><div class="tt">Proponi una cifra</div><div class="et">Importo</div><div class="imp"><span class="c">300</span><b style="font-size:12.5px">€</b></div><div class="et">Due righe per il cliente (facoltativo)</div><div class="area" style="color:#9AA3B2">Es. Pagamento al ritiro.</div><div style="text-align:right"><span class="inv">Invia la proposta</span></div></div></div><div><div class="cap">Dopo l'invio, la fila delle azioni</div><div class="fin"><div class="azioni" style="background:none;padding:0">${doc}<span class="pa">Proposta inviata <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span></div></div><div style="font-size:12px;color:#5B6779;margin-top:6px;max-width:330px;line-height:1.5">Le due pillole diventano una. La sua nuvoletta ha "Cambia la proposta" e "Chiudi senza seguito".</div></div></div>`
+
+const C=`<h2><span class="l">C</span>Il riquadro resta dov'è, in fondo alle schede</h2>
+<p class="sp">Il cambiamento più piccolo: stessa scheda di oggi a destra, con le parole nuove, i messaggi pronti e il messaggio già scritto. Però resta una sesta scheda che la demolizione non ha, e stringe le altre.</p>
+<div class="tela">${testa}<div class="azioni">${doc}</div><div class="schede">${cinque}<div class="sch" style="flex:1.5;border-color:#93C5FD"><h4>Proposta al cliente</h4>${tessere}${pronti}<div class="area">${MSGC}</div><span class="inv">Invia la proposta</span></div></div></div>`
+
+const FINE=`<div class="fin" style="margin-top:28px"><b style="font-size:14px">Uguale in tutte e tre</b><ul class="pc">
+<li>Le due scelte si chiamano "Proponiamo la demolizione gratuita" e "Proponiamo una cifra". Mai detto chi compra.</li>
+<li>Scelta la demolizione, il messaggio "Voleva venderla" è già scritto. Tocchi "Voleva demolirla" e cambia. Lo puoi ritoccare a mano prima di inviare.</li>
+<li>Il cliente legge: "Demolizione gratuita", la riga fissa di cosa comprende, poi il tuo messaggio.</li>
+<li>Per la cifra: importo e due righe facoltative, come oggi.</li>
+<li>Via il riquadro azzurro di spiegazione in fondo ("Il cliente la trova nella sua area personale…").</li>
+</ul></div>`
+const quale={'#a':A,'#b':B,'#c':C+FINE}[location.hash]
+document.getElementById('pag').innerHTML=quale||(A+B+C+FINE)
+if(quale)document.querySelector('.nota').style.display='none'
+</script></body></html>
