@@ -402,6 +402,12 @@ body {
    - su PC la cima del titolo sta alla stessa altezza del primo campo.
    ============================================================ */
 .flusso-modulo { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+/* ⭐ 25/12 (Davide, iPhone): sul telefono il modulo non ha l'effetto elastico.
+   Tirando giù col dito la testata blu si staccava dalla zona dell'orario e
+   in mezzo si vedeva il fondo chiaro. */
+@media (max-width: 639.98px) {
+  html:has(main.flusso-modulo) { overscroll-behavior-y: none; }
+}
 .flusso-destra, .passo-campi { display: flex; flex-direction: column; gap: 18px; }
 .flusso-destra > :has(> .piede-passo) { flex: 1; }
 .passo-scelte { display: flex; flex-direction: column; gap: 10px; }
