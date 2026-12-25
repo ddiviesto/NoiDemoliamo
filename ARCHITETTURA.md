@@ -104,7 +104,7 @@ RESEND_API_KEY=... + EMAIL_FROM=...   (finché mancano, gli inviti danno il link
 
 **URL**: https://egsufeczoroxqnagzqfq.supabase.co · **Admin email hardcoded**: `ddiviesto@gmail.com`
 
-⚠️ **Free tier**: il progetto va in pausa dopo ~7 giorni di inattività (sintomo tipico: "Failed to fetch" alla creazione pratica) → aprire la dashboard ogni 5-6 giorni. Al lancio: Supabase Pro (~25$/mese).
+⚠️ **Free tier**: il progetto va in pausa dopo ~7 giorni di inattività (sintomo tipico: "Failed to fetch" alla creazione pratica). ⭐ **La sveglia** (25/12): una volta al giorno il cron di Vercel (`vercel.json`) chiama `/api/sveglia`, che fa una piccola lettura e tiene attivo il database. Supabase non lo garantisce, e un progetto già in pausa si riaccende solo a mano dalla dashboard ("Restore project"). Al lancio: Supabase Pro (~25$/mese), che non va mai in pausa.
 
 ### Buckets Storage
 
