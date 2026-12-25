@@ -54,16 +54,19 @@ export default function Login() {
     <main className="flusso-scena min-h-screen flex justify-center sm:p-7 sm:pt-8 bg-white">
       {/* ⭐ 05/10 (mockup C approvato): su PC la scatola resta piccola e centrata ma sta sul fondo lilla, con l'isola in cima */}
       <div className="w-full sm:max-w-[1000px] flex flex-col items-center">
-      <IsolaSito className="w-full mb-8" destra={<Link href="/" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</Link>} />
+      <IsolaSito versoSito className="w-full mb-8" destra={<Link href="/" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</Link>} />
       <div className="w-full sm:max-w-md bg-white sm:rounded-3xl sm:shadow-lg overflow-hidden min-h-screen sm:min-h-0" style={{ alignSelf: 'center' }}>
 
         {/* TESTATA BLU ALTA col benvenuto e il logo a cavallo (mockup approvato) */}
         <div className="relative text-white px-4 pt-3.5 pb-12" style={{ background: 'linear-gradient(120deg, #1d4ed8 0%, #2563eb 55%, #3b82f6 100%)' }}>
-          {/* ⭐ 07/11 (Davide): via la freccia indietro, è il marchio che riporta al sito
-              (su PC c'è anche la pillola "Torna al sito" nell'isola) */}
-          <Link href="/" aria-label="Torna al sito" className="inline-flex items-center" style={{ minHeight: 38 }}>
+          {/* ⭐ 25/12 (Davide): su PC questo marchio è solo una scritta, al sito riporta
+              quello dell'isola in alto. Sul telefono l'isola non c'è: qui resta cliccabile. */}
+          <Link href="/" aria-label="Torna al sito" className="inline-flex sm:hidden items-center" style={{ minHeight: 38 }}>
             <Marchio misura={17} chiaro />
           </Link>
+          <div className="hidden sm:flex items-center" style={{ minHeight: 38 }}>
+            <Marchio misura={17} chiaro />
+          </div>
           <h1 className="text-[22px] font-bold mt-4 leading-tight">Bentornato</h1>
           <p className="text-[13.5px] mt-1" style={{ color: '#DBEAFE' }}>Entra nella tua area personale</p>
           <div className="absolute left-6 -bottom-[37px] w-[74px] h-[74px] bg-white rounded-[20px] flex items-center justify-center" style={{ boxShadow: '0 8px 20px rgba(16,24,40,0.18)' }}>

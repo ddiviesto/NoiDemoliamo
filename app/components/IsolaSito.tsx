@@ -8,16 +8,20 @@
 // È la stessa isola dei flussi (GuscioFlusso) e della home.
 // ============================================================
 
+import Link from 'next/link'
 import Marchio from './Marchio'
 import { WhatsAppBarra } from './AiutoWhatsApp'
 
-export default function IsolaSito({ destra, className = '' }: { destra?: React.ReactNode; className?: string }) {
+export default function IsolaSito({ destra, className = '', versoSito }: { destra?: React.ReactNode; className?: string; versoSito?: boolean }) {
   return (
     <div
       className={`hidden sm:flex items-center justify-between gap-4 ${className}`}
       style={{ background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1px solid rgba(255,255,255,0.9)', boxShadow: '0 10px 30px rgba(15,27,51,0.10)', borderRadius: 999, padding: '8px 8px 8px 20px' }}
     >
-      <Marchio misura={20} />
+      {/* ⭐ 25/12 (Davide): nelle pagine di accesso il marchio dell'isola riporta al sito, come nella home e nei flussi */}
+      {versoSito
+        ? <Link href="/" aria-label="Torna al sito" className="inline-flex items-center" style={{ minHeight: 38 }}><Marchio misura={20} /></Link>
+        : <Marchio misura={20} />}
       {/* ⭐ 07/11 (Davide): l'aiuto WhatsApp sta nell'isola, prima di quello che vuole la pagina */}
       <span className="flex items-center gap-2.5"><WhatsAppBarra />{destra}</span>
     </div>
