@@ -2,88 +2,139 @@
 
 // ============================================================
 // IL PASSO DELLE FOTO — condiviso da demolizione e valutazione
-// ⭐ 05/10 (mockup "B1" + veste "Aria" scelti da Davide):
-//   · nessuna foto → le due righe "Scatta una foto" / "Carica dalla
-//     galleria" sul telefono; sul PC una riga sola "Scegli le foto dal
-//     dispositivo" (lì la fotocamera non serve)
-//   · dalla prima foto in poi → contatore con la pillola di stato, SOLO le
-//     foto vere con la ✕ bianca, le due pillole "Scatta / Galleria" (PC:
-//     "Scegli dal dispositivo"), l'incoraggiamento con l'ANELLO che si
-//     riempie (1/4, 2/4…), il bottone
-//   Niente riquadri tratteggiati, niente posti vuoti, niente foglietto.
-// Le uniche differenze tra i flussi sono decise da Davide (ARCHITETTURA,
-// regola d'oro 29): in valutazione le foto sono OBBLIGATORIE (`minime`),
-// il bottone resta spento finché non ci sono; in demolizione si può
-// continuare anche senza.
+// ⭐ 25/12 (mockup "foto-invito", B + D scelti da Davide):
+//   · nessuna foto → un riquadro con le FOTO STAMPATE della 500 (gli altri
+//     mezzi hanno il MAZZO di foto disegnato) e il bottone blu: "Scegli le
+//     foto" su PC, "Scatta una foto" / "Scegli dalla galleria" sul telefono
+//   · dalla prima foto in poi → contatore, le foto vere con la ✕ bianca e
+//     accanto la CASELLA CELESTE col mazzo, "Aggiungi altre foto", che su PC
+//     riempie sempre la riga; sul telefono due tasti disegnati. Sotto
+//     l'incoraggiamento con l'ANELLO che si riempie, poi il bottone
+//   · su PC le foto si TRASCINANO, prima e dopo, in qualsiasi punto della
+//     colonna: mentre si trascina la casella si accende, "Lascia qui le foto"
+//   Niente segno +, niente riquadri tratteggiati, niente posti vuoti.
+// La veste sta in globals.css ("IL PASSO DELLE FOTO").
+// `minime`: quante foto servono per continuare (0 = facoltative).
 // ============================================================
 
-import { useRef } from 'react'
-import { PiedePasso } from './PezziFlusso'
+import { useEffect, useRef, useState } from 'react'
+import { articoloDel } from '@/lib/nomiVeicolo'
+import type { TipoMezzo } from '@/types/pratica'
+import { ErrorBadge, PiedePasso } from './PezziFlusso'
 
 const CONSIGLIATE = 4
 
-const IconaCamera = ({ colore = '#1D4ED8', misura = 16 }: { colore?: string; misura?: number }) => (
-  <svg width={misura} height={misura} viewBox="0 0 24 24" fill="none" stroke={colore} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+const IconaCamera = ({ colore = '#1D4ED8' }: { colore?: string }) => (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={colore} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
 )
-const IconaGalleria = ({ colore = '#1D4ED8', misura = 16 }: { colore?: string; misura?: number }) => (
-  <svg width={misura} height={misura} viewBox="0 0 24 24" fill="none" stroke={colore} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
-)
-const IconaDispositivo = ({ colore = '#1D4ED8', misura = 16 }: { colore?: string; misura?: number }) => (
-  <svg width={misura} height={misura} viewBox="0 0 24 24" fill="none" stroke={colore} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+const IconaGalleria = ({ colore = '#1D4ED8' }: { colore?: string }) => (
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={colore} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" /></svg>
 )
 
-// La riga iniziale (quadrotto sfumato + freccia nel tondino)
-function RigaScelta({ icona, titolo, sotto, onClick, classe = '' }: { icona: React.ReactNode; titolo: string; sotto: string; onClick: () => void; classe?: string }) {
+// ---------- i disegni ----------
+function FotoDisegnata({ x, y, giro, classe }: { x: number; y: number; giro: number; classe: string }) {
   return (
-    <button type="button" onClick={onClick} className={`w-full flex items-center gap-3 text-left transition-all hover:border-blue-300 hover:bg-blue-50/40 active:scale-[0.995] ${classe}`} style={{ background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 16, padding: 14, boxShadow: '0 2px 6px rgba(15,27,51,0.05)' }}>
-      <span className="flex items-center justify-center flex-shrink-0" style={{ width: 42, height: 42, borderRadius: 13, background: 'linear-gradient(135deg,#DBEAFE,#EFF6FF)' }}>{icona}</span>
-      <span className="flex-1 min-w-0">
-        <span className="block font-semibold text-[14px] text-gray-900">{titolo}</span>
-        <span className="block text-[13px] text-gray-500 mt-0.5">{sotto}</span>
-      </span>
-      <span className="flex items-center justify-center flex-shrink-0 font-bold" style={{ width: 26, height: 26, borderRadius: 999, background: '#EFF6FF', color: '#1D4ED8' }}>›</span>
-    </button>
+    <g className={classe}>
+      <g transform={`translate(${x} ${y}) rotate(${giro})`}>
+        <rect x="-32" y="-27" width="64" height="54" rx="7" fill="#fff" stroke="#BFDBFE" strokeWidth="1.5" />
+        <rect x="-26" y="-21" width="52" height="42" rx="3" fill="#DBEAFE" />
+        <circle cx="-12" cy="-9" r="5" fill="#93C5FD" />
+        <path d="M-26 13 L-10 -3 L3 10 L11 3 L26 17 V18 a3 3 0 0 1 -3 3 H-23 a3 3 0 0 1 -3 -3Z" fill="#2563eb" />
+      </g>
+    </g>
   )
 }
-// La pillola per aggiungere (icona nel tondino azzurro)
-function PillolaAggiungi({ icona, testo, onClick, classe = '' }: { icona: React.ReactNode; testo: string; onClick: () => void; classe?: string }) {
+/** Tre foto una sull'altra: al passaggio del mouse si aprono a ventaglio. */
+function MazzoFoto() {
   return (
-    <button type="button" onClick={onClick} className={`flex-1 flex items-center justify-center gap-2 transition-all hover:border-blue-300 active:scale-[0.99] ${classe}`} style={{ background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 999, padding: '9px 12px 9px 9px', fontSize: 13.5, fontWeight: 700, color: '#1F2937', boxShadow: '0 2px 6px rgba(15,27,51,0.05)', cursor: 'pointer' }}>
-      <span className="flex items-center justify-center" style={{ width: 26, height: 26, borderRadius: 999, background: '#EFF6FF' }}>{icona}</span>{testo}
-    </button>
+    <svg className="foto-mazzo" width="132" height="96" viewBox="0 0 132 96" aria-hidden="true">
+      <FotoDisegnata x={42} y={46} giro={-14} classe="foto-mazzo-sx" />
+      <FotoDisegnata x={90} y={46} giro={13} classe="foto-mazzo-dx" />
+      <FotoDisegnata x={66} y={56} giro={0} classe="foto-mazzo-su" />
+    </svg>
+  )
+}
+function Fotocamera() {
+  return (
+    <svg width="80" height="62" viewBox="0 0 80 62" aria-hidden="true">
+      <path d="M27 12 L31 5 Q33 2 37 2 H45 Q49 2 51 5 L55 12Z" fill="#1D4ED8" />
+      <rect x="2" y="11" width="76" height="49" rx="12" fill="#2563eb" />
+      <circle cx="41" cy="36" r="17" fill="#fff" /><circle cx="41" cy="36" r="12.5" fill="#BFDBFE" /><circle cx="41" cy="36" r="7" fill="#1D4ED8" />
+      <rect x="62" y="19" width="8" height="5" rx="2.5" fill="#BFDBFE" />
+    </svg>
+  )
+}
+/** La 500 della home in tre foto stampate: dietro, davanti, di lato. */
+function FotoStampate() {
+  return (
+    <div className="foto-stampe" aria-hidden="true">
+      <span className="foto-stampa foto-stampa--dietro" />
+      <span className="foto-stampa foto-stampa--davanti" />
+      <span className="foto-stampa foto-stampa--lato" />
+    </div>
   )
 }
 
-export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, perChi = 'il demolitore' }: {
+// L'anteprima di ogni foto si crea una volta sola: rifarla a ogni disegno
+// della pagina (e mentre si trascina succede spesso) la farebbe lampeggiare
+const anteprime = new WeakMap<File, string>()
+function anteprima(f: File) {
+  let url = anteprime.get(f)
+  if (!url) anteprime.set(f, url = URL.createObjectURL(f))
+  return url
+}
+
+// Windows non sempre riconosce le foto dell'iPhone (HEIC): si guarda anche il nome
+const eFoto = (f: File) => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name)
+const portaFile = (e: { dataTransfer: DataTransfer | null }) => !!e.dataTransfer?.types.includes('Files')
+
+export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, tipo, tipoAltro, minime = 0, perChi = 'il demolitore' }: {
   foto: File[]
   onAggiungi: (nuove: File[]) => void
   onRimuovi: (indice: number) => void
   onContinua: () => void
-  minime?: number            // valutazione: 4 → senza non si continua
+  tipo: TipoMezzo | null
+  tipoAltro?: string
+  minime?: number            // es. 4 → senza non si continua
   perChi?: string            // chi guarda le foto, per i testi
 }) {
   const refCamera = useRef<HTMLInputElement>(null)
   const refGalleria = useRef<HTMLInputElement>(null)
+  const [trascina, setTrascina] = useState(false)
+  const [nonFoto, setNonFoto] = useState(false)
   const n = foto.length
   const ok = n >= CONSIGLIATE
   const mancano = Math.max(0, CONSIGLIATE - n)
   const bloccato = minime > 0 && n < minime
+  // moto e ciclomotori non hanno l'abitacolo (25/12, Davide)
+  const conAbitacolo = tipo !== 'motoveicolo' && tipo !== 'ciclomotore'
+
+  // Una foto lasciata fuori dalla colonna aprirebbe il file al posto del modulo
+  useEffect(() => {
+    const ferma = (e: DragEvent) => { if (portaFile(e)) e.preventDefault() }
+    window.addEventListener('dragover', ferma)
+    window.addEventListener('drop', ferma)
+    return () => { window.removeEventListener('dragover', ferma); window.removeEventListener('drop', ferma) }
+  }, [])
 
   function apriCamera() { refCamera.current?.click() }
   function apriGalleria() { refGalleria.current?.click() }
 
+  function aggiungi(files: File[]) {
+    const buone = files.filter(eFoto)
+    setNonFoto(buone.length < files.length)
+    if (buone.length) onAggiungi(buone)
+  }
   function presi(e: React.ChangeEvent<HTMLInputElement>) {
-    if (e.target.files && e.target.files.length) onAggiungi(Array.from(e.target.files))
+    if (e.target.files?.length) aggiungi(Array.from(e.target.files))
     e.target.value = ''
   }
-
-  const avviso = (
-    <div className="flex items-start gap-2 bg-blue-50/60 border-l-[3px] border-blue-500 rounded-r-md py-2.5 px-3 text-sm text-blue-800">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-      <span className="text-xs leading-relaxed">Frontale, posteriore, laterali e abitacolo. Non serve che siano perfette.</span>
-    </div>
-  )
-
+  function lasciate(e: React.DragEvent) {
+    if (!portaFile(e)) return
+    e.preventDefault()
+    setTrascina(false)
+    aggiungi(Array.from(e.dataTransfer.files))
+  }
 
   const testoBottone = bloccato
     ? 'Continua'
@@ -91,18 +142,33 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
       : ok ? `Continua con ${n} foto` : `Continua comunque con ${n} foto`
 
   return (
-    <div className="passo-campi">
-      {avviso}
+    <div
+      className={`passo-campi${trascina ? ' foto-trascina' : ''}`}
+      onDragOver={e => { if (portaFile(e)) { e.preventDefault(); setTrascina(true) } }}
+      onDragLeave={e => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setTrascina(false) }}
+      onDrop={lasciate}
+    >
       <input ref={refCamera} type="file" accept="image/*" capture="environment" multiple onChange={presi} className="hidden" />
       <input ref={refGalleria} type="file" accept="image/*" multiple onChange={presi} className="hidden" />
 
+      {nonFoto && <ErrorBadge>Qui vanno solo le foto: gli altri file non sono stati aggiunti.</ErrorBadge>}
+
       {n === 0 ? (
-        <div className="passo-scelte">
-          {/* telefono: fotocamera o galleria · PC: una riga sola */}
-          <RigaScelta icona={<IconaCamera misura={20} />} titolo="Scatta una foto" sotto="Apre la fotocamera" onClick={apriCamera} classe="sm:hidden" />
-          <RigaScelta icona={<IconaGalleria misura={20} />} titolo="Carica dalla galleria" sotto="Le foto del telefono" onClick={apriGalleria} classe="sm:hidden" />
-          <RigaScelta icona={<IconaDispositivo misura={20} />} titolo="Scegli le foto dal dispositivo" sotto="Anche più di una insieme" onClick={apriGalleria} classe="hidden sm:flex" />
-          {minime > 0 && <p className="text-[13.5px] text-gray-500 mt-1 px-1">Ne servono almeno {minime}: senza non riusciamo a valutare.</p>}
+        // su PC si clicca tutto il riquadro, sul telefono solo i due bottoni
+        <div className="foto-invito" onClick={() => { if (window.matchMedia('(min-width: 640px)').matches) apriGalleria() }}>
+          {tipo === 'autovettura' ? <FotoStampate /> : <MazzoFoto />}
+          <div className="foto-invito-testo" onClick={e => { if ((e.target as Element).closest('button')) e.stopPropagation() }}>
+            <h2>Aggiungi le foto {articoloDel(tipo, tipoAltro)}</h2>
+            <p>Frontale, posteriore{conAbitacolo ? ', laterali e abitacolo' : ' e laterali'}. Non serve che siano perfette.{minime > 0 && ` Ne servono almeno ${minime}.`}</p>
+            <div className="hidden sm:block">
+              <button type="button" className="foto-azione" onClick={apriGalleria}><IconaGalleria colore="#fff" />Scegli le foto</button>
+              <span className="foto-trascinale">{trascina ? 'lasciale qui' : 'oppure trascinale qui'}</span>
+            </div>
+            <div className="sm:hidden"><div className="passo-scelte">
+              <button type="button" className="foto-azione" onClick={apriCamera}><IconaCamera colore="#fff" />Scatta una foto</button>
+              <button type="button" className="foto-azione foto-azione--chiara" onClick={apriGalleria}><IconaGalleria />Scegli dalla galleria</button>
+            </div></div>
+          </div>
         </div>
       ) : (
         <div>
@@ -114,17 +180,24 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
             {foto.map((f, i) => (
               <div key={i} className="relative overflow-hidden" style={{ aspectRatio: '1', borderRadius: 14, background: '#E5E9F0', boxShadow: '0 2px 8px rgba(15,27,51,0.10)' }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={URL.createObjectURL(f)} alt={`foto ${i + 1}`} className="w-full h-full object-cover" />
+                <img src={anteprima(f)} alt={`foto ${i + 1}`} className="w-full h-full object-cover" />
                 <button type="button" onClick={() => onRimuovi(i)} aria-label="Rimuovi foto" className="absolute flex items-center justify-center transition-opacity hover:opacity-80" style={{ top: 6, right: 6, width: 24, height: 24, borderRadius: 999, background: 'rgba(255,255,255,0.92)', boxShadow: '0 1px 4px rgba(0,0,0,0.2)', border: 'none', cursor: 'pointer' }}>
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0F172A" strokeWidth="2.6" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                 </button>
               </div>
             ))}
+            {/* PC: la casella prende i posti che restano nella riga (3, 2 o 1) */}
+            <button type="button" onClick={apriGalleria} className={`foto-casella foto-casella--${3 - n % 3}`}>
+              <MazzoFoto />
+              {trascina
+                ? <b>Lascia qui le foto</b>
+                : <span><b>Aggiungi altre foto</b><small>{n % 3 === 2 ? 'Clicca o trascina qui' : 'Trascinale qui, oppure clicca per sceglierle'}</small></span>}
+            </button>
           </div>
-          <div className="flex gap-2 mt-3">
-            <PillolaAggiungi icona={<IconaCamera />} testo="Scatta" onClick={apriCamera} classe="sm:hidden" />
-            <PillolaAggiungi icona={<IconaGalleria />} testo="Galleria" onClick={apriGalleria} classe="sm:hidden" />
-            <PillolaAggiungi icona={<IconaDispositivo />} testo="Scegli dal dispositivo" onClick={apriGalleria} classe="hidden sm:flex" />
+          {/* telefono: i due tasti disegnati */}
+          <div className="sm:hidden grid grid-cols-2 gap-2.5 mt-2.5">
+            <button type="button" onClick={apriCamera} className="foto-casella"><Fotocamera /><b>Scatta un&apos;altra</b></button>
+            <button type="button" onClick={apriGalleria} className="foto-casella"><MazzoFoto /><b>Dalla galleria</b></button>
           </div>
 
           {/* l'incoraggiamento con l'anello che si riempie */}
@@ -135,7 +208,7 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
             <span>
               {ok
                 ? <><strong>Perfetto!</strong> Un buon numero di foto. Puoi continuare o aggiungerne ancora.</>
-                : <><strong>Ottimo inizio!</strong> Aggiungi almeno {mancano} {mancano === 1 ? 'altra foto' : 'altre foto'}: frontale, posteriore, laterali, abitacolo. Aiutano {perChi} a capire meglio.</>}
+                : <><strong>Ottimo inizio!</strong> Aggiungi almeno {mancano} {mancano === 1 ? 'altra foto' : 'altre foto'}: frontale, posteriore, laterali{conAbitacolo && ', abitacolo'}. Aiutano {perChi} a capire meglio.</>}
             </span>
           </div>
         </div>

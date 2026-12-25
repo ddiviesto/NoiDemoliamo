@@ -1094,6 +1094,8 @@ export default function IniziaPage() {
             onAggiungi={nuove => setFoto(prev => [...prev, ...nuove])}
             onRimuovi={rimuoviFoto}
             onContinua={next}
+            tipo={tipo}
+            tipoAltro={tipoAltro}
           />
         )}
 

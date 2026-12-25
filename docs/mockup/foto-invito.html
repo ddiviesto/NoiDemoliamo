@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il passo delle foto, tre modi per invitare a caricarle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;800&family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Radio Canada Big', Arial, sans-serif; color: #0F172A; background: #fff; padding: 28px 24px 60px; }
+  button { font-family: inherit; cursor: pointer; }
+  .tutto { max-width: 1420px; margin: 0 auto; }
+  .testa-pagina h1 { font-size: 24px; font-weight: 700; }
+  .testa-pagina p { font-size: 15px; color: #4B5563; margin-top: 6px; line-height: 1.55; max-width: 900px; }
+  .variante { margin-top: 44px; }
+  .variante h2 { font-size: 20px; font-weight: 700; }
+  .variante > p { font-size: 15px; color: #4B5563; margin: 4px 0 16px; line-height: 1.5; max-width: 900px; }
+  .fila { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-start; }
+  #prima { margin-top: 72px; padding-top: 32px; border-top: 1px solid #E5E7EB; }
+  .quante { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-size: 15px; color: #4B5563; } .quante span { margin-right: 4px; }
+  .quante button { border: 1.5px solid #E2E8F0; background: #fff; color: #374151; border-radius: 999px; height: 40px; padding: 0 18px; font-size: 14px; font-weight: 600; }
+  .quante button[aria-pressed="true"] { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; }
+  .cornice { zoom: .82; overflow: hidden; border: 1px solid #D8DEE9; border-radius: 18px; }
+
+  /* ---------- la cornice del passo, com'e' oggi ---------- */
+  .pc { width: 1220px; min-height: 752px; padding: 32px 50px 0;
+    background:
+      radial-gradient(900px 460px at 12% -6%, #E4ECFF 0%, rgba(228,236,255,0) 62%),
+      radial-gradient(820px 480px at 92% 24%, #E9E3FF 0%, rgba(233,227,255,0) 62%),
+      radial-gradient(900px 520px at 30% 104%, #DED6FB 0%, rgba(222,214,251,0) 66%), #F5F3FE; }
+  .isola { display: flex; align-items: center; justify-content: space-between; height: 54px; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 30px rgba(15,27,51,.10); border-radius: 999px; padding: 0 9px 0 18px; margin-bottom: 22px; }
+  .marchio { font-family: Outfit, sans-serif; font-size: 20px; letter-spacing: -.035em; color: #0F1B33; font-weight: 800; }
+  .marchio i { font-style: normal; font-weight: 400; color: #46536B; margin-right: .1em; }
+  .isola span.dx { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: #3E4C63; }
+  .isola span.dx b { font-weight: 700; color: #1D4ED8; background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 999px; padding: 7px 14px; }
+  .isola em { width: 34px; height: 34px; border-radius: 999px; background: #DCF3E4; display: flex; align-items: center; justify-content: center; margin-left: 4px; }
+  .riga-alta { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .riga-alta .tondo { width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid rgba(226,232,245,.9); box-shadow: 0 6px 16px rgba(15,27,51,.07); display: flex; align-items: center; justify-content: center; }
+  .riga-alta .barra { flex: 1; height: 5px; background: rgba(15,27,51,.07); border-radius: 999px; }
+  .riga-alta .barra i { display: block; height: 100%; width: 62%; border-radius: 999px; background: linear-gradient(90deg,#2563eb,#7c3aed); }
+  .riga-alta small { font-size: 13px; font-weight: 700; color: #7C8AA5; letter-spacing: .4px; }
+  .colonne { display: flex; gap: 40px; }
+  .sx { flex: .95; min-width: 0; } .dx-col { flex: 1.05; min-width: 0; min-height: 524px; display: flex; flex-direction: column; gap: 18px; }
+  .pc .titolo { font-size: 33px; font-weight: 700; letter-spacing: -.2px; line-height: 1.25; margin: -10px 0 12px; }
+  .pc .titolo span { background: linear-gradient(100deg,#2563eb,#7c3aed); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pc .sotto { font-size: 16px; line-height: 1.625; color: #374151; }
+  .punto { margin-top: 26px; padding-top: 20px; border-top: 1px solid rgba(15,27,51,.08); }
+  .punto h5 { font-size: 12px; letter-spacing: 1px; color: #8A94A3; margin-bottom: 10px; }
+  .punto div { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; color: #7C8AA5; }
+  .punto div i { font-style: normal; width: 21px; height: 21px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(15,27,51,.07); color: #8A94A3; display: flex; align-items: center; justify-content: center; }
+  .punto div.qui { color: #1B2E6B; font-weight: 700; } .punto div.qui i { background: linear-gradient(135deg,#2563eb,#4f46e5); color: #fff; }
+
+  .tel { width: 390px; min-height: 752px; background: #fff; display: flex; flex-direction: column; }
+  .tel.stretto { width: 360px; }
+  .tel .testata { background: linear-gradient(90deg,#1d4ed8,#2563eb); color: #fff; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .tel .testata .tondo { width: 38px; height: 38px; border-radius: 999px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+  .tel .testata .mid { font-size: 14px; font-weight: 600; } .tel .testata .mid small { display: block; font-size: 11.5px; letter-spacing: 1.2px; color: #DBEAFE; }
+  .tel .fascetta { background: #EFF6FF; border-bottom: 1px solid #DBEAFE; padding: 9px 16px; font-size: 12.5px; font-weight: 600; color: #3E4C63; } .tel .fascetta b { color: #1D4ED8; font-weight: 700; margin-right: 6px; }
+  .tel .corpo { flex: 1; padding: 24px 28px 0; display: flex; flex-direction: column; }
+  .tel .barra { height: 4px; border-radius: 999px; background: #F3F4F6; margin-bottom: 20px; } .tel .barra i { display: block; height: 100%; width: 62%; background: #2563eb; border-radius: 999px; }
+  .tel .titolo { font-size: 21px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; } .tel .titolo span { color: #1D4ED8; }
+  .tel .sotto { font-size: 14px; line-height: 1.625; color: #374151; margin-bottom: 22px; }
+  .tel .dx-col { min-height: 0; flex: 1; }
+
+  .piede { margin-top: auto; }
+  .pc .piede { padding: 14px 0 20px; display: flex; justify-content: center; }
+  .tel .piede { margin: auto -28px 0; padding: 12px 28px 18px; border-top: 1px solid #E5E7EB; background: #fff; }
+  .btn { height: 50px; width: 100%; border-radius: 999px; font-size: 15px; font-weight: 600; border: none; color: #fff; background: linear-gradient(90deg,#1d4ed8,#2563eb); box-shadow: 0 6px 18px rgba(37,99,235,.35); }
+  .pc .piede .btn { width: 320px; }
+  .btn.bianco { background: #fff; color: #1D4ED8; border: 1.5px solid #BFDBFE; box-shadow: none; }
+
+  /* ---------- pezzi comuni alle proposte ---------- */
+  .invito { background: #fff; border: 1.5px solid #E5E7EB; border-radius: 18px; box-shadow: 0 2px 6px rgba(15,27,51,.05); cursor: pointer; transition: border-color .16s, background .16s, box-shadow .16s; }
+  .invito:hover { border-color: #93C5FD; }
+  .sopra .invito, .invito.sopra { border-color: #2563eb; background: #EFF6FF; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .invito h3 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+  .invito p { font-size: 14.5px; color: #4B5563; line-height: 1.55; margin-top: 6px; }
+  .tel .invito h3 { font-size: 17px; } .tel .invito p { font-size: 14px; }
+  .azione { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 48px; padding: 0 28px; border-radius: 999px; border: none; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(90deg,#1d4ed8,#2563eb); box-shadow: 0 6px 18px rgba(37,99,235,.28); transition: filter .16s; }
+  .azione:hover { filter: brightness(1.07); }
+  .azione.chiara { background: #fff; color: #1D4ED8; border: 1.5px solid #BFDBFE; box-shadow: none; }
+  .azione:focus-visible, .btn:focus-visible, .tasto:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+  .trascina { font-size: 14px; color: #6B7280; }
+  .tel .azioni { display: flex; flex-direction: column; gap: 10px; width: 100%; } .tel .azione { width: 100%; }
+
+  /* A: il bottone blu */
+  .a { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .pc .a { padding: 38px 40px 32px; } .tel .a { padding: 22px 18px 18px; }
+  .a .cerchio { width: 72px; height: 72px; border-radius: 999px; background: #DBEAFE; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .tel .a .cerchio { width: 60px; height: 60px; margin-bottom: 12px; }
+  .a .azioni, .a > .azione { margin-top: 20px; } .a .trascina { margin-top: 12px; }
+
+  /* B: le foto stampate */
+  .b { display: flex; align-items: center; }
+  .pc .b { padding: 34px 32px 34px 26px; gap: 30px; } .tel .b { flex-direction: column; padding: 16px 18px 18px; text-align: center; }
+  .stampe { position: relative; width: 236px; height: 196px; flex-shrink: 0; } .tel .stampe { height: 162px; margin-bottom: 2px; }
+  .stampa { position: absolute; width: 118px; height: 104px; border: 6px solid #fff; border-radius: 10px; box-shadow: 0 6px 18px rgba(15,27,51,.22); background-color: #D6E4F5; background-image: url(/auto-500.png), linear-gradient(#DCE8F7 0 70%, #B9C4D3 70%); background-repeat: no-repeat; transition: transform .2s; }
+  .stampa.dietro { left: 2px; top: 22px; transform: rotate(-10deg); background-size: 176px auto, 100% 100%; background-position: 12px 8px, 0 0; }
+  .stampa.davanti { right: 4px; top: 4px; transform: rotate(8deg); background-image: url(/auto-500.png), linear-gradient(#E6E0FA 0 70%, #C3BFD6 70%); background-size: 176px auto, 100% 100%; background-position: -82px 8px, 0 0; }
+  .stampa.lato { left: 54px; top: 88px; width: 132px; height: 98px; background-size: 106px auto, 100% 100%; background-position: 7px 22px, 0 0; }
+  .tel .stampa.dietro { top: 12px; } .tel .stampa.davanti { top: 0; } .tel .stampa.lato { top: 62px; height: 92px; background-position: 7px 19px, 0 0; }
+  .b:hover .dietro { transform: rotate(-12deg) translateX(-4px); } .b:hover .davanti { transform: rotate(11deg) translateX(4px); }
+  .piu { position: absolute; right: 32px; bottom: -4px; width: 42px; height: 42px; border-radius: 999px; background: #2563eb; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(37,99,235,.4); display: flex; align-items: center; justify-content: center; }
+  .tel .piu { bottom: -6px; }
+  .b .testo { flex: 1; min-width: 0; } .tel .b .testo { width: 100%; margin-top: 8px; }
+  .b .testo > .azione, .b .azioni { margin-top: 18px; } .b .trascina { margin-top: 11px; }
+
+  /* C: i tasti grandi quadrati */
+  .c { display: grid; gap: 10px; }
+  .pc .c { grid-template-columns: 1fr 1.32fr; } .tel .c { grid-template-columns: 1fr 1fr; }
+  .tasto { border-radius: 18px; border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-size: 16px; font-weight: 700; transition: filter .16s, border-color .16s; }
+  .pc .tasto { min-height: 242px; font-size: 18px; } .tel .tasto { min-height: 144px; }
+  .tasto.blu { background: linear-gradient(135deg,#1d4ed8,#2563eb); color: #fff; box-shadow: 0 8px 22px rgba(37,99,235,.28); }
+  .tasto.blu:hover { filter: brightness(1.07); }
+  .tasto.chiaro { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
+  .tasto small { display: block; font-size: 13.5px; font-weight: 500; opacity: .92; margin-top: 3px; }
+  .cosa { background: #fff; border: 1.5px solid #E5E7EB; border-radius: 18px; padding: 24px 26px; }
+  .tel .cosa { grid-column: 1 / -1; padding: 16px 18px; }
+  .cosa h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .cosa ul { list-style: none; } .cosa li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #1F2937; padding: 5px 0; }
+  .cosa li::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: #2563eb; flex-shrink: 0; }
+  .tel .cosa ul { display: grid; grid-template-columns: 1fr 1fr; } .tel .cosa li { font-size: 14px; }
+  .cosa p { font-size: 14px; color: #4B5563; margin-top: 10px; line-height: 1.5; }
+  .sopra .tasto.blu { box-shadow: 0 0 0 4px rgba(37,99,235,.3); }
+
+  /* ---------- dopo la scelta: com'e' oggi ---------- */
+  .conta { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+  .conta span { font-size: 12.5px; border-radius: 999px; padding: 4px 10px; background: #EFF6FF; color: #1D4ED8; } .conta span.ok { background: #DCF3E4; color: #1F7A43; }
+  .griglia { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
+  .foto { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #E5E9F0; box-shadow: 0 2px 8px rgba(15,27,51,.10); } .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto button { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 999px; border: none; background: rgba(255,255,255,.92); box-shadow: 0 1px 4px rgba(0,0,0,.2); display: flex; align-items: center; justify-content: center; }
+  /* LA CASELLA: riempie sempre la riga accanto alle foto */
+  .casella { border-radius: 14px; border: 1.5px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 12px 18px; text-align: left; min-width: 0; transition: background .2s, border-color .2s, box-shadow .2s; }
+  .casella b { display: block; font-size: 16px; font-weight: 700; line-height: 1.25; } .casella small { display: block; font-size: 13.5px; font-weight: 500; color: #3E5C94; line-height: 1.4; margin-top: 4px; }
+  .casella svg { flex-shrink: 0; overflow: visible; }
+  .casella:hover { background: #E3EEFF; border-color: #93C5FD; }
+  .casella.l1 { flex-direction: column; text-align: center; gap: 10px; padding: 8px 10px; } .casella.l1 svg { width: 92px; height: auto; } .casella.l1 b { font-size: 14.5px; } .casella.l1 small { font-size: 13px; margin-top: 2px; }
+  .casella.l2 { grid-column: span 2; } .casella.l3 { grid-column: 1 / -1; min-height: 124px; }
+  .casella .rilascia { display: none; }
+  .sopra .casella { background: #DBEAFE; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.15); } .sopra .casella .rilascia { display: block; } .sopra .casella .fermo { display: none; }
+  .tel .due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .tel .casella { flex-direction: column; gap: 8px; padding: 14px 6px 12px; text-align: center; } .tel .casella svg { height: 52px; width: auto; } .tel .casella b { font-size: 14px; }
+  /* i disegni si muovono solo quando la persona fa qualcosa */
+  .casella g.m { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .38s cubic-bezier(.16,1,.3,1); }
+  .casella:hover .d1, .sopra .d1 { transform: translate(-9px,-1px) rotate(-7deg); } .casella:hover .d2, .sopra .d2 { transform: translate(9px,-1px) rotate(7deg); } .casella:hover .d3, .sopra .d3 { transform: translateY(-5px); }
+  .casella:hover .e1 { transform: translateY(-6px) rotate(-3deg); } .casella:hover .e2 { transform: translateY(-9px) rotate(3deg); }
+  .sopra .e1 { transform: translate(-5px,-14px) rotate(-7deg); } .sopra .e2 { transform: translate(5px,-18px) rotate(7deg); }
+  .casella:hover .f1, .sopra .f1 { transform: translate(-27px,18px) rotate(-8deg); }
+  .casella:focus-visible, .quante button:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+  .pillole { display: flex; gap: 8px; margin-top: 12px; }
+  .pillole button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 999px; padding: 9px 12px 9px 9px; font-size: 13.5px; font-weight: 700; color: #1F2937; box-shadow: 0 2px 6px rgba(15,27,51,.05); }
+  .pillole i { width: 26px; height: 26px; border-radius: 999px; background: #EFF6FF; display: flex; align-items: center; justify-content: center; }
+  .inc { display: flex; align-items: center; gap: 10px; margin-top: 12px; background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 14px; padding: 11px 12px; font-size: 13.5px; line-height: 1.5; color: #1E3A8A; } .inc.ok { background: #DCF3E4; border-color: #B7E4C7; color: #1F7A43; }
+  .anello { width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; } .anello b { width: 28px; height: 28px; border-radius: 999px; background: #EFF6FF; font-size: 12px; display: flex; align-items: center; justify-content: center; color: #1D4ED8; } .ok .anello b { background: #DCF3E4; color: #1F7A43; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="tutto">
+  <div class="testa-pagina">
+    <h1>Aggiungere altre foto, senza il più</h1>
+    <p>Passa il mouse sulla casella, clicca, oppure trascina davvero le foto dal PC: puoi lasciarle in qualsiasi punto della colonna di destra, anche sopra quelle già caricate.</p>
+    <div class="quante" role="group" aria-label="Quante foto caricate"><span>Guardali con</span><button data-quante="1" aria-pressed="true">1 foto</button><button data-quante="2" aria-pressed="false">2 foto</button><button data-quante="3" aria-pressed="false">3 foto</button><button data-quante="4" aria-pressed="false">4 foto</button><button id="trascini" aria-pressed="false">Mentre trascini</button></div>
+  </div>
+  <div id="dopo"></div>
+  <div class="testa-pagina" id="prima"><h1>Prima della foto: le tre schermate di partenza</h1><p>Quelle che hai già visto, ancora da scegliere. Dalla B ho tolto il più.</p></div>
+  <div id="varianti"></div>
+</div>
+<input id="scegli" type="file" accept="image/*" multiple hidden>
+<script>
+const ico = (d, m, c) => `<svg width="${m}" height="${m}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`
+const CAM = (m = 20, c = '#1D4ED8') => ico('<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>', m, c)
+const GAL = (m = 20, c = '#1D4ED8') => ico('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>', m, c)
+const DISP = (m = 16, c = '#1D4ED8') => ico('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>', m, c)
+const PIU = (m = 20, c = '#fff') => ico('<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>', m, c)
+const FRECCIA = c => ico('<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>', 20, c)
+const WA = (m, c) => `<svg width="${m}" height="${m}" viewBox="0 0 24 24" fill="${c}" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.58 15.13L2 22l4.97-1.38A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.19-1.19l-.3-.18-2.95.82.8-2.87-.2-.31A8 8 0 1 1 12 20zm4.42-5.9c-.24-.12-1.43-.7-1.65-.78s-.38-.12-.54.12-.62.78-.76.94-.28.18-.52.06a6.55 6.55 0 0 1-1.93-1.19 7.24 7.24 0 0 1-1.33-1.66c-.14-.24 0-.37.1-.49s.24-.28.36-.42a1.64 1.64 0 0 0 .24-.4.44.44 0 0 0-.02-.42c-.06-.12-.54-1.3-.74-1.78s-.39-.4-.54-.41h-.46a.88.88 0 0 0-.64.3 2.68 2.68 0 0 0-.84 2 4.65 4.65 0 0 0 .98 2.47 10.66 10.66 0 0 0 4.08 3.6 13.68 13.68 0 0 0 1.36.5 3.27 3.27 0 0 0 1.5.1 2.46 2.46 0 0 0 1.61-1.14 2 2 0 0 0 .14-1.14c-.06-.1-.22-.16-.46-.28z"/></svg>`
+const X = ico('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', 11, '#0F172A')
+
+const QUALI = 'Frontale, posteriore, laterali e abitacolo. Non serve che siano perfette.'
+const azioni = pc => pc
+  ? `<button class="azione" data-apri>${GAL(19, '#fff')}Scegli le foto</button><div class="trascina">oppure trascinale qui</div>`
+  : `<div class="azioni"><button class="azione" data-apri>${CAM(19, '#fff')}Scatta una foto</button><button class="azione chiara" data-apri>${GAL(19)}Scegli dalla galleria</button></div>`
+const STAMPE = `<div class="stampe" aria-hidden="true"><div class="stampa dietro"></div><div class="stampa davanti"></div><div class="stampa lato"></div></div>`
+
+const V = [
+  { nome: 'A · Il bottone blu', che: 'Un riquadro solo, con un bottone vero al centro. Il più semplice e il più vicino al resto del modulo.',
+    html: pc => `<div class="invito a" data-apri><div class="cerchio">${CAM(pc ? 32 : 28)}</div><h3>Aggiungi le foto dell'autovettura</h3><p>${QUALI}</p>${azioni(pc)}</div>` },
+  { nome: 'B · Le foto stampate', che: 'Tre foto della 500 della home, dietro, davanti e di lato: si capisce cosa serve prima ancora di leggere.',
+    html: pc => `<div class="invito b" data-apri>${STAMPE}<div class="testo"><h3>Aggiungi le foto dell'autovettura</h3><p>${QUALI}</p>${azioni(pc)}</div></div>` },
+  { nome: 'C · I tasti grandi', che: 'Il tasto è un quadrato blu grande, impossibile da non vedere. Sul telefono sono due, fotocamera e galleria.',
+    html: pc => {
+      const cosa = `<div class="cosa"><h3>Cosa fotografare</h3><ul><li>Frontale</li><li>Posteriore</li><li>Laterali</li><li>Abitacolo</li></ul><p>Non serve che siano perfette.</p></div>`
+      return pc ? `<div class="c"><button class="tasto blu" data-apri>${CAM(46, '#fff')}<span>Aggiungi le foto<small>Clicca o trascinale qui</small></span></button>${cosa}</div>`
+        : `<div class="c"><button class="tasto blu" data-apri>${CAM(36, '#fff')}<span>Scatta</span></button><button class="tasto chiaro" data-apri>${GAL(36)}<span>Galleria</span></button>${cosa}</div>`
+    } },
+]
+// ---------- i disegni ----------
+const STAMPA = (x, y, giro, cls, monti = '#2563eb') => `<g class="m ${cls}"><g transform="translate(${x} ${y}) rotate(${giro})"><rect x="-32" y="-27" width="64" height="54" rx="7" fill="#fff" stroke="#BFDBFE" stroke-width="1.5"/><rect x="-26" y="-21" width="52" height="42" rx="3" fill="#DBEAFE"/><circle cx="-12" cy="-9" r="5" fill="#93C5FD"/><path d="M-26 13 L-10 -3 L3 10 L11 3 L26 17 V18 a3 3 0 0 1 -3 3 H-23 a3 3 0 0 1 -3 -3Z" fill="${monti}"/></g></g>`
+const DISEGNI = {
+  D: `<svg width="132" height="96" viewBox="0 0 132 96" aria-hidden="true">${STAMPA(42, 46, -14, 'd1')}${STAMPA(90, 46, 13, 'd2')}${STAMPA(66, 56, 0, 'd3')}</svg>`,
+  E: `<svg width="124" height="106" viewBox="0 0 124 106" aria-hidden="true"><rect x="12" y="34" width="100" height="64" rx="12" fill="#1D4ED8"/>${STAMPA(43, 36, -9, 'e1', '#60A5FA')}${STAMPA(81, 31, 8, 'e2', '#60A5FA')}<path d="M12 60 Q12 52 20 52 H42 C50 52 50 65 62 65 C74 65 74 52 82 52 H104 Q112 52 112 60 V90 Q112 102 100 102 H24 Q12 102 12 90Z" fill="#2563eb"/></svg>`,
+  F: `<svg width="132" height="100" viewBox="0 0 132 100" aria-hidden="true"><rect x="16" y="36" width="68" height="58" rx="9" fill="#BFDBFE"/><g class="m f1">${STAMPA(77, 42, 8, '')}<path transform="translate(92 50)" d="M0 0 V22 L5.4 17 L9.4 26 L13.6 24.2 L9.7 15.4 H17Z" fill="#0F172A" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g></svg>`,
+  scatta: `<svg width="80" height="62" viewBox="0 0 80 62" aria-hidden="true"><path d="M27 12 L31 5 Q33 2 37 2 H45 Q49 2 51 5 L55 12Z" fill="#1D4ED8"/><rect x="2" y="11" width="76" height="49" rx="12" fill="#2563eb"/><circle cx="41" cy="36" r="17" fill="#fff"/><circle cx="41" cy="36" r="12.5" fill="#BFDBFE"/><circle cx="41" cy="36" r="7" fill="#1D4ED8"/><rect x="62" y="19" width="8" height="5" rx="2.5" fill="#BFDBFE"/></svg>`,
+}
+const casella = (n, modo) => {
+  const larga = 3 - n % 3, corta = larga === 1
+  return `<button class="casella l${larga}" data-apri>${DISEGNI[modo]}<span class="fermo"><b>Aggiungi altre foto</b><small>${corta ? 'Clicca o trascina qui' : 'Trascinale qui, oppure clicca per sceglierle'}</small></span><span class="rilascia"><b>Lascia qui le foto</b></span></button>`
+}
+const dopo = (foto, pc, modo) => {
+  const n = foto.length, ok = n >= 4, m = 4 - n
+  return `<div><div class="conta">${n} foto ${n === 1 ? 'caricata' : 'caricate'}<span class="${ok ? 'ok' : ''}">${ok ? '✓ Pronte' : 'consigliate 4'}</span></div>
+  <div class="griglia">${foto.map((u, i) => `<div class="foto"><img src="${u}" alt="foto ${i + 1}"><button data-togli="${i}" aria-label="Rimuovi foto">${X}</button></div>`).join('')}${pc ? casella(n, modo) : ''}</div>
+  ${pc ? '' : `<div class="due"><button class="casella" data-apri>${DISEGNI.scatta}<b>Scatta un'altra</b></button><button class="casella" data-apri>${DISEGNI[modo === 'F' ? 'D' : modo]}<b>Dalla galleria</b></button></div>`}
+  <div class="inc ${ok ? 'ok' : ''}"><span class="anello" style="background:conic-gradient(${ok ? '#16A34A 100%,#B7E4C7 0' : `#2563eb ${n * 25}%,#DBEAFE 0`})"><b>${ok ? n : n + '/4'}</b></span><span>${ok ? '<strong>Perfetto!</strong> Un buon numero di foto. Puoi continuare o aggiungerne ancora.' : `<strong>Ottimo inizio!</strong> Aggiungi almeno ${m} ${m === 1 ? 'altra foto' : 'altre foto'}: frontale, posteriore, laterali, abitacolo. Aiutano il demolitore a capire meglio.`}</span></div></div>`
+}
+const TITOLO = `<div class="titolo"><span>Foto</span> dell'autovettura</div><div class="sotto">Le foto ci aiutano a capire le condizioni dell'autovettura e a scegliere il mezzo di trasporto più adatto per il ritiro.</div>`
+const PC = `<div class="isola"><span class="marchio"><i>Noi</i>Demoliamo</span><span class="dx"><b>Richiesta Demolizione Gratuita</b>Autovettura<em>${WA(19, '#1F7A43')}</em></span></div>
+  <div class="riga-alta"><span class="tondo">${FRECCIA('#1B2E6B')}</span><span class="barra"><i></i></span><small>PASSO 8 DI 13</small></div>
+  <div class="colonne"><div class="sx">${TITOLO}<div class="punto"><h5>A CHE PUNTO SEI</h5><div class="qui"><i>8</i>Foto</div><div><i>9</i>Fermo amministrativo</div><div><i>10</i>Chi consegna</div><div><i>11</i>Libretto</div><div><i>…</i>altri 2 passi</div></div></div><div class="dx-col"></div></div>`
+const TEL = `<div class="testata"><span class="tondo">${FRECCIA('#fff')}</span><span class="mid"><small>PASSO 8 DI 13</small>Foto</span><span class="tondo">${WA(20, '#fff')}</span></div><div class="fascetta"><b>Richiesta Demolizione Gratuita</b>Autovettura</div>
+  <div class="corpo"><div class="barra"><i></i></div>${TITOLO}<div class="dx-col"></div></div>`
+
+const scegli = document.getElementById('scegli'); let attiva = null
+function monta(cornice, v, pc, modo = 'D') {
+  const foto = [], posto = cornice.querySelector('.dx-col')
+  const disegna = () => {
+    const n = foto.length
+    posto.innerHTML = (n ? dopo(foto, pc, modo) : v.html(pc)) + `<div class="piede"><button class="btn ${n >= 4 ? '' : 'bianco'}">${!n ? 'Continua senza foto, le aggiungo dopo' : n >= 4 ? `Continua con ${n} foto` : `Continua comunque con ${n} foto`}</button></div>`
+  }
+  const aggiungi = files => { for (const f of files) if (f.type.startsWith('image/')) foto.push(URL.createObjectURL(f)); disegna() }
+  posto.addEventListener('click', e => {
+    const t = e.target.closest('[data-togli]')
+    if (t) { foto.splice(+t.dataset.togli, 1); disegna(); return }
+    if (e.target.closest('[data-apri]')) { attiva = aggiungi; scegli.click() }
+  })
+  posto.addEventListener('dragover', e => { e.preventDefault(); posto.classList.add('sopra') })
+  posto.addEventListener('dragleave', e => { if (!posto.contains(e.relatedTarget)) posto.classList.remove('sopra') })
+  posto.addEventListener('drop', e => { e.preventDefault(); posto.classList.remove('sopra'); aggiungi(e.dataTransfer.files) })
+  disegna()
+  return nuove => { foto.splice(0, foto.length, ...nuove); disegna() }
+}
+scegli.addEventListener('change', () => { attiva?.([...scegli.files]); scegli.value = '' })
+for (const ev of ['dragover', 'drop']) document.addEventListener(ev, e => e.preventDefault())
+for (const v of V) {
+  const s = document.createElement('section'); s.className = 'variante'
+  s.innerHTML = `<h2>${v.nome}</h2><p>${v.che}</p><div class="fila"><div class="cornice pc">${PC}</div><div class="cornice tel">${TEL}</div></div>`
+  document.getElementById('varianti').append(s)
+  monta(s.querySelector('.pc'), v, true); monta(s.querySelector('.tel'), v, false)
+}
+
+// LE FOTO CARICATE: quattro foto di esempio fatte con la 500 della home
+const auto = new Image(); auto.src = '/auto-500.png'
+auto.decode().then(() => {
+  // [larghezza dell'auto, x, y, specchiata, cielo, terra]
+  const scatti = [[900, -480, 95, 0, '#DCE8F7', '#AEBACB'], [900, 60, 95, 0, '#E6E0FA', '#B9B4CE'], [540, 30, 195, 0, '#E3EEF0', '#B3C0BF'], [540, 30, 195, 1, '#F3EADF', '#C9BCAB']]
+    .map(([w, x, y, giro, cielo, terra]) => {
+      const c = document.createElement('canvas'); c.width = c.height = 600; const k = c.getContext('2d')
+      k.fillStyle = cielo; k.fillRect(0, 0, 600, 600); k.fillStyle = terra; k.fillRect(0, 400, 600, 200)
+      if (giro) { k.translate(600, 0); k.scale(-1, 1) }
+      k.drawImage(auto, x, y, w, w * auto.naturalHeight / auto.naturalWidth)
+      return c.toDataURL('image/jpeg', .9)
+    })
+  const modi = [
+    ['D', 'D · Il mazzo di foto', 'Tre foto una sull\'altra. Al passaggio del mouse si aprono a ventaglio. È la stessa idea delle foto stampate della B.'],
+    ['E', 'E · La tasca', 'Una tasca blu con le foto che spuntano: si capisce che lì dentro si mettono le cose. Mentre trascini le foto si alzano per far posto.'],
+    ['F', 'F · La foto trascinata', 'Il disegno fa vedere il gesto: una foto portata col mouse al suo posto. Sul telefono, dove non si trascina, c\'è il mazzo.'],
+  ]
+  const cambia = []
+  for (const [modo, nome, che] of modi) {
+    const s = document.createElement('section'); s.className = 'variante'
+    s.innerHTML = `<h2>${nome}</h2><p>${che}</p><div class="fila"><div class="cornice pc">${PC}</div><div class="cornice tel">${TEL}</div></div>`
+    document.getElementById('dopo').append(s)
+    cambia.push(monta(s.querySelector('.pc'), V[1], true, modo), monta(s.querySelector('.tel'), V[1], false, modo))
+  }
+  const quante = n => { cambia.forEach(f => f(scatti.slice(0, n))); document.querySelectorAll('[data-quante]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.quante === n)) }
+  document.querySelectorAll('[data-quante]').forEach(b => b.addEventListener('click', () => quante(+b.dataset.quante)))
+  quante(1)
+  const tr = document.getElementById('trascini')
+  tr.addEventListener('click', () => { const v = tr.getAttribute('aria-pressed') !== 'true'; tr.setAttribute('aria-pressed', v); document.querySelectorAll('.pc .dx-col').forEach(c => c.classList.toggle('sopra', v)) })
+})
+</script>
+</body>
+</html>

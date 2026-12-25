@@ -528,6 +528,8 @@ export default function VendiAuto() {
             onAggiungi={nuove => { setFoto(prev => [...prev, ...nuove]); setErrore('') }}
             onRimuovi={i => setFoto(prev => prev.filter((_, j) => j !== i))}
             onContinua={avantiControllato}
+            tipo={veicolo.tipo}
+            tipoAltro={veicolo.tipoAltro}
             perChi="chi valuta"
           />
         )}

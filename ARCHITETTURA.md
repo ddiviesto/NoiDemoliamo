@@ -565,12 +565,15 @@ Usa gli **stessi componenti** della demolizione (`StepTipoVeicolo`, `StepIntesta
 5  INDIRIZZO + SPAZIO CARRO ATTREZZI
 6  TARGA E CODICE FISCALE nella stessa scheda (25/12, Davide): targa · codice fiscale (partita IVA per le società,
    dice di chi serve) · "Le targhe sono sul mezzo?". Con targhe straniere solo la targa
-7  FOTO (libere e facoltative, con l'incoraggiamento ad arrivare a 4) ⭐ 05/10: componente CONDIVISO `steps/StepFoto.tsx`
-   (mockup B1 + veste "Aria"): nessuna foto → due righe "Scatta una foto" / "Carica dalla galleria" (su PC una sola,
-   "Scegli le foto dal dispositivo"); dalla prima foto → contatore con pillola "consigliate 4 / ✓ Pronte", SOLO le foto
-   vere con la ✕ bianca, due pillole "Scatta / Galleria" (PC "Scegli dal dispositivo"), incoraggiamento con l'ANELLO
-   che si riempie (1/4…), bottone. Niente riquadri tratteggiati, niente posti vuoti, niente foglietto. In valutazione
-   lo stesso componente con `minime={4}`: bottone spento finché non ci sono (foto libere, senza "davanti/lato destro")
+7  FOTO (libere e facoltative, con l'incoraggiamento ad arrivare a 4): componente CONDIVISO `steps/StepFoto.tsx`
+   ⭐ 25/12 (mockup `foto-invito`, B + D): nessuna foto → riquadro bianco con le FOTO STAMPATE della 500 (tutti gli
+   altri mezzi: il MAZZO di foto disegnato) e il bottone blu, "Scegli le foto" su PC, "Scatta una foto" / "Scegli dalla
+   galleria" sul telefono. Dalla prima foto → contatore con pillola "consigliate 4 / ✓ Pronte", le foto vere con la ✕
+   bianca e la CASELLA CELESTE col mazzo "Aggiungi altre foto", che su PC riempie sempre la riga (sul telefono due
+   tasti disegnati, "Scatta un'altra" / "Dalla galleria"), l'ANELLO che si riempie (1/4…), bottone. Su PC le foto si
+   TRASCINANO, prima e dopo, in qualsiasi punto della colonna ("Lascia qui le foto"). Niente segno +, niente riquadri
+   tratteggiati, niente posti vuoti. Per moto e ciclomotori i testi non nominano l'abitacolo. Veste in `globals.css`
+   ("IL PASSO DELLE FOTO")
 8  FERMO AMMINISTRATIVO                                [saltato per targhe straniere]
    sottotitolo fisso (03/09): "Il fermo amministrativo non blocca la demolizione: possiamo aiutarti a
    svincolare il mezzo dal fermo solo per demolizione. Troverai i moduli da compilare nella tua area personale."
