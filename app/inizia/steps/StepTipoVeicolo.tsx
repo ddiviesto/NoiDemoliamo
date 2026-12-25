@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { DatiVeicolo, TipoMezzo } from '../../../types/pratica'
-import { ErrorBadge, classeCampo } from './PezziFlusso'
+import { ErrorBadge, PiedePasso, classeCampo } from './PezziFlusso'
 
 // ============================================================
 // ICONE VEICOLI SVG
@@ -169,14 +169,14 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
   const isAltroSelezionato = dati.tipo !== null && TIPI_DENTRO_ALTRO.includes(dati.tipo)
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="passo-campi">
 
       {/* Errore */}
       {errore && <ErrorBadge>Seleziona un tipo di veicolo per continuare.</ErrorBadge>}
 
       {/* TIPO MEZZO — griglia 4+4 (7 base + bottone Altro) */}
       <div>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2.5">
           {TIPI_MEZZO_BASE.map(t => {
             const Icona = t.icon
             const isSelected = dati.tipo === t.value
@@ -295,9 +295,11 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
 
       {/* ⭐ 25/12 (Davide): sempre acceso come negli altri passi, al tocco
           dice cosa manca (regola d'oro 7) */}
-      <button onClick={handleContinua} className="btn-pagina">
-        Continua
-      </button>
+      <PiedePasso>
+        <button onClick={handleContinua} className="btn-pagina">
+          Continua
+        </button>
+      </PiedePasso>
     </div>
   )
 }

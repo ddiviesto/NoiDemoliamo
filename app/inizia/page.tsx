@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { DatiPratica, datiPraticaIniziali, TipoMezzo, SpazioCarroAttrezzi, Intestazione, derivaCasistica, delegaAmmessa, fermoApplicabile } from '../../types/pratica'
 import { StepTipoVeicolo } from './steps/StepTipoVeicolo'
 import { StepIdentificaVeicolo } from './steps/StepIdentificaVeicolo'
+import { CampoCodiceFiscale, codiceValido, testiPassoTarga } from './steps/CampoCodiceFiscale'
 import { StepCondizioniVeicolo } from './steps/StepCondizioniVeicolo'
 import { StepFoto } from './steps/StepFoto'
 import AutocompleteIndirizzo, { DatiIndirizzo } from './steps/AutocompleteIndirizzo'
@@ -12,7 +13,7 @@ import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib
 import { SchedaChi, CampiAccesso } from './steps/PassoAccount'
 import { useRouter } from 'next/navigation'
 import { BOZZA_DEMOLIZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
-import { RuoloButton, InfoBadge, ErrorBadge, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
+import { RuoloButton, InfoBadge, ErrorBadge, PiedePasso, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
 import { GuscioFlusso } from './steps/GuscioFlusso'
 import { StepIntestazione } from './steps/StepIntestazione'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
@@ -26,19 +27,6 @@ function IconaPin() {
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
       <circle cx="12" cy="10" r="3"/>
-    </svg>
-  )
-}
-
-function IconaCF() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="5" width="18" height="14" rx="2"/>
-      <circle cx="9" cy="11" r="2"/>
-      <path d="M6 16c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5"/>
-      <line x1="14" y1="10" x2="18" y2="10"/>
-      <line x1="14" y1="13" x2="18" y2="13"/>
-      <line x1="14" y1="16" x2="17" y2="16"/>
     </svg>
   )
 }
@@ -330,54 +318,9 @@ function getStepMeta(stepKey: string, tipo: TipoMezzo | null, tipoAltro?: string
         titoloPagina: `*Dove si trova* ${articolo(tipo, tipoAltro)}?`,
         sottoPagina: `Inserisci l'indirizzo esatto dove si trova fisicamente ${articolo(tipo, tipoAltro)}: il demolitore verrà lì a ritirarlo.`,
       }
-    case 'targa':
-      return {
-        icona: Icona,
-        titoloBanner: 'Targa',
-        titoloPagina: `Qual è la *targa* ${articoloDel(tipo, tipoAltro)}?`,
-        sottoPagina: intestazione === 'targhe_straniere'
-          ? 'Inserisci la targa estera così come appare sul mezzo.'
-          : 'La trovi sul libretto di circolazione.',
-      }
-    case 'cf': {
-      if (intestazione === 'societa') {
-        return {
-          icona: IconaCF,
-          titoloBanner: 'Partita IVA',
-          titoloPagina: '*Partita IVA* della società intestataria',
-          sottoPagina: 'La trovi sul libretto di circolazione o in visura camerale. Va bene anche il codice fiscale numerico della società.',
-        }
-      }
-      if (intestazione === 'associazione') {
-        return {
-          icona: IconaCF,
-          titoloBanner: 'Codice fiscale',
-          titoloPagina: "*Codice fiscale* dell'associazione",
-          sottoPagina: "Quello dell'ente intestatario del mezzo: lo trovi sul certificato di attribuzione del codice fiscale.",
-        }
-      }
-      if (intestazione === 'deceduto') {
-        return {
-          icona: IconaCF,
-          titoloBanner: 'Codice fiscale',
-          titoloPagina: "*Codice fiscale* dell'intestatario deceduto",
-          sottoPagina: 'Lo trovi sul libretto di circolazione o sui documenti del defunto.',
-        }
-      }
-      if (intestazione === 'altra_persona') {
-        return {
-          icona: IconaCF,
-          titoloBanner: 'Codice fiscale',
-          titoloPagina: '*Codice fiscale* di chi risulta intestatario al PRA',
-          sottoPagina: 'Lo trovi sul libretto di circolazione o sul certificato di proprietà.',
-        }
-      }
-      return {
-        icona: IconaCF,
-        titoloBanner: 'Codice fiscale',
-        titoloPagina: 'Il tuo *codice fiscale*',
-        sottoPagina: 'Ci serve per verificare eventuali fermi amministrativi al PRA.',
-      }
+    case 'targa': {
+      const t = testiPassoTarga(intestazione ?? null, articoloDel(tipo, tipoAltro))
+      return { icona: Icona, titoloBanner: t.banner, titoloPagina: t.titolo, sottoPagina: t.sotto }
     }
     case 'foto':
       return {
@@ -460,7 +403,6 @@ const NOME_PASSO: Record<string, string> = {
   'condizioni-veicolo': 'Condizioni',
   indirizzo: 'Indirizzo',
   targa: 'Targa',
-  cf: 'Codice fiscale',
   foto: 'Foto',
   fermo: 'Fermo amministrativo',
   consegna: 'Chi consegna',
@@ -477,7 +419,6 @@ function getSteps(dati: DatiPratica) {
   // (tessera visibile solo per i mezzi che hanno il cambio).
   base.push('identifica-veicolo')
   base.push('condizioni-veicolo', 'indirizzo', 'targa')
-  if (dati.intestazione !== 'targhe_straniere') base.push('cf')
   base.push('foto')
   const cas = derivaCasistica(dati.intestazione, dati.erediRinuncia, dati.societaFallita)
   if (fermoApplicabile(cas)) base.push('fermo')
@@ -614,7 +555,6 @@ export default function IniziaPage() {
   const pct = Math.round((idxCorrente / (total - 1)) * 100)
   const tipo = dati.veicolo.tipo
   const tipoAltro = dati.veicolo.tipoAltro
-  const cfAccetta11 = dati.intestazione === 'societa' || dati.intestazione === 'associazione'
   const meta = getStepMeta(curStep, tipo, tipoAltro, dati.intestazione)
 
   function update(partial: Partial<DatiPratica>) {
@@ -671,8 +611,13 @@ export default function IniziaPage() {
   }
 
   function handleContinuaTarga() {
-    if (!dati.targa) {
-      setErroreTarga(true)
+    // si segnalano insieme tutte le cose che mancano nel passo
+    const italiane = dati.intestazione !== 'targhe_straniere'
+    const mancaCf = italiane && !codiceValido(dati.cf, dati.intestazione)
+    setErroreTarga(!dati.targa)
+    setErroreCf(mancaCf)
+    if (!dati.targa || mancaCf) {
+      setErroreTarghePresenti(italiane && !dati.targhePresenti)
       return
     }
     if (dati.intestazione !== 'targhe_straniere' && !dati.targhePresenti) {
@@ -683,15 +628,6 @@ export default function IniziaPage() {
     next()
   }
 
-  function handleContinuaCf() {
-    const isOrg = dati.intestazione === 'societa' || dati.intestazione === 'associazione'
-    const valido = isOrg ? (dati.cf.length === 11 || dati.cf.length === 16) : dati.cf.length === 16
-    if (!dati.cf || !valido) {
-      setErroreCf(true)
-      return
-    }
-    next()
-  }
 
   function handleContinuaIntestazione() {
     if (!dati.intestazione) {
@@ -949,7 +885,7 @@ export default function IniziaPage() {
       sotto={curStep === 'cdc' ? 'È il documento che dimostra chi è il proprietario del mezzo.' : curStep === 'account' ? (utenteLoggato ? 'Sei già registrato: questa richiesta si aggiunge alle tue pratiche.' : giaRegistrata ? 'Questa email ha già un account: basta la password e la richiesta è inviata.' : 'Crea il tuo account per seguire la pratica fino al ritiro.') : meta.sottoPagina}
       icona={<meta.icona />}
       onIndietro={idxCorrente > 0 ? back : () => router.push(utenteLoggato ? '/dashboard' : '/')}
-      passiEtichette={steps.map(k => NOME_PASSO[k] ?? k)}
+      passiEtichette={steps.map(k => k === 'targa' ? testiPassoTarga(dati.intestazione, '').banner : NOME_PASSO[k] ?? k)}
       lato={curStep === 'tipo-veicolo' ? (
               <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl p-3 mb-5 flex items-center gap-3">
                 <div className="w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-200">
@@ -1000,7 +936,7 @@ export default function IniziaPage() {
 
         {curStep === 'indirizzo' && (
           <>
-            <div className="flex flex-col gap-4">
+            <div className="passo-campi">
               {indirizzoConfermato ? (
                 <>
                   {/* ⭐ 13/10 (mockup A, Davide): l'indirizzo confermato è il
@@ -1048,7 +984,7 @@ export default function IniziaPage() {
                     </div>
 
                     <div className="mt-3">
-                      <label className="campo-etichetta campo-etichetta--dentro">Note aggiuntive (opzionale)</label>
+                      <label className="campo-etichetta">Note aggiuntive (opzionale)</label>
                       <textarea
                         value={dati.spazioCarroAttrezziNote}
                         onChange={e => update({ spazioCarroAttrezziNote: e.target.value })}
@@ -1059,12 +995,14 @@ export default function IniziaPage() {
                     </div>
                   </div>
 
-                  <button
-                    onClick={handleContinuaIndirizzo}
-                    className="btn-pagina"
-                  >
-                    Continua
-                  </button>
+                  <PiedePasso>
+                    <button
+                      onClick={handleContinuaIndirizzo}
+                      className="btn-pagina"
+                    >
+                      Continua
+                    </button>
+                  </PiedePasso>
                 </>
               ) : (
                 <>
@@ -1082,7 +1020,9 @@ export default function IniziaPage() {
                       ⭐ 09/09: il "Continua" c'è anche qui: con Google spento
                       conferma l'indirizzo scritto (poi compare il carro
                       attrezzi), con Google acceso ricorda di scegliere. */}
-                  <button onClick={handleContinuaIndirizzo} className="btn-pagina">Continua</button>
+                  <PiedePasso>
+                    <button onClick={handleContinuaIndirizzo} className="btn-pagina">Continua</button>
+                  </PiedePasso>
                 </>
               )}
             </div>
@@ -1094,16 +1034,25 @@ export default function IniziaPage() {
             {/* ⭐ 09/09 (mockup A scelto da Davide): niente riquadro azzurro.
                 La domanda sulle targhe è un campo come gli altri (etichetta
                 sopra, due pillole uguali) e la targa è una pillola corta. */}
-            <div className="flex flex-col gap-4">
+            <div className="passo-campi">
               <CampoModulo id="box-targa" label="Targa" errore={erroreTarga ? 'Inserisci la targa per continuare.' : undefined}>
                 <input
                   type="text"
                   defaultValue={dati.targa}
                   onChange={e => { update({ targa: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), targaSkipped: false }); setErroreTarga(false) }}
                   placeholder="AB 123 CD"
-                  className={classeCampo(erroreTarga, 'campo-pillola--grande campo-pillola--targa uppercase')}
+                  className={classeCampo(erroreTarga, 'campo-pillola--grande uppercase')}
                 />
               </CampoModulo>
+
+              {dati.intestazione !== 'targhe_straniere' && (
+                <CampoCodiceFiscale
+                  intestazione={dati.intestazione}
+                  valore={dati.cf}
+                  errore={erroreCf}
+                  onCambia={v => { update({ cf: v, cfSkipped: false }); setErroreCf(false) }}
+                />
+              )}
 
               {dati.intestazione !== 'targhe_straniere' && (
                 <CampoModulo id="box-targhe" label="Le targhe sono sul mezzo?" errore={erroreTarghePresenti ? 'Indica se le targhe sono sul mezzo.' : undefined}>
@@ -1127,70 +1076,14 @@ export default function IniziaPage() {
                 </CampoModulo>
               )}
 
-              <button
-                onClick={handleContinuaTarga}
-                className="btn-pagina"
-              >
-                Continua
-              </button>
-            </div>
-          </>
-        )}
-
-        {curStep === 'cf' && (
-          <>
-            <div className="flex flex-col gap-3">
-              {erroreCf && <ErrorBadge>{cfAccetta11 ? 'Inserisci una partita IVA (11 cifre) o un codice fiscale valido (16 caratteri).' : 'Inserisci un codice fiscale valido di 16 caratteri.'}</ErrorBadge>}
-              <div>
-                <input
-                  type="text"
-                  value={dati.cf}
-                  onChange={e => { update({ cf: e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''), cfSkipped: false }); setErroreCf(false) }}
-                  placeholder={cfAccetta11 ? '12345678901' : 'RSSMRA80A01H501Z'}
-                  className={classeCampo(erroreCf || (dati.cf.length > 0 && dati.cf.length !== 16 && !(cfAccetta11 && dati.cf.length === 11)), 'campo-pillola--grande uppercase')}
-                  maxLength={16}
-                />
-                <div className="flex items-center justify-between mt-2 px-4">
-                  <span className={`text-xs ${
-                    dati.cf.length === 16 || (cfAccetta11 && dati.cf.length === 11)
-                      ? 'text-green-600 font-medium'
-                      : dati.cf.length > 0
-                        ? 'text-amber-600'
-                        : 'text-[#55637A]'
-                  }`}>
-                    {dati.cf.length === 16 ? (
-                      <span className="inline-flex items-center gap-1">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        Codice fiscale valido
-                      </span>
-                    ) : cfAccetta11 && dati.cf.length === 11 ? (
-                      <span className="inline-flex items-center gap-1">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                          <polyline points="20 6 9 17 4 12"/>
-                        </svg>
-                        Partita IVA valida
-                      </span>
-                    ) : dati.cf.length > 0 ? (
-                      cfAccetta11 ? 'P.IVA: 11 cifre · CF: 16 caratteri' : `Mancano ${16 - dati.cf.length} caratteri`
-                    ) : (
-                      cfAccetta11 ? 'Partita IVA (11 cifre) o codice fiscale (16 caratteri)' : 'Il codice fiscale deve essere di 16 caratteri'
-                    )}
-                  </span>
-                  <span className={`text-xs font-mono ${
-                    dati.cf.length === 16 || (cfAccetta11 && dati.cf.length === 11) ? 'text-green-600 font-semibold' : 'text-[#55637A]'
-                  }`}>
-                    {cfAccetta11 ? dati.cf.length : `${dati.cf.length}/16`}
-                  </span>
-                </div>
-              </div>
-              <button
-                onClick={handleContinuaCf}
-                className="btn-pagina"
-              >
-                Continua
-              </button>
+              <PiedePasso>
+                <button
+                  onClick={handleContinuaTarga}
+                  className="btn-pagina"
+                >
+                  Continua
+                </button>
+              </PiedePasso>
             </div>
           </>
         )}
@@ -1217,8 +1110,8 @@ export default function IniziaPage() {
 
         {curStep === 'eredi' && (
           <>
-            {erroreEredi && <div className="mb-3"><ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreEredi && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
                 label="No, tutti hanno accettato"
@@ -1238,17 +1131,19 @@ export default function IniziaPage() {
             </div>
 
             {dati.erediRinuncia === 'si' && (
-              <div className="mt-3"><InfoBadge><strong>Quando usare questa opzione:</strong> seleziona questa casistica solo se il proprietario del veicolo è deceduto e tra i parenti aventi diritto (es. coniuge, figli, fratelli, nipoti, cugini o altri parenti legittimi) qualcuno ha rinunciato formalmente all&apos;eredità tramite Notaio o Tribunale, mentre almeno uno di questi stessi parenti ha accettato l&apos;eredità e si prende l&apos;incarico di demolire il mezzo.<br/><br/><strong>Attenzione:</strong> chi ha rinunciato all&apos;eredità <strong>NON deve firmare nulla</strong> e <strong>NON deve consegnare i propri documenti</strong>, altrimenti rischia di annullare la rinuncia. La pratica verrà firmata e gestita solo da chi ha accettato, che dichiarerà la rinuncia degli altri nell&apos;autocertificazione che trovi nella tua area personale.</InfoBadge></div>
+              <InfoBadge><strong>Quando usare questa opzione:</strong> seleziona questa casistica solo se il proprietario del veicolo è deceduto e tra i parenti aventi diritto (es. coniuge, figli, fratelli, nipoti, cugini o altri parenti legittimi) qualcuno ha rinunciato formalmente all&apos;eredità tramite Notaio o Tribunale, mentre almeno uno di questi stessi parenti ha accettato l&apos;eredità e si prende l&apos;incarico di demolire il mezzo.<br/><br/><strong>Attenzione:</strong> chi ha rinunciato all&apos;eredità <strong>NON deve firmare nulla</strong> e <strong>NON deve consegnare i propri documenti</strong>, altrimenti rischia di annullare la rinuncia. La pratica verrà firmata e gestita solo da chi ha accettato, che dichiarerà la rinuncia degli altri nell&apos;autocertificazione che trovi nella tua area personale.</InfoBadge>
             )}
 
-            <button onClick={handleContinuaEredi} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaEredi} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
         {curStep === 'societa-fallita' && (
           <>
-            {erroreSocietaFallita && <div className="mb-3"><ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreSocietaFallita && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
                 label="No, è attiva"
@@ -1266,14 +1161,16 @@ export default function IniziaPage() {
                 errorBorder={erroreSocietaFallita}
               />
             </div>
-            <button onClick={handleContinuaSocietaFallita} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaSocietaFallita} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
         {curStep === 'fermo' && (
           <>
-            {erroreFermo && <div className="mb-3"><ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreFermo && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
                 label="Sì"
@@ -1302,7 +1199,7 @@ export default function IniziaPage() {
             {/* ⭐ 28/07 sera: SCHEDA BLU come gli altri avvisi informativi (il
                 giallo è da allarme, regola 25/07), testi un filo più grandi */}
             {dati.fermo === 'si' && (
-              <div className="mt-3 flex items-start gap-2.5 bg-blue-50 border-[1.5px] border-blue-200 rounded-xl p-3.5">
+              <div className="flex items-start gap-2.5 bg-blue-50 border-[1.5px] border-blue-200 rounded-xl p-3.5">
                 <span className="w-[32px] h-[32px] rounded-[9px] bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -1316,14 +1213,16 @@ export default function IniziaPage() {
                 </span>
               </div>
             )}
-            <button onClick={handleContinuaFermo} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaFermo} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
         {curStep === 'consegna' && (
           <>
-            {erroreConsegna && <div className="mb-3"><ErrorBadge>Seleziona chi consegnerà il mezzo per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreConsegna && <ErrorBadge>Seleziona chi consegnerà il mezzo per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>}
                 label="Io stesso"
@@ -1343,7 +1242,7 @@ export default function IniziaPage() {
             </div>
 
             {dati.consegna === 'delegato' && (
-              <div className="mt-3 flex flex-col gap-3">
+              <div className="passo-campi">
                 <InfoBadge>Nella tua area personale troverai la delega da compilare e firmare: la consegnerai al ritiro insieme ai documenti del delegato.</InfoBadge>
                 <CampoModulo label="Nome e cognome del delegato">
                   <input
@@ -1370,14 +1269,16 @@ export default function IniziaPage() {
               </div>
             )}
 
-            <button onClick={handleContinuaConsegna} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaConsegna} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
         {curStep === 'libretto' && (
           <>
-            {erroreLibretto && <div className="mb-3"><ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreLibretto && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="m22 27.18l-2.59-2.59L18 26l4 4l8-8l-1.41-1.41zM9 17h7v2H9zm0-5h12v2H9zm0-5h12v2H9z"/><path d="M16 30H6c-1.103 0-2-.897-2-2V4c0-1.103.897-2 2-2h18c1.103 0 2 .897 2 2v15h-2V4H6v24h10z"/></svg>}
                 label="Sì, ho il libretto originale"
@@ -1404,11 +1305,11 @@ export default function IniziaPage() {
               />
             </div>
             {dati.libretto === 'no' && (
-              <div className="mt-3">
-                <InfoBadge>Nessun problema: <strong>ti chiamiamo noi</strong> per capire la situazione e dirti esattamente come fare. Intanto puoi completare la richiesta e caricare gli altri documenti.</InfoBadge>
-              </div>
+              <InfoBadge>Nessun problema: <strong>ti chiamiamo noi</strong> per capire la situazione e dirti esattamente come fare. Intanto puoi completare la richiesta e caricare gli altri documenti.</InfoBadge>
             )}
-            <button onClick={handleContinuaLibretto} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaLibretto} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
@@ -1417,7 +1318,7 @@ export default function IniziaPage() {
             {/* ⭐ 13/10 (mockup A, Davide): l'avviso anti-confusione (molti lo
                 scambiano per il libretto) è la PRIMA RIGA del riquadro blu, in
                 evidenza: via la scheda gialla, che nel tema è da allarme */}
-            <div className="rounded-xl py-3 px-3.5 mb-4" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
+            <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
               <div className="flex items-center gap-2 mb-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
                 <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
@@ -1435,8 +1336,8 @@ export default function IniziaPage() {
                 <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
               </div>
             </div>
-            {erroreCdc && <div className="mb-3"><ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge></div>}
-            <div className="flex flex-col gap-2">
+            {erroreCdc && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
+            <div className="passo-scelte">
               <RuoloButton
                 iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M14 21h2m-2 0a1.5 1.5 0 0 1-1.5-1.5V17H12m2 4h-4m0 0H8m2 0a1.5 1.5 0 0 0 1.5-1.5V17h.5m0 0v4m4-18H8c-2.828 0-4.243 0-5.121.879C2 4.757 2 6.172 2 9v2c0 2.828 0 4.243.879 5.121C3.757 17 5.172 17 8 17h8c2.828 0 4.243 0 5.121-.879C22 15.243 22 13.828 22 11V9c0-2.828 0-4.243-.879-5.121C20.243 3 18.828 3 16 3"/><path d="M12 10.5a2 2 0 1 0 0-4a2 2 0 0 0 0 4m0 0a3 3 0 0 0-3 3m3-3a3 3 0 0 1 3 3"/></svg>}
                 label="Il mio è digitale"
@@ -1470,20 +1371,22 @@ export default function IniziaPage() {
                 errorBorder={erroreCdc}
               />
             </div>
-            <button onClick={handleContinuaCdc} className="btn-pagina mt-4">Continua</button>
+            <PiedePasso>
+              <button onClick={handleContinuaCdc} className="btn-pagina">Continua</button>
+            </PiedePasso>
           </>
         )}
 
         {curStep === 'account' && (
           <>
             {utenteLoggato && (
-              <div className="mb-3">
+              <div>
                 <SchedaChi nome={dati.nome} email={dati.email} telefono={dati.telefono}
                   onEsci={async () => { await supabase.auth.signOut(); setUtenteLoggato(null); update({ nome: '', telefono: '', email: '', password: '' }) }} />
               </div>
             )}
             {utenteLoggato && (
-              <div className="flex items-start gap-2.5 rounded-2xl p-3.5 mb-4 text-[13px] leading-relaxed bg-white" style={{ border: '1.5px solid #E5E7EB', color: '#374151' }}>
+              <div className="flex items-start gap-2.5 rounded-2xl p-3.5 text-[13.5px] leading-relaxed bg-white" style={{ border: '1.5px solid #E5E7EB', color: '#374151' }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
                 <span>La troverai subito nella tua <strong style={{ color: '#111827' }}>area personale</strong>, accanto alle altre pratiche, pronta per il caricamento dei documenti.</span>
               </div>
@@ -1494,7 +1397,7 @@ export default function IniziaPage() {
                 riquadro "Come capire quale hai" del certificato, così i
                 riquadri informativi del flusso hanno una veste sola */}
             {!utenteLoggato && !giaRegistrata && (
-            <div className="rounded-xl py-3 px-3.5 mb-4" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
+            <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
               <div className="flex items-center gap-2 mb-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
                 <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Cosa succede dopo</span>
@@ -1517,14 +1420,12 @@ export default function IniziaPage() {
             </div>
             )}
 
-            {error && <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-700 mb-3">⚠️ {error}</div>}
+            {error && <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-700" role="alert">⚠️ {error}</div>}
             {(erroreAccount.nome || erroreAccount.telefono || erroreAccount.email || erroreAccount.password) && (
-              <div className="mb-3">
-                <ErrorBadge>Compila tutti i campi richiesti per continuare.</ErrorBadge>
-              </div>
+              <ErrorBadge>Compila tutti i campi richiesti per continuare.</ErrorBadge>
             )}
 
-            <div className="flex flex-col gap-3">
+            <div className="passo-campi">
               {/* ⭐ 24/08: etichette nude, senza iconcine blu: con le pillole
                   bianche facevano rumore e non aggiungevano niente. */}
               {giaRegistrata && !utenteLoggato && (
@@ -1585,13 +1486,9 @@ export default function IniziaPage() {
                   </CampoModulo>
                 </>
               )}
-              <button onClick={handleContinuaAccount} disabled={loading} className={`btn-pagina ${loading ? 'btn-pagina--spento cursor-not-allowed' : ''}`}>
-                {loading ? (loadingMessage || 'Invio in corso...') : giaRegistrata && !utenteLoggato ? 'Accedi e invia richiesta' : 'Conferma e invia richiesta'}
-              </button>
-
               {/* Benefit account (solo per chi si registra ora) */}
               {!utenteLoggato && !giaRegistrata && (
-              <div className="mt-1">
+              <div>
                 <div className="text-[11px] font-bold text-blue-900 text-center mb-2">Col tuo account gratuito hai:</div>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
                   <div className="flex items-center gap-1.5 text-[10px] font-semibold text-blue-900">
@@ -1618,11 +1515,17 @@ export default function IniziaPage() {
               </div>
               )}
 
-              <p className="text-[10px] text-gray-400 text-center mt-1 leading-relaxed">
+              <p className="text-[11.5px] text-[#55637A] text-center leading-relaxed">
                 Continuando accetti i{' '}
                 <a href="/termini" className="underline text-gray-500 hover:text-gray-700">termini di servizio</a>
                 {' '}e l&apos;<a href="/privacy" className="underline text-gray-500 hover:text-gray-700">informativa privacy</a>.
               </p>
+
+              <PiedePasso>
+                <button onClick={handleContinuaAccount} disabled={loading} className={`btn-pagina ${loading ? 'btn-pagina--spento cursor-not-allowed' : ''}`}>
+                  {loading ? (loadingMessage || 'Invio in corso...') : giaRegistrata && !utenteLoggato ? 'Accedi e invia richiesta' : 'Conferma e invia richiesta'}
+                </button>
+              </PiedePasso>
             </div>
           </>
         )}

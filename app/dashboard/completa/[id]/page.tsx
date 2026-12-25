@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { GuscioFlusso } from '../../../inizia/steps/GuscioFlusso'
-import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../../../inizia/steps/PezziFlusso'
+import { CampoModulo, ErrorBadge, InfoBadge, PiedePasso, RuoloButton, SceltaPillola, classeCampo } from '../../../inizia/steps/PezziFlusso'
 import { Casistica, CdcStato, ConsegnaMezzo, LibrettoStato, SpazioCarroAttrezzi, TipoMezzo, delegaAmmessa } from '../../../../types/pratica'
 import { articolo, articoloDel, nomeVeicolo } from '@/lib/nomiVeicolo'
 import { euro } from '@/lib/statiValutazione'
@@ -162,13 +162,13 @@ export default function CompletaPratica() {
       icona={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
     >
       {idx === 0 && (
-        <div className="mb-4"><InfoBadge>Hai accettato: <strong>{cifra}</strong>. Rispondi a queste {passi.length} domande e la tua richiesta diventa una pratica, pronta per i documenti.</InfoBadge></div>
+        <div><InfoBadge>Hai accettato: <strong>{cifra}</strong>. Rispondi a queste {passi.length} domande e la tua richiesta diventa una pratica, pronta per i documenti.</InfoBadge></div>
       )}
 
-      {errore && <div className="mb-3"><ErrorBadge>{errore}</ErrorBadge></div>}
+      {errore && <ErrorBadge>{errore}</ErrorBadge>}
 
       {passo === 'spazio' && (
-        <div className="flex flex-col gap-3">
+        <div className="passo-campi">
           <div className="scelte-fila">
             <SceltaPillola label="Accesso libero" larga presa={spazio === 'libero'} onClick={() => { setSpazio('libero'); setErrore('') }} />
             <SceltaPillola label="Spazio stretto" larga presa={spazio === 'stretto'} onClick={() => { setSpazio('stretto'); setErrore('') }} />
@@ -182,7 +182,7 @@ export default function CompletaPratica() {
 
       {passo === 'consegna' && (
         <>
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>}
               label="Io stesso" sub="Sarò presente al ritiro"
@@ -195,7 +195,7 @@ export default function CompletaPratica() {
             />
           </div>
           {consegna === 'delegato' && (
-            <div className="mt-3 flex flex-col gap-3">
+            <div className="passo-campi">
               <InfoBadge>Nella tua area personale troverai la delega da compilare e firmare: la consegnerai al ritiro insieme ai documenti del delegato.</InfoBadge>
               <CampoModulo label="Nome e cognome del delegato">
                 <input type="text" value={delegatoNome} onChange={e => { setDelegatoNome(e.target.value); setErrore('') }} placeholder="Mario Rossi" className={classeCampo()} />
@@ -210,7 +210,7 @@ export default function CompletaPratica() {
 
       {passo === 'libretto' && (
         <>
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="m22 27.18l-2.59-2.59L18 26l4 4l8-8l-1.41-1.41zM9 17h7v2H9zm0-5h12v2H9zm0-5h12v2H9z" /><path d="M16 30H6c-1.103 0-2-.897-2-2V4c0-1.103.897-2 2-2h18c1.103 0 2 .897 2 2v15h-2V4H6v24h10z" /></svg>}
               label="Sì, ho il libretto originale" sub="Documento disponibile ed integro"
@@ -227,7 +227,7 @@ export default function CompletaPratica() {
               selected={libretto === 'no'} onClick={() => { setLibretto('no'); setErrore('') }}
             />
           </div>
-          {libretto === 'no' && <div className="mt-3"><InfoBadge>Nessun problema: <strong>ti chiamiamo noi</strong> per capire la situazione e dirti esattamente come fare. Intanto puoi completare la pratica e caricare gli altri documenti.</InfoBadge></div>}
+          {libretto === 'no' && <div><InfoBadge>Nessun problema: <strong>ti chiamiamo noi</strong> per capire la situazione e dirti esattamente come fare. Intanto puoi completare la pratica e caricare gli altri documenti.</InfoBadge></div>}
         </>
       )}
 
@@ -235,7 +235,7 @@ export default function CompletaPratica() {
         <>
           {/* ⭐ 13/10 (mockup A): stesso riquadro blu di /inizia, con l'avviso
               "non è il libretto" come prima riga (via la scheda gialla) */}
-          <div className="rounded-xl py-3 px-3.5 mb-4" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
+          <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
             <div className="flex items-center gap-2 mb-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
               <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
@@ -253,7 +253,7 @@ export default function CompletaPratica() {
               <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
             </div>
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M14 21h2m-2 0a1.5 1.5 0 0 1-1.5-1.5V17H12m2 4h-4m0 0H8m2 0a1.5 1.5 0 0 0 1.5-1.5V17h.5m0 0v4m4-18H8c-2.828 0-4.243 0-5.121.879C2 4.757 2 6.172 2 9v2c0 2.828 0 4.243.879 5.121C3.757 17 5.172 17 8 17h8c2.828 0 4.243 0 5.121-.879C22 15.243 22 13.828 22 11V9c0-2.828 0-4.243-.879-5.121C20.243 3 18.828 3 16 3" /><path d="M12 10.5a2 2 0 1 0 0-4a2 2 0 0 0 0 4m0 0a3 3 0 0 0-3 3m3-3a3 3 0 0 1 3 3" /></svg>}
               label="Il mio è digitale" sub="Passaggio dopo ottobre 2015: il certificato è negli archivi digitali del PRA e non va consegnato al ritiro"
@@ -278,9 +278,11 @@ export default function CompletaPratica() {
         </>
       )}
 
-      <button onClick={avanti} disabled={invio} className="btn-pagina mt-4 disabled:opacity-70">
-        {invio ? 'Creo la tua pratica…' : ultimo ? 'Crea la pratica' : 'Continua'}
-      </button>
+      <PiedePasso>
+        <button onClick={avanti} disabled={invio} className="btn-pagina disabled:opacity-70">
+          {invio ? 'Creo la tua pratica…' : ultimo ? 'Crea la pratica' : 'Continua'}
+        </button>
+      </PiedePasso>
     </GuscioFlusso>
   )
 }

@@ -8,6 +8,8 @@
 // cambiano, cambiano in entrambi i flussi.
 // ============================================================
 
+import { useEffect, useRef, useState } from 'react'
+
 // ⭐ 28/07 sera (mockup B): `uniforme` = tutti i riquadri della lista alla
 // stessa altezza (quella del più alto coi testi a capo) — niente più riquadro
 // che spicca perché il suo titolo va su due righe
@@ -53,25 +55,57 @@ export function RuoloButton({ iconSvg, label, sub, selected, onClick, errorBorde
 // grigio con l'etichetta dentro: pesava e faceva a pugni col resto.
 // La veste sta in globals.css (.campo-pillola), qui c'è solo l'impaginazione.
 // ============================================================
-export function CampoModulo({ id, label, aiuto, aiutoTipo, errore, dentroRiquadro, classe, children }: {
+export function CampoModulo({ id, label, aiuto, aiutoTipo, errore, classe, children }: {
   id?: string
   label?: string
   aiuto?: React.ReactNode
   aiutoTipo?: 'ok' | 'errore'
   errore?: string
-  dentroRiquadro?: boolean       // etichetta senza rientro (quando la pillola sta dentro un box)
   classe?: string
   children: React.ReactNode
 }) {
   return (
     <div id={id} className={classe}>
-      {label && <label className={`campo-etichetta${dentroRiquadro ? ' campo-etichetta--dentro' : ''}`}>{label}</label>}
+      {label && <label className="campo-etichetta">{label}</label>}
       {children}
       {errore
         ? <span className="campo-aiuto campo-aiuto--errore">{errore}</span>
         : aiuto && <span className={`campo-aiuto${aiutoTipo ? ' campo-aiuto--' + aiutoTipo : ''}`}>{aiuto}</span>}
     </div>
   )
+}
+
+/**
+ * IL PIEDE DEL PASSO: "Continua" SEMPRE NELLO STESSO PUNTO (⭐ 25/12, mockup
+ * "modulo-allineato", Davide). Sul telefono in fondo allo schermo, su PC
+ * vicino ai campi; nei passi lunghi i campi gli scorrono sotto. Va messo per ULTIMO nel passo; la veste è in
+ * globals.css (.piede-passo). `lungo` = la pagina scorre: solo allora dietro
+ * al bottone compare la sfumatura che nasconde i campi (PC).
+ */
+export function PiedePasso({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [lungo, setLungo] = useState(false)
+
+  useEffect(() => {
+    const misura = () => setLungo(document.documentElement.scrollHeight > window.innerHeight + 2)
+    const occhio = new ResizeObserver(misura)
+    occhio.observe(document.body)
+    window.addEventListener('resize', misura)
+    return () => { occhio.disconnect(); window.removeEventListener('resize', misura) }
+  }, [])
+
+  // Il bottone si può premere anche da fermi in cima: se l'errore esce fuori
+  // dallo schermo ci si va, altrimenti sembrerebbe che non succeda niente
+  function mostraErrore() {
+    setTimeout(() => {
+      const err = ref.current?.closest('.flusso-destra')?.querySelector('[role="alert"], .campo-aiuto--errore, .campo-pillola--errore')
+      if (!err) return
+      const { top, bottom } = err.getBoundingClientRect()
+      if (top < 0 || bottom > window.innerHeight - 90) err.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }, 60)
+  }
+
+  return <div ref={ref} onClick={mostraErrore} className={`piede-passo${lungo ? ' piede-passo--lungo' : ''}`}>{children}</div>
 }
 
 /** Le classi della pillola da scrivere: `classeCampo(errore)` sull'input. */
@@ -121,7 +155,7 @@ export function InfoBadge({ children }: { children: React.ReactNode }) {
 
 export function ErrorBadge({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-2.5 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: '#FEF6F6', border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>
+    <div role="alert" className="flex items-start gap-2.5 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: '#FEF6F6', border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C0392B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
       <span>{children}</span>
     </div>
@@ -147,7 +181,7 @@ export function TitoloPasso({ titolo, sotto }: { titolo: string; sotto?: string 
       <h1 className="flusso-titolo text-[21px] sm:text-[36px] font-extrabold text-[#0F172A] tracking-tight sm:tracking-[-1.2px] leading-tight mb-1 sm:mb-3">
         {titolo.split('*').map((p, i) => (i % 2 === 1 ? <span key={i} className="parola" style={{ color: '#1D4ED8' }}>{p}</span> : p))}
       </h1>
-      {sotto && <p className="text-[14px] sm:text-[16px] text-gray-700 leading-relaxed mb-4 sm:mb-7 sm:max-w-[560px]">{sotto}</p>}
+      {sotto && <p className="text-[14px] sm:text-[16px] text-gray-700 leading-relaxed mb-[22px] sm:mb-7 sm:max-w-[560px]">{sotto}</p>}
     </>
   )
 }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { DatiVeicolo, TipoMezzo } from '../../../types/pratica'
-import { CampoModulo, classeCampo } from './PezziFlusso'
+import { CampoModulo, PiedePasso, classeCampo } from './PezziFlusso'
 
 interface Props {
   dati: DatiVeicolo
@@ -60,7 +60,7 @@ export function StepCondizioniVeicolo({ dati, onUpdate, onNext }: Props) {
   const fem = isFemminile(dati.tipo)
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="passo-campi">
 
       {showBanner && (
         <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-800">
@@ -73,6 +73,7 @@ export function StepCondizioniVeicolo({ dati, onUpdate, onNext }: Props) {
         </div>
       )}
 
+      <div className="passo-scelte">
       <ToggleRow
         id="field-incidentato"
         label={`È incidentat${fem ? 'a' : 'o'}?`}
@@ -132,22 +133,26 @@ export function StepCondizioniVeicolo({ dati, onUpdate, onNext }: Props) {
         onChange={v => togUpdate('partiMancanti', v)}
       />
 
+      </div>
+
       <CampoModulo label="Annotazioni (opzionale)">
         <textarea
           value={dati.note}
           onChange={e => onUpdate({ note: e.target.value })}
           placeholder="Descrivi eventuali annotazioni..."
-          rows={3}
+          rows={2}
           className={classeCampo(false, 'campo-lungo')}
         />
       </CampoModulo>
 
-      <button
-        onClick={handleContinua}
-        className="btn-pagina mt-2"
-      >
-        Continua
-      </button>
+      <PiedePasso>
+        <button
+          onClick={handleContinua}
+          className="btn-pagina"
+        >
+          Continua
+        </button>
+      </PiedePasso>
     </div>
   )
 }

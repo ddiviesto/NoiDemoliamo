@@ -526,16 +526,17 @@ C:\Progetto_NoiDemoliamo\
 
 ## 5.2 I DUE FLUSSI (demolizione `/inizia` e valutazione `/vendi-auto`)
 
-⭐ **REGOLA (19/08): i due flussi sono GEMELLI e i pezzi comuni stanno in un posto solo.** In `app/inizia/steps/`: `GuscioFlusso` (l'impaginazione), `PezziFlusso` (riquadri-scelta, avvisi, titolo del passo, **campi e scelte a pillola**: `CampoModulo` · `SceltaPillola` · `classeCampo`, vedi 6.6b), `StepIntestazione` (la schermata "A chi è intestato", identica nei due), più `StepTipoVeicolo` · `StepIdentificaVeicolo` · `StepCondizioniVeicolo` · `AutocompleteIndirizzo`. Le formule dei nomi dei mezzi ("l'autovettura", "del furgone") stanno in `lib/nomiVeicolo.ts`. **Se si cambia una di queste cose, cambia in tutti e due i flussi: non si duplica mai.**
+⭐ **REGOLA (19/08): i due flussi sono GEMELLI e i pezzi comuni stanno in un posto solo.** In `app/inizia/steps/`: `GuscioFlusso` (l'impaginazione), `PezziFlusso` (riquadri-scelta, avvisi, titolo del passo, **campi e scelte a pillola**: `CampoModulo` · `SceltaPillola` · `classeCampo`, vedi 6.6b; **`PiedePasso`**, il piede con "Continua"), `CampoCodiceFiscale` (titolo del passo targa e campo del codice), `StepIntestazione` (la schermata "A chi è intestato", identica nei due), più `StepTipoVeicolo` · `StepIdentificaVeicolo` · `StepCondizioniVeicolo` · `AutocompleteIndirizzo`. Le formule dei nomi dei mezzi ("l'autovettura", "del furgone") stanno in `lib/nomiVeicolo.ts`. **Se si cambia una di queste cose, cambia in tutti e due i flussi: non si duplica mai.**
 
 ### Com'è impaginato un passo (`GuscioFlusso`)
 - **TELEFONO** (quasi tutto il traffico): card bianca a tutto schermo, **testata blu** con la freccia tonda e "Passo N di M", **fascetta azzurra** col servizio e il mezzo, barra di avanzamento sottile, titolo 21px.
 - **PC** (⭐ impianto "senza scatola" + due colonne, 19/08): niente card. Fondo **lilla con gli aloni** come la home, **isola galleggiante** di vetro in cima (logo + pillolina "Richiesta demolizione/valutazione gratuita" + mezzo), riga con freccia tonda, barra sfumata blu-viola e "PASSO N DI M". Sotto, **due colonne** larghe in tutto 1120px: a **sinistra** il titolo 36px (parola tra `*asterischi*` in sfumatura blu-viola), la spiegazione, l'eventuale avviso del passo e **"A CHE PUNTO SEI"** (passo attuale + i tre successivi + "altri N passi"); a **destra** le scelte e il bottone.
 - ⚠️ **Il blocco NON si centra in verticale**: ogni passo è alto diverso e il contenuto ballava su e giù cambiando passo. Parte sempre dallo stesso punto, in alto.
-- Su PC **nessun testo scende sotto i 13px** (le etichette delle tessere erano 10px) e i bottoni di pagina diventano **pillole** larghe quanto basta, non barre a tutta colonna.
+- Su PC **nessun testo scende sotto i 13px** (le etichette delle tessere erano 10px) e i bottoni di pagina sono **pillole**, non barre a tutta colonna.
+- ⭐ **Allineamento dei passi** (25/12, mockup `modulo-allineato`, Davide): le regole sono in `CLAUDE.md`, le misure in `globals.css`. **"Continua" su PC sta vicino ai campi** (320px, stessa altezza nei passi normali): in fondo allo schermo è stato provato e bocciato ("è fastidioso"). Sul telefono resta fisso in fondo. Se manca una risposta e l'avviso è fuori dallo schermo, la pagina ci va da sola. Nell'ultimo passo vantaggi e termini stanno sopra al bottone.
 - La **fascetta** (telefono) e la **pillolina nell'isola** (PC) dicono sempre al cliente in che richiesta si trova e con che mezzo. Niente puntino di separazione, e il nome del mezzo **non** si ripete nella testata.
 
-### `/vendi-auto` — i passi della valutazione (10, più "Quanto vorresti" dal 22/11) (⭐ 03/09, mockup "undici passi" + confronto approvati)
+### `/vendi-auto` — i passi della valutazione (9, più "Quanto vorresti" dal 22/11) (⭐ 03/09, mockup "undici passi" + confronto approvati)
 ```
 1  TIPO VEICOLO
 1b QUANTO VORRESTI RICAVARE (22/11, solo qui: vedi sotto)
@@ -544,17 +545,16 @@ C:\Progetto_NoiDemoliamo\
 3  INFORMAZIONI SUL VEICOLO (anno, km, marca, modello, cambio, ALIMENTAZIONE)
 4  CONDIZIONI
 5  DOVE SI TROVA (senza spazio carro attrezzi: serve al ritiro, non alla valutazione)
-6  TARGA (+ targhe presenti sì/no, come in demolizione)
-7  CF DINAMICO                                         [saltato per targhe straniere]
-8  FOTO: lo STESSO `StepFoto` della demolizione (libere, niente "davanti/lato destro"), facoltative come in demolizione (dal 07/11, Davide: prima erano almeno 4 obbligatorie)
-9  FERMO AMMINISTRATIVO (stesso sottotitolo della demolizione)  [saltato per targhe straniere]
-10 ACCOUNT ("Ultimo passo!") → salva in `veicoli_vendita`
+6  TARGA E CODICE FISCALE (come in demolizione)
+7  FOTO: lo STESSO `StepFoto` della demolizione (libere, niente "davanti/lato destro"), facoltative come in demolizione (dal 07/11, Davide: prima erano almeno 4 obbligatorie)
+8  FERMO AMMINISTRATIVO (stesso sottotitolo della demolizione)  [saltato per targhe straniere]
+9  ACCOUNT ("Ultimo passo!") → salva in `veicoli_vendita`
 ```
 Usa gli **stessi componenti** della demolizione (`StepTipoVeicolo`, `StepIntestazione`, `StepIdentificaVeicolo`, `StepCondizioniVeicolo`, `AutocompleteIndirizzo`, i pezzi di `PezziFlusso`) e gli stessi titoli (`lib/nomiVeicolo.ts`). Le uniche differenze volute: niente carro attrezzi, sottotitolo di "Dove si trova" e delle foto, e il passo "Quanto vorresti ricavare". ⭐ **"Quanto vorresti ricavare" (22/11, Davide, mockup `quanto-vorresti`, DIFFERENZA DECISA rispetto alla demolizione)**: è il **secondo passo, subito dopo il tipo di veicolo**, perché una domanda sui soldi fatta subito invoglia a continuare (`app/vendi-auto/PassoPrezzo.tsx`). Titolo "Quanto vorresti *ricavare* dalla tua autovettura?", e **due caselle fatte allo stesso modo**: "La cifra che vorresti", dove la cifra **si scrive dentro, su una riga blu** ("scrivi qui"), e **"Fatemi voi la vostra valutazione"** (per chi non ha una cifra, o ce l'ha ma aspetta la nostra). È accesa sempre una sola; serve una delle due per andare avanti. **Parole pesate**: NON si chiede "vendere o demolire" (chi è qui ha già scelto la porta in home, e "vendere" fa pensare "la comprano"); non si promette niente; nessun esempio di cifra nel campo (suggerirebbe un prezzo); "Fatemi voi…" è detto con la voce del cliente. Bocciati: le tre scelte "Voglio venderla / Voglio demolirla / Non so quanto vale" (mischiavano due domande), la pillola grande tonda della cifra sopra un riquadro, "tocca qui". Si salva in `veicoli_vendita.cifra_richiesta` (euro) e `chiede_valutazione` (SQL del 22/11). In admin si legge nella scheda "Proposta", riga "Cifra richiesta"; **ancora da fare**: farla vedere al cliente nella sua area. ⭐ **Il campo dell'indirizzo è UNO SOLO, con Google e senza** (22/11, trovato da Davide: "dopo Viale smette di scrivere e devo ricliccare"): quando Google non rispondeva (5 secondi di attesa) al posto del campo ne nasceva un altro e il cursore spariva a metà parola; ora `AutocompleteIndirizzo` cambia solo comportamento (niente suggerimenti, si scrive per intero). Vale per i due flussi e per i form dell'admin. Le vecchie domande (dotazioni, revisione e bollo, manutenzione, difetti, cilindrata) **sono state tolte**: erano da compravendita, non da auto da demolire.
 
 ## 5.2b Flusso `/inizia` (demolizione)
 
-### Ordine step (14-15 visibili; `getSteps` è dinamico in base alle risposte)
+### Ordine step (12, uno in più per eredi e società; `getSteps` è dinamico in base alle risposte)
 ```
 1  TIPO VEICOLO (griglia 4+4 + "Altro")
 2  INTESTAZIONE (6 opzioni → deriva la casistica)
@@ -563,21 +563,21 @@ Usa gli **stessi componenti** della demolizione (`StepTipoVeicolo`, `StepIntesta
 3  INFORMAZIONI SUL VEICOLO (anno, km, marca, modello, tipo di cambio per i mezzi che ce l'hanno, ALIMENTAZIONE)
 4  CONDIZIONI (Va in moto? · Cammina? · incidentata · parti mancanti + note)
 5  INDIRIZZO + SPAZIO CARRO ATTREZZI
-6  TARGA ("La trovi sul libretto di circolazione." + box targhe presenti; adattato per targhe straniere)
-7  CF DINAMICO                                         [saltato per targhe straniere]
-8  FOTO (libere e facoltative, con l'incoraggiamento ad arrivare a 4) ⭐ 05/10: componente CONDIVISO `steps/StepFoto.tsx`
+6  TARGA E CODICE FISCALE nella stessa scheda (25/12, Davide): targa · codice fiscale (partita IVA per le società,
+   dice di chi serve) · "Le targhe sono sul mezzo?". Con targhe straniere solo la targa
+7  FOTO (libere e facoltative, con l'incoraggiamento ad arrivare a 4) ⭐ 05/10: componente CONDIVISO `steps/StepFoto.tsx`
    (mockup B1 + veste "Aria"): nessuna foto → due righe "Scatta una foto" / "Carica dalla galleria" (su PC una sola,
    "Scegli le foto dal dispositivo"); dalla prima foto → contatore con pillola "consigliate 4 / ✓ Pronte", SOLO le foto
    vere con la ✕ bianca, due pillole "Scatta / Galleria" (PC "Scegli dal dispositivo"), incoraggiamento con l'ANELLO
    che si riempie (1/4…), bottone. Niente riquadri tratteggiati, niente posti vuoti, niente foglietto. In valutazione
    lo stesso componente con `minime={4}`: bottone spento finché non ci sono (foto libere, senza "davanti/lato destro")
-9  FERMO AMMINISTRATIVO                                [saltato per targhe straniere]
+8  FERMO AMMINISTRATIVO                                [saltato per targhe straniere]
    sottotitolo fisso (03/09): "Il fermo amministrativo non blocca la demolizione: possiamo aiutarti a
    svincolare il mezzo dal fermo solo per demolizione. Troverai i moduli da compilare nella tua area personale."
-10 CONSEGNA (io/delegato)                              [saltato per non_intestatario e targhe straniere]
-11 LIBRETTO
-12 CDC (regola ottobre 2015)                           [saltato per targhe straniere]
-13 ACCOUNT FINALE UNIFICATO ("Ultimo passo!")
+9  CONSEGNA (io/delegato)                              [saltato per non_intestatario e targhe straniere]
+10 LIBRETTO
+11 CDC (regola ottobre 2015)                           [saltato per targhe straniere]
+12 ACCOUNT FINALE UNIFICATO ("Ultimo passo!")
 ```
 
 ### Regole del flusso
@@ -862,12 +862,12 @@ Una sola famiglia di card ovunque:
 ⭐ **REGOLA (24/08, mockup B approvato):** nei due flussi (`/inizia` e `/vendi-auto`), su PC e su telefono:
 
 - **Ogni casella in cui si scrive è una pillola bianca** (`.campo-pillola`), con l'**etichetta piccola fuori e sopra** (`.campo-etichetta`) ed eventuale riga di aiuto sotto (`.campo-aiuto`). ⭐ **Grigi leggibili anche al sole** (25/12, Davide): esempi nei campi `#6B7280`, righe di aiuto `#55637A` (12,5px sul telefono, 13px su PC); non si torna a grigi più chiari. Niente riquadri grigi con l'etichetta dentro, niente iconcine dentro le etichette
-- **Targa e codice fiscale**: stessa pillola in versione `--grande` (19px, centrata, spaziata), si leggono come su una targa vera. ⭐ 09/09 (mockup A): la targa è anche **corta** (`--targa`, larga quanto una targa, allineata a sinistra) e la domanda **"Le targhe sono sul mezzo?" è un campo come gli altri**: etichetta sopra, due pillole uguali (`.scelte-griglia--due`), niente riquadro azzurro intorno. Se "smarrite", sotto compare la nota azzurra (`InfoBadge`): in demolizione "denuncia di smarrimento in originale, da consegnare al ritiro"; in valutazione **senza nominare la demolizione**: "Nessun problema: servirà solo una denuncia di smarrimento. Con la burocrazia ti aiutiamo noi."
+- **Targa e codice fiscale**: stessa pillola in versione `--grande` (19px, centrata, spaziata), si leggono come su una targa vera. Dal 25/12 la targa è a tutta larghezza come gli altri campi. La domanda **"Le targhe sono sul mezzo?" è un campo come gli altri**: etichetta sopra, due pillole uguali (`.scelte-griglia--due`), niente riquadro azzurro intorno. Se "smarrite", sotto compare la nota azzurra (`InfoBadge`): in demolizione "denuncia di smarrimento in originale, da consegnare al ritiro"; in valutazione **senza nominare la demolizione**: "Nessun problema: servirà solo una denuncia di smarrimento. Con la burocrazia ti aiutiamo noi."
 - **Testo lungo** (note, annotazioni): stessa veste bianca ma rettangolo ad angoli tondi (`.campo-lungo`), perché una pillola alta tre righe viene storta
 - ⭐ **L'indirizzo confermato resta il suo campo** (13/10, mockup A): dopo "Continua" l'indirizzo si mostra nella **stessa pillola bianca in lettura**, con lo spillo blu a sinistra e la pillolina azzurra "Cambia" dentro a destra. Via il riquadro verde con la spunta: il verde è dei traguardi, non di un campo pieno. Il placeholder delle note sul carro attrezzi inizia con "auto in garage", così il cliente capisce che è la cosa da dire. **Quando i suggerimenti di Google non arrivano**, sotto il campo compare solo una riga d'aiuto neutra ("Scrivi via, numero civico, città e provincia, poi premi Continua"): mai dire al cliente che "i suggerimenti non sono disponibili", è un dettaglio nostro (13/10, Davide)
 - **Ogni scelta è una pillola bianca che si accende di BLU con la spunta** (`SceltaPillola`): Sì/No, tipo di cambio, accesso carro attrezzi, targhe presenti. ⚠️ **Niente semaforo verde/ambra/rosso**: il "va bene / non va bene" serve a noi in ufficio, non al cliente che sta compilando ⭐ **Al passaggio del mouse** (07/11, mockup B1): le caselle a scelta (`RuoloButton`) prendono il fondo azzurro della selezione (#EFF6FF) col bordo celeste pieno (#93C5FD); il bordo blu e la spunta restano solo della scelta. **Dopo una scelta** (mockup B) le altre caselle si affievoliscono (opacità .7) e al passaggio tornano piene col solo bordo celeste, senza fondo azzurro: l'azzurro resta uno solo. Veste in `globals.css` (`.scelta`, `.scelta--presa`, con `:has`). Il vecchio velo azzurro al 40% sembrava lilla sul fondo lilla.
 - **Sul telefono le scelte con l'etichetta lunga si incolonnano** (`.scelte-fila`), quelle corte restano affiancate (`--sempre`): in riga diventavano ovali alti e strizzati
-- ⭐ **Scelte in GRIGLIA** (`.scelte-griglia`, 03/09, mockup A): quando le scelte sono tante (cambio e alimentazione nel passo "Informazioni sul veicolo") le pillole stanno in una **griglia a tre colonne, tutte della stessa misura**: il cambio ne occupa due, le sei alimentazioni due righe da tre. Davide non vuole pillole che si allargano da sole quando restano ultime
+- ⭐ **Scelte in GRIGLIA** (`.scelte-griglia`, 03/09, mockup A): quando le scelte sono tante (cambio e alimentazione nel passo "Informazioni sul veicolo") le pillole stanno in una **griglia a tre colonne, tutte della stessa misura**: le sei alimentazioni fanno due righe da tre. Con due scelte sole (il cambio) sono **metà e metà** (`--due`, 25/12): la riga è sempre piena. Davide non vuole pillole che si allargano da sole quando restano ultime
 - ⭐ **Anno e chilometri affiancati** (25/12, Davide): "Immatricolazione" e "Chilometri" sulla stessa riga, come marca e modello, anche sul telefono. Restano obbligatori tutti e due
 - ⭐ **Marca suggerita** (25/12, Davide; `CampoMarca.tsx`, elenchi in `lib/marche.ts`): mentre si scrive escono al massimo 4 marche, secondo il tipo di mezzo. È un aiuto, non un obbligo: si può sempre scriverne una fuori elenco. Uscendo dal campo "fiat" diventa "Fiat". L'elenco si apre **sopra** la pagina e non sposta i campi
 - I pezzi stanno in **un posto solo**: `CampoModulo`, `SceltaPillola` e `classeCampo` in `app/inizia/steps/PezziFlusso.tsx`, la veste in `globals.css`. Si cambiano lì e cambiano in tutti e due i flussi

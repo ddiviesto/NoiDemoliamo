@@ -13,7 +13,7 @@
 //
 // I passi (quelli tra parentesi compaiono solo quando servono):
 //   tipo · quanto vorresti (22/11) · intestazione · (eredi) · (società) · informazioni sul veicolo ·
-//   condizioni · dove si trova · targa · (codice fiscale) · foto ·
+//   condizioni · dove si trova · targa e codice fiscale (25/12) · foto ·
 //   (fermo amministrativo) · account
 //
 // Stessa grafica e STESSI COMPONENTI di /inizia: se cambiano lì,
@@ -29,6 +29,7 @@ import { useRouter } from 'next/navigation'
 import { DatiVeicolo, Intestazione, TipoMezzo, FermoAmministrativo, derivaCasistica, fermoApplicabile } from '../../types/pratica'
 import { StepTipoVeicolo } from '../inizia/steps/StepTipoVeicolo'
 import { StepIdentificaVeicolo } from '../inizia/steps/StepIdentificaVeicolo'
+import { CampoCodiceFiscale, codiceValido, testiPassoTarga } from '../inizia/steps/CampoCodiceFiscale'
 import { StepCondizioniVeicolo } from '../inizia/steps/StepCondizioniVeicolo'
 import { StepFoto } from '../inizia/steps/StepFoto'
 import AutocompleteIndirizzo, { DatiIndirizzo } from '../inizia/steps/AutocompleteIndirizzo'
@@ -36,7 +37,7 @@ import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from '../inizia/steps/PassoAccount'
 import { BOZZA_VALUTAZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
-import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
+import { CampoModulo, ErrorBadge, InfoBadge, PiedePasso, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
@@ -47,7 +48,7 @@ import { PassoPrezzo, SCELTA_VALUTAZIONE } from './PassoPrezzo'
 // ============================================================
 type Passo =
   | 'tipo-veicolo' | 'prezzo' | 'intestazione' | 'eredi' | 'societa-fallita' | 'identifica'
-  | 'condizioni' | 'indirizzo' | 'targa' | 'cf' | 'foto' | 'fermo' | 'account'
+  | 'condizioni' | 'indirizzo' | 'targa' | 'foto' | 'fermo' | 'account'
 
 // Stesso ordine e stesse condizioni di getSteps() in /inizia, più "prezzo" (solo qui)
 function calcolaPassi(intestazione: Intestazione | null, erediRinuncia: 'si' | 'no' | null, societaFallita: 'si' | 'no' | null): Passo[] {
@@ -55,7 +56,6 @@ function calcolaPassi(intestazione: Intestazione | null, erediRinuncia: 'si' | '
   if (intestazione === 'deceduto') p.push('eredi')
   if (intestazione === 'societa') p.push('societa-fallita')
   p.push('identifica', 'condizioni', 'indirizzo', 'targa')
-  if (intestazione !== 'targhe_straniere') p.push('cf')
   p.push('foto')
   const cas = derivaCasistica(intestazione, erediRinuncia, societaFallita)
   if (fermoApplicabile(cas)) p.push('fermo')
@@ -66,7 +66,7 @@ function calcolaPassi(intestazione: Intestazione | null, erediRinuncia: 'si' | '
 const ETICHETTE: Record<Passo, string> = {
   'tipo-veicolo': 'Tipo di veicolo', prezzo: 'Quanto vorresti', intestazione: 'Intestazione', eredi: 'Eredità', 'societa-fallita': 'Società',
   identifica: 'Informazioni sul veicolo', condizioni: 'Condizioni', indirizzo: 'Dove si trova',
-  targa: 'Targa', cf: 'Codice fiscale', foto: 'Foto', fermo: 'Fermo amministrativo', account: 'Invia la richiesta',
+  targa: 'Targa', foto: 'Foto', fermo: 'Fermo amministrativo', account: 'Invia la richiesta',
 }
 
 // I titoli sono GEMELLI di quelli del flusso demolizione (stesse parole,
@@ -98,13 +98,7 @@ function metaDi(passo: Passo, tipo: TipoMezzo | null, tipoAltro: string, intesta
       // qui non c'è il carro attrezzi: serve solo a capire chi può venire a vederlo
       return { banner: 'Dove si trova', titolo: `*Dove si trova* ${art}?`, sotto: 'Ci serve per capire chi può venire a vedere il mezzo e a ritirarlo.' }
     case 'targa':
-      return { banner: 'Targa', titolo: `Qual è la *targa* ${artDel}?`, sotto: intestazione === 'targhe_straniere' ? 'Inserisci la targa estera così come appare sul mezzo.' : 'La trovi sul libretto di circolazione.' }
-    case 'cf':
-      if (intestazione === 'societa') return { banner: 'Partita IVA', titolo: '*Partita IVA* della società intestataria', sotto: 'La trovi sul libretto di circolazione o in visura camerale. Va bene anche il codice fiscale numerico della società.' }
-      if (intestazione === 'associazione') return { banner: 'Codice fiscale', titolo: "*Codice fiscale* dell'associazione", sotto: "Quello dell'ente intestatario del mezzo: lo trovi sul certificato di attribuzione del codice fiscale." }
-      if (intestazione === 'deceduto') return { banner: 'Codice fiscale', titolo: "*Codice fiscale* dell'intestatario deceduto", sotto: 'Lo trovi sul libretto di circolazione o sui documenti del defunto.' }
-      if (intestazione === 'altra_persona') return { banner: 'Codice fiscale', titolo: '*Codice fiscale* di chi risulta intestatario al PRA', sotto: 'Lo trovi sul libretto di circolazione o sul certificato di proprietà.' }
-      return { banner: 'Codice fiscale', titolo: 'Il tuo *codice fiscale*', sotto: 'Ci serve per verificare eventuali fermi amministrativi al PRA.' }
+      return testiPassoTarga(intestazione, artDel)
     case 'foto':
       // ⭐ 07/11 (Davide): le foto NON sono più obbligatorie, come in demolizione
       return { banner: 'Foto', titolo: `*Foto* ${artDel}`, sotto: 'Più sono chiare, più la risposta sarà precisa. Puoi aggiungerle anche dopo dalla tua area personale.' }
@@ -219,8 +213,7 @@ export default function VendiAuto() {
   const passo: Passo = passi[Math.min(idx, passi.length - 1)]
   const meta = metaDi(passo, veicolo.tipo, veicolo.tipoAltro, intestazione, !!utenteLoggato, giaRegistrata)
 
-  const cfAccetta11 = intestazione === 'societa' || intestazione === 'associazione'
-  const cfValido = cfAccetta11 ? (cf.length === 11 || cf.length === 16) : cf.length === 16
+  const [erroreCf, setErroreCf] = useState(false)
 
   // ---- navigazione ----
   function avanti() {
@@ -255,9 +248,9 @@ export default function VendiAuto() {
     }
     if (passo === 'targa') {
       if (targa.trim().length < 5) return setErrore('Scrivi la targa del mezzo')
+      if (intestazione !== 'targhe_straniere' && !codiceValido(cf, intestazione)) return setErroreCf(true)
       if (intestazione !== 'targhe_straniere' && !targhePresenti) return setErrore('Indica se le targhe sono presenti sul mezzo')
     }
-    if (passo === 'cf' && !cfValido) return setErrore(cfAccetta11 ? 'Inserisci una partita IVA (11 cifre) o un codice fiscale valido (16 caratteri)' : 'Inserisci un codice fiscale valido di 16 caratteri')
     if (passo === 'fermo' && !fermo) return setErrore("Seleziona un'opzione per continuare")
     avanti()
   }
@@ -407,12 +400,12 @@ export default function VendiAuto() {
       titolo={meta.titolo}
       sotto={meta.sotto}
       onIndietro={indietro}
-      passiEtichette={passi.map(k => ETICHETTE[k])}
+      passiEtichette={passi.map(k => k === 'targa' ? testiPassoTarga(intestazione, '').banner : ETICHETTE[k])}
       icona={<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01" /></svg>}
     >
 
         {/* ---------- errore del passo ---------- */}
-        {errore && <div className="mb-3"><ErrorBadge>{errore}</ErrorBadge></div>}
+        {errore && <ErrorBadge>{errore}</ErrorBadge>}
 
         {/* ---------- contenuto ---------- */}
         {passo === 'tipo-veicolo' && (
@@ -438,7 +431,7 @@ export default function VendiAuto() {
         )}
 
         {passo === 'eredi' && (
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
               label="No, tutti hanno accettato"
@@ -454,13 +447,13 @@ export default function VendiAuto() {
               onClick={() => { setErediRinuncia('si'); setErrore('') }}
             />
             {erediRinuncia === 'si' && (
-              <div className="mt-1"><InfoBadge>Chi ha rinunciato all&apos;eredità <strong>non deve firmare nulla</strong> né consegnare i propri documenti: la pratica la gestisce solo chi ha accettato.</InfoBadge></div>
+              <div className="mt-2"><InfoBadge>Chi ha rinunciato all&apos;eredità <strong>non deve firmare nulla</strong> né consegnare i propri documenti: la pratica la gestisce solo chi ha accettato.</InfoBadge></div>
             )}
           </div>
         )}
 
         {passo === 'societa-fallita' && (
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
               label="No, è attiva"
@@ -495,7 +488,7 @@ export default function VendiAuto() {
         )}
 
         {passo === 'targa' && (
-          <div className="flex flex-col gap-4">
+          <div className="passo-campi">
             {/* ⭐ 09/09 (mockup A): stessa veste della demolizione, niente
                 riquadro, targa corta. Qui il testo delle targhe smarrite NON
                 nomina la demolizione: il cliente aspetta una risposta, non
@@ -506,10 +499,14 @@ export default function VendiAuto() {
                 value={targa}
                 onChange={e => { setTarga(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '')); setErrore('') }}
                 placeholder="AB 123 CD"
-                className={classeCampo(false, 'campo-pillola--grande campo-pillola--targa uppercase')}
+                className={classeCampo(false, 'campo-pillola--grande uppercase')}
                 autoCapitalize="characters"
               />
             </CampoModulo>
+
+            {intestazione !== 'targhe_straniere' && (
+              <CampoCodiceFiscale intestazione={intestazione} valore={cf} errore={erroreCf} onCambia={v => { setCf(v); setErroreCf(false); setErrore('') }} />
+            )}
 
             {intestazione !== 'targhe_straniere' && (
               <CampoModulo label="Le targhe sono sul mezzo?">
@@ -525,26 +522,6 @@ export default function VendiAuto() {
           </div>
         )}
 
-        {passo === 'cf' && (
-          <CampoModulo
-            aiuto={cfValido
-              ? (cf.length === 11 ? 'Partita IVA valida' : 'Codice fiscale valido')
-              : cf.length > 0
-                ? (cfAccetta11 ? 'P.IVA: 11 cifre · CF: 16 caratteri' : `Mancano ${16 - cf.length} caratteri`)
-                : (cfAccetta11 ? 'Partita IVA (11 cifre) o codice fiscale (16 caratteri)' : 'Il codice fiscale è di 16 caratteri')}
-            aiutoTipo={cfValido ? 'ok' : undefined}
-          >
-            <input
-              type="text"
-              value={cf}
-              onChange={e => { setCf(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '')); setErrore('') }}
-              placeholder={cfAccetta11 ? '12345678901' : 'RSSMRA80A01H501Z'}
-              className={classeCampo(false, 'campo-pillola--grande uppercase')}
-              maxLength={16}
-            />
-          </CampoModulo>
-        )}
-
         {passo === 'foto' && (
           <StepFoto
             foto={foto}
@@ -556,7 +533,7 @@ export default function VendiAuto() {
         )}
 
         {passo === 'fermo' && (
-          <div className="flex flex-col gap-2">
+          <div className="passo-scelte">
             <RuoloButton
               iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
               label="Sì"
@@ -579,13 +556,13 @@ export default function VendiAuto() {
               onClick={() => { setFermo('non_so'); setErrore('') }}
             />
             {fermo === 'si' && (
-              <div className="mt-1"><InfoBadge>La demolizione toglie il veicolo dalla circolazione, ma <strong>il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</InfoBadge></div>
+              <div className="mt-2"><InfoBadge>La demolizione toglie il veicolo dalla circolazione, ma <strong>il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</InfoBadge></div>
             )}
           </div>
         )}
 
         {passo === 'account' && (
-          <div className="flex flex-col gap-3">
+          <div className="passo-campi">
             {/* ⭐ 07/11 (mockup scelto da Davide): tre facce dello stesso passo.
                 1) GIÀ DENTRO: niente campi, la riga dice a nome di chi parte.
                 2) EMAIL GIÀ REGISTRATA: solo email (con l'avviso) e password.
@@ -640,13 +617,15 @@ export default function VendiAuto() {
 
         {/* ---------- bottone di pagina (i passi riusati hanno il loro) ---------- */}
         {!bottoneDentro && (
-          <button
-            onClick={passo === 'account' ? invia : avantiControllato}
-            disabled={invio}
-            className="btn-pagina mt-5 disabled:opacity-70"
-          >
-            {invio ? (messaggioInvio || 'Invio in corso...') : passo === 'account' ? (giaRegistrata ? 'Accedi e invia la richiesta' : 'Invia la richiesta') : 'Continua'}
-          </button>
+          <PiedePasso>
+            <button
+              onClick={passo === 'account' ? invia : avantiControllato}
+              disabled={invio}
+              className="btn-pagina disabled:opacity-70"
+            >
+              {invio ? (messaggioInvio || 'Invio in corso...') : passo === 'account' ? (giaRegistrata ? 'Accedi e invia la richiesta' : 'Invia la richiesta') : 'Continua'}
+            </button>
+          </PiedePasso>
         )}
     </GuscioFlusso>
   )

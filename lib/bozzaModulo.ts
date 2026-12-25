@@ -24,21 +24,33 @@ function iniziata(b: Bozza): boolean {
   return !!(b?.dati?.veicolo ?? b?.veicolo)?.tipo
 }
 
+// Dal 25/12 targa e codice fiscale sono UN passo solo: chi aveva iniziato
+// prima era un numero più avanti, e ritroverebbe il passo sbagliato.
+// (Le bozze durano 7 giorni: da gennaio 2027 questa funzione si può togliere)
+function conPassiNuovi(b: Bozza): Bozza {
+  if (!b || b.passiUniti) return b
+  const { intestazione } = b.dati ?? b
+  const chiave = b.dati ? 'curIdx' : 'idx'
+  const targa = (b.dati ? 5 : 6) + (intestazione === 'deceduto' || intestazione === 'societa' ? 1 : 0)
+  return intestazione !== 'targhe_straniere' && b[chiave] > targa ? { ...b, [chiave]: b[chiave] - 1 } : b
+}
+
 export function leggiBozza(chiave: string): Bozza | null {
   try {
     const scheda = JSON.parse(sessionStorage.getItem(chiave) ?? 'null')
-    if (iniziata(scheda)) return scheda
+    if (iniziata(scheda)) return conPassiNuovi(scheda)
   } catch { /* bozza corrotta o memoria bloccata */ }
   try {
     const copia = JSON.parse(localStorage.getItem(chiave) ?? 'null')
     if (!copia) return null
-    if (typeof copia.salvata === 'number' && Date.now() - copia.salvata <= DURATA) return iniziata(copia.bozza) ? copia.bozza : null
+    if (typeof copia.salvata === 'number' && Date.now() - copia.salvata <= DURATA) return iniziata(copia.bozza) ? conPassiNuovi(copia.bozza) : null
     localStorage.removeItem(chiave)
   } catch { /* come sopra: si riparte da capo */ }
   return null
 }
 
-export function salvaBozza(chiave: string, bozza: Bozza) {
+export function salvaBozza(chiave: string, dati: Bozza) {
+  const bozza = { ...dati, passiUniti: true }
   try { sessionStorage.setItem(chiave, JSON.stringify(bozza)) } catch { /* il modulo va avanti senza bozza */ }
   // un modulo appena aperto e vuoto non deve cancellare quello lasciato a metà
   if (!iniziata(bozza)) return

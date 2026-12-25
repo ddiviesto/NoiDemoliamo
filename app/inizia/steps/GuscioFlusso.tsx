@@ -44,12 +44,12 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
     // ⚠️ 19/08 (Davide): il blocco NON si centra in verticale. Ogni passo è alto
     // diverso e il contenuto ballava su e giù cambiando passo: parte sempre
     // dallo stesso punto, in alto.
-    <main className="flusso-scena min-h-screen flex items-start justify-center p-0 sm:p-7 sm:pt-8">
-      <div className="w-full max-w-md sm:max-w-[1120px]">
+    <main className="flusso-scena flusso-modulo flex justify-center p-0 sm:px-7 sm:pt-8">
+      <div className="w-full max-w-md sm:max-w-[1120px] flex flex-col">
 
         {/* ---------- ISOLA GALLEGGIANTE (solo PC) ---------- */}
         <div
-          className="hidden sm:flex items-center justify-between gap-4 mb-7"
+          className="hidden sm:flex items-center justify-between gap-4 mb-[22px]"
           style={{
             background: 'rgba(255,255,255,0.72)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
             border: '1px solid rgba(255,255,255,0.9)', boxShadow: '0 10px 30px rgba(15,27,51,0.10)',
@@ -71,7 +71,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
         </div>
 
         {/* ---------- il contenuto: card bianca sul telefono, scena nuda su PC ---------- */}
-        <div className="bg-white sm:bg-transparent rounded-none p-7 sm:p-0 min-h-screen sm:min-h-0 relative">
+        <div className="bg-white sm:bg-transparent rounded-none p-7 pb-0 sm:p-0 flex-1 flex flex-col relative">
 
           {/* TESTATA BLU — solo telefono */}
           <div className="sm:hidden -mx-7 -mt-7 mb-5 px-4 py-3 bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] flex items-center gap-3 text-white">
@@ -130,8 +130,8 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
               titolo e la spiegazione, a destra le scelte. Così la larghezza si
               usa davvero, invece di gonfiare tessere e bottoni. Sul telefono
               resta tutto incolonnato come prima. */}
-          <div className="sm:flex sm:gap-10 sm:items-start">
-            <div className="sm:flex-[0.95] sm:pt-1">
+          <div className="flex-1 flex flex-col sm:flex-row sm:gap-10">
+            <div className="sm:flex-[0.95]">
               <TitoloPasso titolo={titolo} sotto={sotto} />
 
               {/* l'avviso del passo: sul telefono resta qui sopra il contenuto,
@@ -171,7 +171,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
                 </div>
               )}
             </div>
-            <div className="sm:flex-[1.05] sm:min-w-0">
+            <div className="flusso-destra flex-1 sm:flex-[1.05] min-w-0">
               {children}
             </div>
           </div>

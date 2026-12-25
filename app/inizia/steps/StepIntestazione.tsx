@@ -8,7 +8,7 @@
 // ============================================================
 
 import { Intestazione } from '../../../types/pratica'
-import { RuoloButton, ErrorBadge } from './PezziFlusso'
+import { RuoloButton, ErrorBadge, PiedePasso } from './PezziFlusso'
 
 const SCELTE: { valore: Intestazione; label: string; sub: string; icona: React.ReactNode }[] = [
   {
@@ -57,10 +57,10 @@ export function StepIntestazione({ valore, onScegli, onContinua, errore }: {
 }) {
   return (
     <>
-      {errore && <div className="mb-3"><ErrorBadge>Seleziona a chi è intestato il mezzo per continuare.</ErrorBadge></div>}
+      {errore && <ErrorBadge>Seleziona a chi è intestato il mezzo per continuare.</ErrorBadge>}
       {/* ⭐ 28/07 sera (mockup B): righe di griglia TUTTE uguali — ogni
           riquadro alto quanto il più alto, a qualsiasi larghezza */}
-      <div className="grid gap-2" style={{ gridAutoRows: '1fr' }}>
+      <div className="grid gap-2.5" style={{ gridAutoRows: '1fr' }}>
         {SCELTE.map(s => (
           <RuoloButton
             key={s.valore}
@@ -74,7 +74,9 @@ export function StepIntestazione({ valore, onScegli, onContinua, errore }: {
           />
         ))}
       </div>
-      <button onClick={onContinua} className="btn-pagina mt-4">Continua</button>
+      <PiedePasso>
+        <button onClick={onContinua} className="btn-pagina">Continua</button>
+      </PiedePasso>
     </>
   )
 }

@@ -387,7 +387,7 @@ export default function AutocompleteIndirizzo({
       {aMano || erroreCaricamento
         ? <RipiegoAMano query={query} onConferma={confermaAMano} compatto={compatto} />
         : !compatto && (
-          <p className="text-[11.5px] text-gray-500 mt-2 px-4">
+          <p className="campo-aiuto">
             Inizia a digitare e seleziona un suggerimento per confermare.
           </p>
         )}
@@ -407,7 +407,7 @@ function RipiegoAMano({ query, onConferma, compatto }: { query: string; onConfer
   const pronto = query.trim().length >= 5
   if (!compatto) {
     return (
-      <p className="text-[11.5px] text-gray-500 mt-2 px-4 leading-relaxed">
+      <p className="campo-aiuto">
         Scrivi via, numero civico, città e provincia, poi premi Continua.
       </p>
     )

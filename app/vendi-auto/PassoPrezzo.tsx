@@ -43,7 +43,7 @@ export function PassoPrezzo({ cifra, chiedeValutazione, onCifra, onChiedeValutaz
   const accesa = fuoco || haCifra
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="passo-scelte">
       <label className={`scelta${accesa ? ' scelta--presa' : ''} w-full flex items-center gap-3 p-3.5 rounded-[13px] text-left transition-all ${accesa ? 'bg-[#EFF6FF]' : 'bg-white'}`} style={{ border: accesa ? '2px solid #1D4ED8' : '2px solid #D7DCE5', boxShadow: accesa ? '0 2px 8px rgba(37,99,235,0.12)' : undefined, cursor: 'text' }}>
         <div className={`w-[42px] h-[42px] rounded-xl flex items-center justify-center flex-shrink-0 ${accesa ? 'bg-blue-600 text-white' : 'bg-[#DBEAFE] text-blue-600'}`} style={{ fontSize: 20, fontWeight: 700 }} aria-hidden>€</div>
         <div className="flex-1 min-w-0">

@@ -66,6 +66,9 @@ html:has(main.flusso-scena) { background: #F5F3FE; }
       radial-gradient(900px 520px at 30% 104%, #DED6FB 0%, rgba(222, 214, 251, 0) 66%);
     background-repeat: no-repeat;
   }
+  /* ⭐ 25/12: nei moduli gli aloni restano fermi dietro ai campi (nei passi
+     lunghi si interrompevano di netto alla fine della prima schermata) */
+  html:has(main.flusso-modulo) { background-attachment: fixed; }
   html:has(main.flusso-scena) body,
   html:has(main.flusso-scena) main.flusso-scena { background: transparent; }
 }
@@ -299,14 +302,11 @@ body {
   font-size: 12.5px;
   font-weight: 700;
   color: #4A5A75;
-  margin-bottom: 6px;
-  padding-left: 16px;
+  line-height: 1.2;
+  margin-bottom: 8px;
 }
-/* dentro un riquadro (es. le note nel box del carro attrezzi) l'etichetta
-   non ha la pillola sotto, quindi non serve rientrarla */
-.campo-etichetta--dentro { padding-left: 4px; }
 /* la riga di aiuto sotto il campo */
-.campo-aiuto { display: block; font-size: 12.5px; color: #55637A; margin-top: 6px; padding-left: 16px; line-height: 1.5; }
+.campo-aiuto { display: block; font-size: 13.5px; color: #55637A; margin-top: 6px; line-height: 1.5; }
 .campo-aiuto--ok { color: #16A34A; font-weight: 600; }
 .campo-aiuto--errore { color: #DC2626; font-weight: 600; }
 
@@ -327,6 +327,57 @@ body {
 .marche-elenco li { padding: 12px 20px; font-size: 15px; color: #0F172A; cursor: pointer; }
 .marche-elenco li + li { border-top: 1px solid #EEF2F8; }
 .marche-elenco li:hover, .marche-elenco li[aria-selected="true"] { background: #EFF6FF; }
+
+/* ============================================================
+   L'ALLINEAMENTO DEL MODULO (⭐ 25/12, mockup "modulo-allineato", Davide)
+   Tutti i passi usano queste misure, nessun passo ha le sue:
+   - 18px tra un campo e l'altro, 10px tra scelte vicine;
+   - campi e pillole alti 48px, etichette al bordo delle pillole;
+   - "Continua" (PiedePasso) sempre alla stessa misura: sul telefono in fondo
+     allo schermo, su PC vicino ai campi;
+   - su PC la cima del titolo sta alla stessa altezza del primo campo.
+   ============================================================ */
+.flusso-modulo { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
+.flusso-destra, .passo-campi { display: flex; flex-direction: column; gap: 18px; }
+.flusso-destra > :has(> .piede-passo) { flex: 1; }
+.passo-scelte { display: flex; flex-direction: column; gap: 10px; }
+.passo-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 10px; }
+.flusso-modulo .campo-pillola:not(.campo-lungo) { height: 48px; padding-top: 0; padding-bottom: 0; }
+.flusso-modulo .scelta-pillola { min-height: 48px; padding-top: 0; padding-bottom: 0; }
+
+.piede-passo {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  margin: auto -28px 0;
+  padding: 12px 28px max(18px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #E5E7EB;
+}
+.flusso-modulo .piede-passo .btn-pagina { width: 100%; height: 50px; padding: 0 16px; }
+@media (min-width: 640px) {
+  .flusso-modulo .flusso-titolo { margin-top: -10px; }
+  /* ⭐ 25/12 (Davide: "in fondo è fastidioso"): su PC "Continua" sta vicino
+     ai campi, non in fondo allo schermo. L'altezza minima è quella dei passi
+     normali, così il bottone è alla stessa altezza in tutti; nei passi più
+     lunghi viene dopo i campi e resta visibile mentre si scorre. */
+  .flusso-destra { align-self: flex-start; min-height: 524px; }
+  .piede-passo { margin: auto 0 0; padding: 14px 0 20px; background: none; border-top: none; }
+  .flusso-modulo .piede-passo .btn-pagina { width: 320px; }
+  /* i campi che passano sotto al bottone sfumano, solo se la pagina scorre */
+  .piede-passo::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -34px -60px 0;
+    background: linear-gradient(to bottom, rgba(241, 237, 253, 0), #F1EDFD 48%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .piede-passo--lungo::after { opacity: 1; }
+}
 
 /* LA SCELTA A PILLOLA */
 .scelta-pillola {
@@ -364,25 +415,23 @@ body {
    incolonnano (in riga diventerebbero ovali alti e strizzati), su PC
    tornano affiancate. Quelle corte (Sì/No, Manuale/Automatico) restano
    sempre in riga: .scelte-fila--sempre */
-.scelte-fila { display: flex; flex-direction: column; gap: 8px; }
+.scelte-fila { display: flex; flex-direction: column; gap: 10px; }
 .scelte-fila--sempre { flex-direction: row; }
 @media (min-width: 640px) {
   .scelte-fila { flex-direction: row; }
 }
 
 /* Le scelte in GRIGLIA (⭐ 03/09, passo "Informazioni sul veicolo"):
-   pillole tutte della stessa misura, tre per riga. Il cambio ne occupa
-   due, le sei alimentazioni due righe da tre: niente pillola che si
-   allarga da sola quando resta ultima. */
-.scelte-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+   pillole tutte della stessa misura e riga sempre piena. ⭐ 25/12: due
+   scelte = metà e metà (--due), tre o sei = tre per riga. */
+.scelte-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .scelte-griglia--due { grid-template-columns: repeat(2, 1fr); }
-/* ⭐ 09/09 (mockup A): la targa è una pillola CORTA, larga quanto una targa */
-.campo-pillola--targa { max-width: 230px; }
 .scelte-griglia .scelta-pillola { padding-left: 6px; padding-right: 6px; gap: 5px; font-size: 13.5px; white-space: nowrap; min-width: 0; }
+/* sul telefono "No, smarrite o rubate" con la spunta deve starci: sugli
+   schermi più stretti va su due righe, l'altezza non cambia */
+.scelte-griglia--due .scelta-pillola { font-size: 13px; padding-left: 4px; padding-right: 4px; gap: 4px; white-space: normal; line-height: 1.2; }
 @media (min-width: 640px) {
-  .scelte-griglia { gap: 10px; }
   .scelte-griglia .scelta-pillola { font-size: 14px; }
-  .campo-pillola--targa { max-width: 250px; }
 }
 
 

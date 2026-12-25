@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { ALIMENTAZIONI, Alimentazione, DatiVeicolo, TipoCambio, TipoMezzo } from '../../../types/pratica'
-import { CampoModulo, SceltaPillola, classeCampo } from './PezziFlusso'
+import { CampoModulo, PiedePasso, SceltaPillola, classeCampo } from './PezziFlusso'
 import { CampoMarca } from './CampoMarca'
 
 interface Props {
@@ -81,8 +81,8 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3">
+    <div className="passo-campi">
+      <div className="passo-griglia">
         {/* ⭐ 25/12 (mockup "spunti-modulo", punto 9, Davide): anno e km sono
             due numeri corti, stanno affiancati come marca e modello */}
         <CampoModulo id="field-anno" label="Immatricolazione" errore={errors.anno}>
@@ -120,12 +120,12 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
         </CampoModulo>
 
         {/* Cambio e alimentazione (⭐ 03/09, mockup A scelto da Davide):
-            pillole TUTTE della stessa misura in una griglia a tre colonne.
-            Il cambio ne occupa due (solo mezzi che ce l'hanno), le sei
+            righe a tutta larghezza con pillole uguali. ⭐ 25/12: il cambio
+            (solo mezzi che ce l'hanno) va a metà e metà, le sei
             alimentazioni fanno due righe da tre. */}
         {haCambio && (
           <CampoModulo id="field-cambio" label="Tipo di cambio" errore={errors.cambio} classe="col-span-2">
-            <div className="scelte-griglia">
+            <div className="scelte-griglia scelte-griglia--due">
               {(['manuale', 'automatico'] as const).map(v => (
                 <SceltaPillola
                   key={v}
@@ -153,12 +153,14 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
         </CampoModulo>
       </div>
 
-      <button
-        onClick={handleContinua}
-        className="btn-pagina mt-2"
-      >
-        Continua
-      </button>
+      <PiedePasso>
+        <button
+          onClick={handleContinua}
+          className="btn-pagina"
+        >
+          Continua
+        </button>
+      </PiedePasso>
     </div>
   )
 }

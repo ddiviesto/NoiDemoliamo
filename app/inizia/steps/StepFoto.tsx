@@ -18,6 +18,7 @@
 // ============================================================
 
 import { useRef } from 'react'
+import { PiedePasso } from './PezziFlusso'
 
 const CONSIGLIATE = 4
 
@@ -77,7 +78,7 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
   }
 
   const avviso = (
-    <div className="flex items-start gap-2 bg-blue-50/60 border-l-[3px] border-blue-500 rounded-r-md py-2.5 px-3 text-sm text-blue-800 mb-4">
+    <div className="flex items-start gap-2 bg-blue-50/60 border-l-[3px] border-blue-500 rounded-r-md py-2.5 px-3 text-sm text-blue-800">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
       <span className="text-xs leading-relaxed">Frontale, posteriore, laterali e abitacolo. Non serve che siano perfette.</span>
     </div>
@@ -90,13 +91,13 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
       : ok ? `Continua con ${n} foto` : `Continua comunque con ${n} foto`
 
   return (
-    <div>
+    <div className="passo-campi">
       {avviso}
       <input ref={refCamera} type="file" accept="image/*" capture="environment" multiple onChange={presi} className="hidden" />
       <input ref={refGalleria} type="file" accept="image/*" multiple onChange={presi} className="hidden" />
 
       {n === 0 ? (
-        <div className="flex flex-col gap-2">
+        <div className="passo-scelte">
           {/* telefono: fotocamera o galleria · PC: una riga sola */}
           <RigaScelta icona={<IconaCamera misura={20} />} titolo="Scatta una foto" sotto="Apre la fotocamera" onClick={apriCamera} classe="sm:hidden" />
           <RigaScelta icona={<IconaGalleria misura={20} />} titolo="Carica dalla galleria" sotto="Le foto del telefono" onClick={apriGalleria} classe="sm:hidden" />
@@ -104,7 +105,7 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
           {minime > 0 && <p className="text-[12.5px] text-gray-500 mt-1 px-1">Ne servono almeno {minime}: senza non riusciamo a valutare.</p>}
         </div>
       ) : (
-        <>
+        <div>
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[14px] font-bold text-gray-900">{n} {n === 1 ? 'foto caricata' : 'foto caricate'}</span>
             <span className="text-[11.5px] font-bold rounded-full px-2.5 py-1" style={{ background: ok ? '#DCF3E4' : '#EFF6FF', color: ok ? '#1F7A43' : '#1D4ED8' }}>{ok ? '✓ Pronte' : `consigliate ${CONSIGLIATE}`}</span>
@@ -137,17 +138,19 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
                 : <><strong>Ottimo inizio!</strong> Aggiungi almeno {mancano} {mancano === 1 ? 'altra foto' : 'altre foto'}: frontale, posteriore, laterali, abitacolo. Aiutano {perChi} a capire meglio.</>}
             </span>
           </div>
-        </>
+        </div>
       )}
 
-      <button
-        type="button"
-        onClick={onContinua}
-        className={`btn-pagina mt-4${bloccato ? ' btn-pagina--spento' : ''}`}
-        style={!bloccato && !ok ? { background: '#fff', color: '#1D4ED8', border: '1.5px solid #BFDBFE', boxShadow: 'none' } : undefined}
-      >
-        {testoBottone}
-      </button>
+      <PiedePasso>
+        <button
+          type="button"
+          onClick={onContinua}
+          className={`btn-pagina${bloccato ? ' btn-pagina--spento' : ''}`}
+          style={!bloccato && !ok ? { background: '#fff', color: '#1D4ED8', border: '1.5px solid #BFDBFE', boxShadow: 'none' } : undefined}
+        >
+          {testoBottone}
+        </button>
+      </PiedePasso>
     </div>
   )
 }
