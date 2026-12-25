@@ -74,8 +74,11 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
         {/* ---------- il contenuto: card bianca sul telefono, scena nuda su PC ---------- */}
         <div className="bg-white sm:bg-transparent rounded-none p-7 pb-0 sm:p-0 flex-1 flex flex-col relative">
 
-          {/* TESTATA BLU — solo telefono */}
-          <div className="sm:hidden -mx-7 -mt-7 mb-5 px-4 py-3 bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] flex items-center gap-3 text-white">
+          {/* TESTATA BLU — solo telefono. ⚠️ 25/12 (screen iPhone di Davide):
+              resta ferma in cima (sticky) e ha un colore di fondo pieno. Senza,
+              Safari di iOS 26 sfuma tutto quello che sta sotto all'orario e la
+              testata si vede sfocata. Come nella pagina della pratica. */}
+          <div className="sm:hidden sticky top-0 z-30 -mx-7 -mt-7 mb-5 px-4 py-3 bg-[#1d4ed8] bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] flex items-center gap-3 text-white">
             <button
               onClick={onIndietro}
               aria-label="Torna indietro"

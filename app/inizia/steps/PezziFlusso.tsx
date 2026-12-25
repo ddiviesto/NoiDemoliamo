@@ -95,7 +95,8 @@ export function PiedePasso({ children }: { children: React.ReactNode }) {
       const err = ref.current?.closest('.flusso-destra')?.querySelector('[role="alert"], .campo-aiuto--errore, .campo-pillola--errore')
       if (!err) return
       const { top, bottom } = err.getBoundingClientRect()
-      if (top < 0 || bottom > window.innerHeight - 90) err.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      // 70: la testata blu del telefono, ferma in cima, coprirebbe l'errore
+      if (top < 70 || bottom > window.innerHeight - 90) err.scrollIntoView({ behavior: 'smooth', block: 'center' })
     }, 60)
   }
 
