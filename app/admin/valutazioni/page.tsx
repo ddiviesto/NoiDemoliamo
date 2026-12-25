@@ -150,7 +150,9 @@ export default function Valutazioni() {
     return (
       <main className="h-screen overflow-hidden flex" style={{ background: '#ECEEF2' }}>
         <AdminSidebar attivo="valutazioni" />
-        <div className="flex-1 flex items-center justify-center text-sm text-gray-500">Caricamento…</div>
+        <div className="flex-1 min-w-0 flex items-center justify-center">
+          <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
+        </div>
       </main>
     )
   }
