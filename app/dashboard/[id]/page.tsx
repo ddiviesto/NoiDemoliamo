@@ -413,7 +413,7 @@ export default function DettaglioPraticaCliente() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2E6B" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
           </button>
           <div className="flex-1 min-w-0">
-            <h1 className="flusso-titolo text-[30px] font-extrabold text-[#0F172A] tracking-[-0.9px] leading-tight truncate">
+            <h1 className="flusso-titolo text-[30px] font-extrabold text-[#0F172A] tracking-[-0.2px] leading-tight truncate">
               {pratica.targa || 'Targa mancante'}{' '}
               <span className="parola" style={{ color: '#1D4ED8' }}>{[pratica.marca, pratica.modello].filter(Boolean).join(' ') || 'Veicolo'}</span>
             </h1>
@@ -421,7 +421,7 @@ export default function DettaglioPraticaCliente() {
               {[pratica.tipo_mezzo ? pratica.tipo_mezzo.charAt(0).toUpperCase() + pratica.tipo_mezzo.slice(1) : null, pratica.indirizzo_ritiro, `richiesta del ${new Date(pratica.creato_il).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })}`].filter(Boolean).join(' · ')}
             </div>
           </div>
-          <span className="flex-shrink-0 text-[11px] font-bold px-3 py-1.5 rounded-full" style={{ background: badge.bg, color: badge.text }}>{badge.label}</span>
+          <span className="flex-shrink-0 text-[12px] font-bold px-3 py-1.5 rounded-full" style={{ background: badge.bg, color: badge.text }}>{badge.label}</span>
         </div>
 
         {/* HEADER BLU (stile banner /inizia) — solo telefono */}
@@ -437,13 +437,13 @@ export default function DettaglioPraticaCliente() {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" /></svg>
           </button>
           <div className="flex-1 min-w-0">
-            <div className="text-[10px] font-semibold uppercase tracking-widest text-blue-100">La tua pratica</div>
+            <div className="text-[11.5px] font-semibold uppercase tracking-widest text-blue-100">La tua pratica</div>
             <div className="text-sm font-semibold leading-tight truncate">
               {[pratica.marca, pratica.modello].filter(Boolean).join(' ') || 'Veicolo'}
               {pratica.targa ? ` · ${pratica.targa}` : ''}
             </div>
           </div>
-          <span className="flex-shrink-0 text-[10px] font-medium px-2.5 py-1 rounded-full" style={{ background: badge.bg, color: badge.text }}>
+          <span className="flex-shrink-0 text-[11.5px] font-medium px-2.5 py-1 rounded-full" style={{ background: badge.bg, color: badge.text }}>
             {badge.label}
           </span>
           {/* ⭐ 07/11 (mockup B): l'aiuto WhatsApp nella testata */}
@@ -477,9 +477,9 @@ export default function DettaglioPraticaCliente() {
             >
               <div className="flex items-center justify-center flex-shrink-0 text-white" style={{ width: 40, height: 40, borderRadius: 12, background: traguardo ? 'linear-gradient(135deg,#16a34a,#15803d)' : 'linear-gradient(135deg,#1d4ed8,#2563eb)' }}>{banner.icona}</div>
               <div className="flex-1 min-w-0">
-                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: traguardo ? '#1F7A43' : '#1D4ED8' }}>Cosa fare adesso</div>
+                <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.8, textTransform: 'uppercase', color: traguardo ? '#1F7A43' : '#1D4ED8' }}>Cosa fare adesso</div>
                 <div className="text-[15px] font-bold leading-tight" style={{ color: '#0F172A', marginTop: 2 }}>{banner.titolo}</div>
-                <div className="text-[12.5px] leading-snug" style={{ color: '#4B5A72', marginTop: 2 }}>{banner.sottotitolo}</div>
+                <div className="text-[13.5px] leading-snug" style={{ color: '#4B5A72', marginTop: 2 }}>{banner.sottotitolo}</div>
               </div>
               {bannerPorta && <FrecciaBanner colore={traguardo ? '#1F7A43' : '#2563eb'} />}
             </button>
@@ -512,13 +512,13 @@ export default function DettaglioPraticaCliente() {
               </span>
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: 'block', fontWeight: 600, fontSize: 13.5, color: '#0C447C' }}>Intanto puoi caricare le foto del veicolo</span>
-                <span style={{ display: 'block', fontSize: 11.5, color: '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>Ci aiutano a mandare il carro attrezzi giusto: falle quando vuoi, direttamente davanti al veicolo.</span>
+                <span style={{ display: 'block', fontSize: 12.5, color: '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>Ci aiutano a mandare il carro attrezzi giusto: falle quando vuoi, direttamente davanti al veicolo.</span>
               </span>
               <span style={{ textAlign: 'center', flexShrink: 0, alignSelf: 'center' }}>
                 <span style={{ width: 40, height: 40, borderRadius: '50%', background: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', boxShadow: '0 3px 9px rgba(37,99,235,0.25)' }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
                 </span>
-                <span style={{ display: 'block', fontSize: 10, fontWeight: 600, color: '#2563eb', marginTop: 3 }}>Aggiungi</span>
+                <span style={{ display: 'block', fontSize: 11.5, fontWeight: 600, color: '#2563eb', marginTop: 3 }}>Aggiungi</span>
               </span>
             </button>
           )}
@@ -592,7 +592,7 @@ function TabButton(props: {
         <Icona attivo={props.attivo} />
         {mostraBadge && (
           <span
-            className="absolute min-w-[18px] h-[18px] text-[10px] font-bold px-1 rounded-full leading-none flex items-center justify-center bg-red-500 text-white"
+            className="absolute min-w-[18px] h-[18px] text-[11.5px] font-bold px-1 rounded-full leading-none flex items-center justify-center bg-red-500 text-white"
             style={{ top: -7, right: -13, border: '2px solid var(--sfondo)' }}
           >
             {props.badge}

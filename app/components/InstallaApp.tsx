@@ -135,8 +135,8 @@ export function FoglioInstalla({ stato, onChiudi, lato = 'destra', larghezza = 3
   }, [onChiudi])
 
   const lista = (passi: React.ReactNode[]) => passi.map((p, i) => (
-    <div key={i} className="flex items-center gap-2.5 py-2.5 text-[13px] text-gray-700" style={{ borderBottom: i === passi.length - 1 ? 'none' : '1px solid #F1F4F8' }}>
-      <span className="flex items-center justify-center flex-shrink-0 text-[11px] font-bold" style={{ width: 24, height: 24, borderRadius: 999, background: '#EFF6FF', border: '1.5px solid #93C5FD', color: '#1D4ED8' }}>{i + 1}</span>
+    <div key={i} className="flex items-center gap-2.5 py-2.5 text-[13.5px] text-gray-700" style={{ borderBottom: i === passi.length - 1 ? 'none' : '1px solid #F1F4F8' }}>
+      <span className="flex items-center justify-center flex-shrink-0 text-[12px] font-bold" style={{ width: 24, height: 24, borderRadius: 999, background: '#EFF6FF', border: '1.5px solid #93C5FD', color: '#1D4ED8' }}>{i + 1}</span>
       <span>{p}</span>
     </div>
   ))
@@ -154,8 +154,8 @@ export function FoglioInstalla({ stato, onChiudi, lato = 'destra', larghezza = 3
       {typeof document !== 'undefined' && createPortal(
       <div className="sm:hidden fixed inset-0 z-[90] flex items-end justify-center foglio-velo" style={{ background: 'rgba(15,23,42,0.45)', overscrollBehavior: 'contain', touchAction: 'none' }} onClick={onChiudi}>
         <div className="w-full bg-white foglio-sale" style={{ borderRadius: '20px 20px 0 0', padding: '18px 18px calc(22px + env(safe-area-inset-bottom))', boxShadow: '0 -10px 30px rgba(15,27,51,0.18)' }} onClick={e => e.stopPropagation()}>
-          <h3 className="text-[16px] font-bold tracking-[-0.3px] text-[#0F172A]">Aggiungi NoiDemoliamo alla home</h3>
-          <p className="text-[12.5px] text-gray-500 mt-0.5">{iphone ? 'Su iPhone si fa in tre tocchi:' : 'Si fa in tre passi dal tuo browser:'}</p>
+          <h3 className="text-[16px] font-bold tracking-[-0.1px] text-[#0F172A]">Aggiungi NoiDemoliamo alla home</h3>
+          <p className="text-[13.5px] text-gray-500 mt-0.5">{iphone ? 'Su iPhone si fa in tre tocchi:' : 'Si fa in tre passi dal tuo browser:'}</p>
           <div className="mt-2">{lista(iphone ? passiIphone : passiTelefono)}</div>
           <button onClick={onChiudi} className="btn-pagina mt-3">Ho capito</button>
         </div>
@@ -174,7 +174,7 @@ export function FoglioInstalla({ stato, onChiudi, lato = 'destra', larghezza = 3
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4B5563" strokeWidth="2.4" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
         </button>
         <h3 className="text-[15px] font-bold text-[#0F172A]" style={{ paddingRight: 30 }}>{iphone ? 'Aggiungi NoiDemoliamo alla home' : 'Aggiungi NoiDemoliamo al dispositivo'}</h3>
-        <p className="text-[12px] text-gray-500" style={{ margin: '2px 0 6px' }}>{iphone ? 'Su iPhone si fa in tre tocchi:' : 'Si fa in tre passi dal tuo browser:'}</p>
+        <p className="text-[13px] text-gray-500" style={{ margin: '2px 0 6px' }}>{iphone ? 'Su iPhone si fa in tre tocchi:' : 'Si fa in tre passi dal tuo browser:'}</p>
         {lista(iphone ? passiIphone : passiPc)}
         <div className="flex justify-end" style={{ marginTop: 10 }}>
           <button onClick={onChiudi} className="btn-pagina btn-pagina--auto" style={{ fontSize: 13.5, padding: '10px 26px', width: 'auto' }}>Ho capito</button>
@@ -187,7 +187,7 @@ export function FoglioInstalla({ stato, onChiudi, lato = 'destra', larghezza = 3
 /** ⭐ 07/11: pillola verde "App installata" (stesse tinte della voce nelle impostazioni) */
 function GiaInstallata({ grande = false }: { grande?: boolean }) {
   return (
-    <span className="inline-flex items-center flex-shrink-0 self-start sm:self-auto" style={{ gap: 7, background: '#DCF3E4', color: '#1F7A43', borderRadius: 999, padding: grande ? '11px 20px' : '8px 14px', fontSize: grande ? 14 : 12.5, fontWeight: 700, whiteSpace: 'nowrap' }}>
+    <span className="inline-flex items-center flex-shrink-0 self-start sm:self-auto" style={{ gap: 7, background: '#DCF3E4', color: '#1F7A43', borderRadius: 999, padding: grande ? '11px 20px' : '8px 14px', fontSize: grande ? 14 : 13.5, fontWeight: 700, whiteSpace: 'nowrap' }}>
       <svg width={grande ? 15 : 13} height={grande ? 15 : 13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
       App installata
     </span>
@@ -210,7 +210,7 @@ function Telefonino({ larghezza = 150 }: { larghezza?: number }) {
             /* eslint-disable-next-line @next/next/no-img-element */
             ? <img src="/icona-app.png" alt="" width={ico} height={ico} style={{ display: 'block', margin: '0 auto', borderRadius: 9 * k }} />
             : <span style={{ display: 'block', width: ico, height: ico, borderRadius: 9 * k, background: '#94A3B8', opacity: 0.45, margin: '0 auto' }} />}
-          {k >= 0.8 && <span style={{ display: 'block', textAlign: 'center', fontSize: 7, color: '#E2E8F0', marginTop: 3 }}>{i === 2 ? 'NoiDemoliamo' : ['Messaggi', 'Foto', '', 'Mappe', 'Meteo', 'Note'][i]}</span>}
+          {k >= 0.8 && <span style={{ display: 'block', textAlign: 'center', fontSize: 11, color: '#E2E8F0', marginTop: 3 }}>{i === 2 ? 'NoiDemoliamo' : ['Messaggi', 'Foto', '', 'Mappe', 'Meteo', 'Note'][i]}</span>}
         </div>
       ))}
     </div>
@@ -233,10 +233,10 @@ export function StrisciaInstalla({ className = '' }: { className?: string }) {
         <div className="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5">
           <div className="flex-1 min-w-0">
             <div style={{ fontSize: 13.5, fontWeight: 700, color: '#111827' }}>{stato === 'gia' ? 'L\'app è già sul tuo dispositivo' : 'Hai già l\'app?'}</div>
-            <div style={{ fontSize: 11.5, color: '#6B7280', marginTop: 2, lineHeight: 1.45 }}>{stato === 'gia' ? `La trovi ${doveStaLApp()}: da lì segui la pratica e scarichi il certificato quando è pronto.` : 'Quando il certificato è pronto lo scarichi direttamente da lì, e la pratica la segui con un tocco. Gratis, senza store.'}</div>
+            <div style={{ fontSize: 12.5, color: '#6B7280', marginTop: 2, lineHeight: 1.45 }}>{stato === 'gia' ? `La trovi ${doveStaLApp()}: da lì segui la pratica e scarichi il certificato quando è pronto.` : 'Quando il certificato è pronto lo scarichi direttamente da lì, e la pratica la segui con un tocco. Gratis, senza store.'}</div>
           </div>
           {stato === 'gia' ? <GiaInstallata /> : <span className="relative flex-shrink-0 self-start sm:self-auto">
-            <button onClick={async () => { if (await installa() === 'foglio') setFoglio(true) }} className="inline-flex items-center gap-1.5 transition-colors hover:bg-blue-50 active:scale-[0.98]" style={{ background: foglio ? '#EFF6FF' : '#fff', color: '#2563eb', border: `1.5px solid ${foglio ? '#2563eb' : '#BFDBFE'}`, borderRadius: 999, padding: '9px 14px', fontSize: 12.5, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer' }}>
+            <button onClick={async () => { if (await installa() === 'foglio') setFoglio(true) }} className="inline-flex items-center gap-1.5 transition-colors hover:bg-blue-50 active:scale-[0.98]" style={{ background: foglio ? '#EFF6FF' : '#fff', color: '#2563eb', border: `1.5px solid ${foglio ? '#2563eb' : '#BFDBFE'}`, borderRadius: 999, padding: '9px 14px', fontSize: 13.5, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer' }}>
               {SCARICA} Installa l&apos;app
             </button>
             {foglio && <FoglioInstalla stato={stato} onChiudi={() => setFoglio(false)} verso="fianco" />}
@@ -265,22 +265,22 @@ export function SezioneInstalla() {
         <Telefonino />
 
         <div className="flex-1 min-w-0">
-          <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>L&apos;app</div>
-          <h2 className="flex items-baseline flex-wrap" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700, letterSpacing: '-0.8px', lineHeight: 1.15, marginTop: 8, color: '#0F1B33', gap: '0.28em' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>L&apos;app</div>
+          <h2 className="flex items-baseline flex-wrap" style={{ fontSize: 'clamp(22px, 2.6vw, 30px)', fontWeight: 700, letterSpacing: '-0.2px', lineHeight: 1.15, marginTop: 8, color: '#0F1B33', gap: '0.28em' }}>
             <span>Porta</span><Marchio misura={28} /><span>nella tua home</span>
           </h2>
           <p style={{ fontSize: 15, color: '#5B6779', lineHeight: 1.65, marginTop: 10, maxWidth: 520 }}>Si installa dal sito, senza store: icona sul telefono o sul computer, si apre a tutto schermo e ti tiene aggiornato sulla pratica.</p>
           <div className="flex flex-wrap" style={{ gap: 18, marginTop: 14 }}>
             {spunte.map(t => (
-              <span key={t} className="flex items-center" style={{ fontSize: 13, color: '#374151', gap: 6 }}>
-                <span className="inline-flex items-center justify-center" style={{ width: 16, height: 16, borderRadius: 999, background: '#DCF3E4', color: '#1F7A43', fontSize: 10, fontWeight: 800 }}>✓</span>{t}
+              <span key={t} className="flex items-center" style={{ fontSize: 13.5, color: '#374151', gap: 6 }}>
+                <span className="inline-flex items-center justify-center" style={{ width: 16, height: 16, borderRadius: 999, background: '#DCF3E4', color: '#1F7A43', fontSize: 11.5, fontWeight: 800 }}>✓</span>{t}
               </span>
             ))}
           </div>
           {stato === 'gia' ? (
             <div className="flex flex-wrap items-center" style={{ marginTop: 20, gap: 12 }}>
               <GiaInstallata grande />
-              <span style={{ fontSize: 13, color: '#5B6779' }}>La trovi {doveStaLApp()}.</span>
+              <span style={{ fontSize: 13.5, color: '#5B6779' }}>La trovi {doveStaLApp()}.</span>
             </div>
           ) : (
             <div className="relative inline-block" style={{ marginTop: 20 }}>

@@ -583,16 +583,16 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
       {compatta && !soloVisore && (
         <div style={{ flex: 1, minWidth: 245, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px' }}>
           <div className="flex items-center gap-2" style={{ marginBottom: 9 }}>
-            <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, fontWeight: 700, color: '#0F1B33', minWidth: 0 }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: '#0F1B33', minWidth: 0 }}>
               <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
               Documenti
-              <span style={{ fontWeight: 400, fontSize: 10.5, color: '#64748B', whiteSpace: 'nowrap' }}>· {approvatiCount} di {daApprovare.length}{daVerificareCount > 0 ? ` · ${daVerificareCount} da verificare` : ''}</span>
+              <span style={{ fontWeight: 400, fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>· {approvatiCount} di {daApprovare.length}{daVerificareCount > 0 ? ` · ${daVerificareCount} da verificare` : ''}</span>
             </span>
             {daVerificareCount > 0 && (
               <button
                 onClick={() => { const primo = vociDocs.find(d => d.stato === 'caricato'); if (primo) apriVisoreDoc(primo.id) }}
                 className="ml-auto flex items-center gap-1.5 transition-colors hover:bg-blue-700"
-                style={{ background: '#2563EB', color: '#fff', border: 'none', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 12px', cursor: 'pointer', flexShrink: 0 }}
+                style={{ background: '#2563EB', color: '#fff', border: 'none', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 12px', cursor: 'pointer', flexShrink: 0 }}
               >
                 {/* Spunta nel cerchietto (27/07, scelta su mockup): via il play */}
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><polyline points="16 9.5 10.7 14.8 8 12.2" /></svg>
@@ -646,7 +646,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={foto[0].url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 6.5 }} />
-                  <span style={{ position: 'absolute', bottom: 2, right: 2, background: 'rgba(15,23,42,0.65)', color: '#fff', fontSize: 8, fontWeight: 700, borderRadius: 999, padding: '0px 5px' }}>{foto.length}</span>
+                  <span style={{ position: 'absolute', bottom: 2, right: 2, background: 'rgba(15,23,42,0.65)', color: '#fff', fontSize: 11, fontWeight: 700, borderRadius: 999, padding: '0px 5px' }}>{foto.length}</span>
                 </div>
               )}
             </div>
@@ -694,7 +694,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
               {/* Esito verifica CDC: aggiorna pratica + checklist del cliente */}
               {dati?.certificato_proprieta === 'nessuno' && (
                 <div className="flex items-center flex-wrap gap-2 mt-2">
-                  <span className="text-[11px] font-semibold" style={{ color: '#854F0B' }}>Dopo la verifica, che certificato ha?</span>
+                  <span className="text-[12px] font-semibold" style={{ color: '#854F0B' }}>Dopo la verifica, che certificato ha?</span>
                   <BottoniCdc azione={azione} onScegli={impostaCdc} />
                 </div>
               )}
@@ -749,8 +749,8 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
         const voce = voci[visoreIdx]
         const files = voce.tipo === 'doc' ? leggiFile(voce.doc.file_url) : []
         const nScelte = voci.filter(v => scelte.has(chiaveVoce(v))).length
-        const miStile: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: 9, width: '100%', textAlign: 'left', background: 'none', border: 'none', borderRadius: 8, padding: '8px 10px', fontSize: 12.5, color: '#1E293B', fontWeight: 600, cursor: 'pointer' }
-        const mdescStile: React.CSSProperties = { display: 'block', fontSize: 10.5, fontWeight: 400, color: '#8A94A3', marginTop: 1 }
+        const miStile: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: 9, width: '100%', textAlign: 'left', background: 'none', border: 'none', borderRadius: 8, padding: '8px 10px', fontSize: 13.5, color: '#1E293B', fontWeight: 600, cursor: 'pointer' }
+        const mdescStile: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 400, color: '#8A94A3', marginTop: 1 }
         return (
           // ⭐ 27/07 notte (forma 3 su mockup): il visore è un PANNELLO che
           // SCIVOLA DA DESTRA a tutta altezza (via la finestra centrata con lo
@@ -775,14 +775,14 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                 </span>
                 <span style={{ minWidth: 0 }}>
                   <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#1D4ED8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{[targa, veicolo].filter(Boolean).join(' · ') || 'Documenti'}</span>
-                  {cliente && <span style={{ display: 'block', fontSize: 11.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{cliente}</span>}
+                  {cliente && <span style={{ display: 'block', fontSize: 12.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{cliente}</span>}
                 </span>
                 <span style={{ flex: 1 }} />
                 <span style={{ position: 'relative', flexShrink: 0 }}>
                   <button
                     onClick={e => { e.stopPropagation(); setMenuScarica(m => !m) }}
                     disabled={pdfInCorso}
-                    style={{ display: 'flex', alignItems: 'center', gap: 7, background: '#fff', border: '1.5px solid #BFDBFE', borderRadius: 999, padding: '6px 13px', fontSize: 11.5, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer', opacity: pdfInCorso ? 0.6 : 1 }}
+                    style={{ display: 'flex', alignItems: 'center', gap: 7, background: '#fff', border: '1.5px solid #BFDBFE', borderRadius: 999, padding: '6px 13px', fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer', opacity: pdfInCorso ? 0.6 : 1 }}
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                     {pdfInCorso ? 'Preparo il PDF…' : 'Scarica'}
@@ -809,7 +809,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
               {/* ELENCO A SINISTRA con le MINIATURE (27/07); in modalità
                   selezione compaiono le caselle e il clic sceglie la voce */}
               <div style={{ width: 262, borderRight: '1px solid #E0E4EB', background: '#ECEEF2', overflowY: 'auto', overscrollBehavior: 'contain', padding: '10px 0', flexShrink: 0 }}>
-                <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '0 16px 8px' }}>DOCUMENTI · {vociDocs.length}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '0 16px 8px' }}>DOCUMENTI · {vociDocs.length}</div>
                 {/* ⭐ 27/07 notte (variante A su mockup): nomi a peso normale
                     (600 solo sull'attiva) e stato a PALLINO colorato — verde
                     approvato, blu in verifica, rosso rifiutato */}
@@ -825,7 +825,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                       title={`${nomeDoc(doc)} · ${doc.stato === 'approvato' ? 'Approvato' : doc.stato === 'rifiutato' ? 'Rifiutato' : 'In verifica'}`}
                       style={{
                         width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 9,
-                        padding: '7px 14px', fontSize: 12, border: 'none', cursor: 'pointer',
+                        padding: '7px 14px', fontSize: 13, border: 'none', cursor: 'pointer',
                         background: attiva ? '#EFF6FF' : 'transparent', boxShadow: attiva ? 'inset 3px 0 0 #2563eb' : 'none',
                         color: attiva ? '#1D4ED8' : '#374151', fontWeight: attiva ? 600 : 400,
                       }}
@@ -848,7 +848,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                     MINIATURE, niente descrizioni — griglia pulita di immagini */}
                 {foto.length > 0 && (
                   <>
-                    <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '10px 16px 8px', borderTop: '1px solid #EEF1F5', marginTop: 8 }}>FOTO DEL VEICOLO · {foto.length}</div>
+                    <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '10px 16px 8px', borderTop: '1px solid #EEF1F5', marginTop: 8 }}>FOTO DEL VEICOLO · {foto.length}</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '0 14px 8px' }}>
                       {foto.map((f, idx) => {
                         const i = vociDocs.length + idx
@@ -882,7 +882,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                 {/* Titolo a peso medio grigio scuro (variante A): via il nero pieno */}
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 9, minWidth: 0 }}>
                   <span style={{ fontWeight: 600, fontSize: 13.5, color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{titoloVoce(voce)}</span>
-                  <span style={{ fontSize: 11, color: '#9AA7B5', flexShrink: 0 }}>{visoreIdx + 1} di {voci.length}</span>
+                  <span style={{ fontSize: 12, color: '#9AA7B5', flexShrink: 0 }}>{visoreIdx + 1} di {voci.length}</span>
                 </div>
 
                 {/* ⭐ PALCO grigio ardesia (27/07, dosaggio 3 su mockup): FILE
@@ -925,7 +925,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                   </button>
                 </div>
 
-                {pdfErrore && <p style={{ fontSize: 11.5, fontWeight: 600, color: '#C0392B', marginTop: 8, marginBottom: -4 }}>{pdfErrore}</p>}
+                {pdfErrore && <p style={{ fontSize: 12.5, fontWeight: 600, color: '#C0392B', marginTop: 8, marginBottom: -4 }}>{pdfErrore}</p>}
 
                 {/* AZIONI (nascoste mentre si sceglie cosa scaricare) */}
                 {!selezione && (
@@ -950,7 +950,7 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                   )}
                   {voce.tipo === 'doc' && voce.doc.stato === 'approvato' && (
                     <>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, fontWeight: 700, color: '#1F7A43' }}>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13.5, fontWeight: 700, color: '#1F7A43' }}>
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1F7A43" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                         Approvato
                       </span>
@@ -964,8 +964,8 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                   )}
                   {voce.tipo === 'doc' && voce.doc.stato === 'rifiutato' && (
                     <>
-                      <span style={{ fontSize: 12.5, fontWeight: 700, color: '#C0392B' }}>Rifiutato{voce.doc.nota_admin ? ` · "${voce.doc.nota_admin}"` : ''}</span>
-                      <button onClick={() => tornaInVerifica(voce.doc)} disabled={azione} style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 12, fontWeight: 500, textDecoration: 'underline', cursor: 'pointer' }}>Rimetti in verifica</button>
+                      <span style={{ fontSize: 13.5, fontWeight: 700, color: '#C0392B' }}>Rifiutato{voce.doc.nota_admin ? ` · "${voce.doc.nota_admin}"` : ''}</span>
+                      <button onClick={() => tornaInVerifica(voce.doc)} disabled={azione} style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 13, fontWeight: 500, textDecoration: 'underline', cursor: 'pointer' }}>Rimetti in verifica</button>
                     </>
                   )}
                 </div>
@@ -975,11 +975,11 @@ export default function DocumentiApprovazione({ praticaId, aperta, onToggle, onS
                     Annulla e Scarica PDF col conteggio, allineati a destra */}
                 {selezione && (
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 14, marginTop: 12, minHeight: 34 }}>
-                    <button onClick={() => { setSelezione(false); setScelte(new Set()); setPdfErrore(null) }} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
+                    <button onClick={() => { setSelezione(false); setScelte(new Set()); setPdfErrore(null) }} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
                     <button
                       onClick={() => scaricaPdf(voci.filter(v => scelte.has(chiaveVoce(v))))}
                       disabled={nScelte === 0 || pdfInCorso}
-                      style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563EB', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 15px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', opacity: nScelte === 0 || pdfInCorso ? 0.5 : 1 }}
+                      style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563EB', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 15px', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', opacity: nScelte === 0 || pdfInCorso ? 0.5 : 1 }}
                     >
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                       {pdfInCorso ? 'Preparo il PDF…' : `Scarica PDF (${nScelte})`}
@@ -1051,7 +1051,7 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
     setBusy(false)
   }
 
-  const campoSlim = 'flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-[11.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none'
+  const campoSlim = 'flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-[12.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none'
 
   return (
     <>
@@ -1067,13 +1067,13 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
               <button onClick={() => setGestione(false)} aria-label="Torna al rifiuto" className="flex items-center justify-center transition-colors hover:bg-blue-50" style={{ width: 24, height: 24, borderRadius: 8, background: 'none', border: '1.5px solid #E5E7EB', color: '#1D4ED8', cursor: 'pointer', flexShrink: 0 }}>
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
               </button>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, fontWeight: 700, color: '#0F1B33' }}>
+              <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: '#0F1B33' }}>
                 <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
                 Frasi pronte del rifiuto
               </span>
             </div>
             <div className="overflow-y-auto flex flex-col gap-1.5" style={{ maxHeight: 190, marginTop: 4 }}>
-              {frasi.length === 0 && <p style={{ fontSize: 11, color: '#9AA7B5', padding: '4px 0' }}>Nessuna frase salvata: scrivi la prima qui sotto.</p>}
+              {frasi.length === 0 && <p style={{ fontSize: 12, color: '#9AA7B5', padding: '4px 0' }}>Nessuna frase salvata: scrivi la prima qui sotto.</p>}
               {frasi.map(f => {
                 const bozza = bozze[f.id] ?? f.testo
                 const modificata = bozza.trim() !== f.testo
@@ -1081,7 +1081,7 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
                   <div key={f.id} className="flex gap-1.5 items-center">
                     <textarea value={bozza} onChange={e => setBozze(b => ({ ...b, [f.id]: e.target.value }))} rows={1} className={campoSlim} style={{ borderRadius: 15 }} />
                     {modificata && (
-                      <button onClick={() => salvaModifica(f)} disabled={busy} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', border: 'none', cursor: 'pointer' }}>Salva</button>
+                      <button onClick={() => salvaModifica(f)} disabled={busy} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', border: 'none', cursor: 'pointer' }}>Salva</button>
                     )}
                     <button onClick={() => elimina(f)} disabled={busy} aria-label="Elimina frase" className="flex-shrink-0 flex items-center justify-center transition-colors hover:bg-red-50 hover:text-red-700 disabled:opacity-40" style={{ width: 24, height: 24, borderRadius: 8, background: 'none', border: 'none', color: '#A65D5D', cursor: 'pointer' }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><line x1="10" y1="11" x2="10" y2="17" /><line x1="14" y1="11" x2="14" y2="17" /></svg>
@@ -1092,13 +1092,13 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
             </div>
             <div className="flex gap-1.5 items-center" style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #F1F4F8' }}>
               <textarea value={nuova} onChange={e => setNuova(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aggiungi() } }} rows={1} placeholder="Nuova frase pronta…" className={campoSlim} style={{ borderRadius: 15 }} />
-              <button onClick={aggiungi} disabled={busy || !nuova.trim()} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 12px', border: 'none', cursor: 'pointer' }}>Aggiungi</button>
+              <button onClick={aggiungi} disabled={busy || !nuova.trim()} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 12px', border: 'none', cursor: 'pointer' }}>Aggiungi</button>
             </div>
           </>
         ) : (
           <>
             <div className="flex items-center gap-2" style={{ marginBottom: 7 }}>
-              <span style={{ fontSize: 12, fontWeight: 700, color: '#111827', flex: 1 }}>Cosa deve rifare il cliente?</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: '#111827', flex: 1 }}>Cosa deve rifare il cliente?</span>
               <button onClick={() => setGestione(true)} aria-label="Modifica le frasi pronte" title="Modifica le frasi pronte" className="flex items-center justify-center transition-colors hover:bg-blue-50" style={{ width: 24, height: 24, borderRadius: 8, background: 'none', border: '1.5px solid #E5E7EB', color: '#1D4ED8', cursor: 'pointer', flexShrink: 0 }}>
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
               </button>
@@ -1106,7 +1106,7 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
             {frasi.length > 0 && (
               <div className="flex flex-wrap" style={{ gap: 5, marginBottom: 8 }}>
                 {frasi.map(f => (
-                  <button key={f.id} onClick={() => onNota(f.testo)} title={f.testo} className="transition-colors hover:bg-red-50 hover:border-red-200 hover:text-red-700" style={{ background: '#fff', border: '1px solid #E5E7EB', color: '#374151', fontSize: 10.5, fontWeight: 600, borderRadius: 999, padding: '4px 10px', cursor: 'pointer', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <button key={f.id} onClick={() => onNota(f.testo)} title={f.testo} className="transition-colors hover:bg-red-50 hover:border-red-200 hover:text-red-700" style={{ background: '#fff', border: '1px solid #E5E7EB', color: '#374151', fontSize: 12, fontWeight: 600, borderRadius: 999, padding: '4px 10px', cursor: 'pointer', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {f.testo}
                   </button>
                 ))}
@@ -1120,13 +1120,13 @@ function NuvolaRifiuto({ frasi, nota, onNota, err, occupato, onAnnulla, onConfer
                 placeholder="Oppure scrivilo con parole tue…"
                 autoFocus
                 className="w-full outline-none resize-none"
-                style={{ border: 'none', background: 'transparent', fontSize: 12.5, color: '#111827' }}
+                style={{ border: 'none', background: 'transparent', fontSize: 13.5, color: '#111827' }}
               />
             </div>
-            {err && <div style={{ fontSize: 10.5, color: '#DC2626', marginTop: 6 }}>{err}</div>}
+            {err && <div style={{ fontSize: 12, color: '#DC2626', marginTop: 6 }}>{err}</div>}
             <div className="flex items-center justify-end gap-8" style={{ gap: 8, marginTop: 9 }}>
-              <button onClick={onAnnulla} disabled={occupato} className="disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#6B7280', fontSize: 11.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
-              <button onClick={onConferma} disabled={occupato} className="transition-colors hover:!bg-[#D25151] disabled:opacity-50" style={{ background: '#E15E5E', color: '#fff', border: 'none', borderRadius: 999, padding: '6px 14px', fontSize: 11.5, fontWeight: 700, cursor: 'pointer' }}>
+              <button onClick={onAnnulla} disabled={occupato} className="disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#6B7280', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
+              <button onClick={onConferma} disabled={occupato} className="transition-colors hover:!bg-[#D25151] disabled:opacity-50" style={{ background: '#E15E5E', color: '#fff', border: 'none', borderRadius: 999, padding: '6px 14px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer' }}>
                 {occupato ? 'Un attimo…' : 'Rifiuta e avvisa il cliente'}
               </button>
             </div>
@@ -1169,7 +1169,7 @@ function RigaDoc(props: {
             return (
               <button key={i} onClick={() => props.onApri()} style={{ width: 42, height: 42, borderRadius: 8, overflow: 'hidden', border: '1px solid #E5E7EB', background: '#fff', flexShrink: 0, position: 'relative' }} title={f.lato || undefined}>
                 {isPdfUrl(f.nome) || isPdfUrl(f.url) ? (
-                  <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 600, color: '#c0392b' }}>PDF</div>
+                  <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: '#c0392b' }}>PDF</div>
                 ) : (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1187,31 +1187,31 @@ function RigaDoc(props: {
       {/* Nome + stato */}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 13.5, fontWeight: 600, color: '#111827' }}>{titolo}</div>
-        {doc.stato === 'caricato' && <span style={{ display: 'inline-block', fontSize: 11, color: '#1E4E8C', background: '#E0EDFB', padding: '2px 8px', borderRadius: 20, marginTop: 3 }}>In verifica</span>}
-        {doc.stato === 'approvato' && <div style={{ fontSize: 11, color: '#1F7A43', fontWeight: 600, marginTop: 3, display: 'flex', alignItems: 'center', gap: 4 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A43" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Approvato</div>}
+        {doc.stato === 'caricato' && <span style={{ display: 'inline-block', fontSize: 12, color: '#1E4E8C', background: '#E0EDFB', padding: '2px 8px', borderRadius: 20, marginTop: 3 }}>In verifica</span>}
+        {doc.stato === 'approvato' && <div style={{ fontSize: 12, color: '#1F7A43', fontWeight: 600, marginTop: 3, display: 'flex', alignItems: 'center', gap: 4 }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1F7A43" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Approvato</div>}
         {doc.stato === 'rifiutato' && (
           <div style={{ marginTop: 3 }}>
-            <div style={{ fontSize: 11, color: '#C0392B', fontWeight: 600 }}>Rifiutato</div>
-            {doc.nota_admin && <div style={{ fontSize: 11, color: '#B03A2E', fontStyle: 'italic', marginTop: 1 }}>&quot;{doc.nota_admin}&quot;</div>}
+            <div style={{ fontSize: 12, color: '#C0392B', fontWeight: 600 }}>Rifiutato</div>
+            {doc.nota_admin && <div style={{ fontSize: 12, color: '#B03A2E', fontStyle: 'italic', marginTop: 1 }}>&quot;{doc.nota_admin}&quot;</div>}
           </div>
         )}
-        {doc.stato === 'da_fare' && <span style={{ display: 'inline-block', fontSize: 11, color: '#8a98a8', marginTop: 3 }}>In attesa dal cliente</span>}
+        {doc.stato === 'da_fare' && <span style={{ display: 'inline-block', fontSize: 12, color: '#8a98a8', marginTop: 3 }}>In attesa dal cliente</span>}
       </div>
 
       {/* Azioni */}
       <div style={{ flexShrink: 0 }}>
         {doc.stato === 'caricato' && (
           <div style={{ display: 'flex', gap: 6 }}>
-            <button onClick={props.onApprova} disabled={props.azione} style={{ background: '#16A34A', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 14px', fontSize: 12.5, fontWeight: 600, opacity: props.azione ? 0.5 : 1 }}>Approva</button>
+            <button onClick={props.onApprova} disabled={props.azione} style={{ background: '#16A34A', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 14px', fontSize: 13.5, fontWeight: 600, opacity: props.azione ? 0.5 : 1 }}>Approva</button>
             <span style={{ position: 'relative', display: 'inline-flex' }}>
-              <button onClick={props.onRifiuta} disabled={props.azione} style={{ background: '#fff', color: '#C0392B', border: '1.5px solid #F3C8C8', borderRadius: 9, padding: '8px 14px', fontSize: 12.5, fontWeight: 600, opacity: props.azione ? 0.5 : 1 }}>Rifiuta</button>
+              <button onClick={props.onRifiuta} disabled={props.azione} style={{ background: '#fff', color: '#C0392B', border: '1.5px solid #F3C8C8', borderRadius: 9, padding: '8px 14px', fontSize: 13.5, fontWeight: 600, opacity: props.azione ? 0.5 : 1 }}>Rifiuta</button>
               {props.nuvola}
             </span>
           </div>
         )}
         {(doc.stato === 'approvato' || doc.stato === 'rifiutato') && (
           <span style={{ position: 'relative', display: 'inline-flex' }}>
-            <button onClick={doc.stato === 'approvato' ? props.onRifiuta : props.onTornaInVerifica} disabled={props.azione} style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 12, fontWeight: 600, textDecoration: 'underline', cursor: 'pointer' }}>
+            <button onClick={doc.stato === 'approvato' ? props.onRifiuta : props.onTornaInVerifica} disabled={props.azione} style={{ background: 'none', border: 'none', color: '#64748b', fontSize: 13, fontWeight: 600, textDecoration: 'underline', cursor: 'pointer' }}>
               {doc.stato === 'approvato' ? 'Rifiuta' : 'Rimetti in verifica'}
             </button>
             {doc.stato === 'approvato' ? props.nuvola : null}

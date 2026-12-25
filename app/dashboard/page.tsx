@@ -223,7 +223,7 @@ export default function DashboardCliente() {
           <span className="flex items-center gap-2.5">
             {/* ⭐ 19/11: l'aiuto WhatsApp anche in questa isola (mancava da quando il tondo galleggiante è stato tolto) */}
             <WhatsAppBarra />
-            <span style={{ fontSize: 13, fontWeight: 600, color: '#3E4C63' }}>{nomeUtente ? `Ciao, ${nomeUtente}` : 'La tua area personale'}</span>
+            <span style={{ fontSize: 13.5, fontWeight: 600, color: '#3E4C63' }}>{nomeUtente ? `Ciao, ${nomeUtente}` : 'La tua area personale'}</span>
             <button
               onClick={() => setImpostazioniAperte(true)}
               aria-label="Impostazioni"
@@ -232,7 +232,7 @@ export default function DashboardCliente() {
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
             </button>
-            <button onClick={logout} className="transition-colors hover:bg-blue-100" style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}>Esci</button>
+            <button onClick={logout} className="transition-colors hover:bg-blue-100" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}>Esci</button>
           </span>
         </div>
 
@@ -265,8 +265,8 @@ export default function DashboardCliente() {
           {/* TITOLO: piccolo sul telefono, grande con la parola in sfumatura su PC */}
           <div className="sm:mb-3">
             <h1 className="font-bold text-gray-900 sm:hidden" style={{ fontSize: 15 }}>Le tue pratiche</h1>
-            <h1 className="flusso-titolo hidden sm:block text-[36px] font-extrabold text-[#0F172A] tracking-[-1.2px] leading-tight">Le tue <span className="parola" style={{ color: '#1D4ED8' }}>pratiche</span></h1>
-            <p className="text-gray-500 mt-0.5 sm:mt-2 sm:text-[15px] sm:text-gray-700" style={{ fontSize: 13 }}>
+            <h1 className="flusso-titolo hidden sm:block text-[33px] font-extrabold text-[#0F172A] tracking-[-0.2px] leading-tight">Le tue <span className="parola" style={{ color: '#1D4ED8' }}>pratiche</span></h1>
+            <p className="text-gray-500 mt-0.5 sm:mt-2 sm:text-[15px] sm:text-gray-700" style={{ fontSize: 13.5 }}>
               {(() => {
                 const proposte = valutazioni.filter(v => v.stato === 'risposta_inviata' && !v.risposta_cliente).length
                 const daCompletare = valutazioni.filter(v => v.stato === 'risposta_inviata' && v.risposta_cliente === 'accettata').length
@@ -297,7 +297,7 @@ export default function DashboardCliente() {
                 <IconaScatolaVuota />
               </div>
               <h2 style={{ fontSize: 15, fontWeight: 600, color: '#111827', margin: 0 }}>Nessuna pratica</h2>
-              <p style={{ fontSize: 13, color: '#6B7280', margin: '4px 0 18px' }}>Inizia ora la tua prima richiesta di Demolizione Gratuita.</p>
+              <p style={{ fontSize: 13.5, color: '#6B7280', margin: '4px 0 18px' }}>Inizia ora la tua prima richiesta di Demolizione Gratuita.</p>
               <button
                 onClick={() => router.push('/inizia')}
                 className="btn-pagina btn-pagina--auto"
@@ -342,13 +342,13 @@ export default function DashboardCliente() {
                             </div>
                           </div>
                           <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
-                            <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#6B7280' }}>Dove si trova</div>
+                            <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#6B7280' }}>Dove si trova</div>
                             <div style={{ fontSize: 13.5, color: '#374151', fontWeight: 600, marginTop: 2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.indirizzo_ritiro || '—'}</div>
-                            <div style={{ fontSize: 12.5, color: '#6B7280', marginTop: 2 }}>Richiesta del {new Date(p.creato_il).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
+                            <div style={{ fontSize: 13.5, color: '#6B7280', marginTop: 2 }}>Richiesta del {new Date(p.creato_il).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
                           </div>
                           <div style={{ flex: 1.2, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
-                            <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, padding: '5px 12px', borderRadius: 999, background: s.bg, color: s.text, whiteSpace: 'nowrap' }}>{s.label}</span>
-                            <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 5, color: fai.link ? '#1D4ED8' : '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 4 }}>
+                            <span style={{ display: 'inline-block', fontSize: 12, fontWeight: 700, padding: '5px 12px', borderRadius: 999, background: s.bg, color: s.text, whiteSpace: 'nowrap' }}>{s.label}</span>
+                            <div style={{ fontSize: 13.5, fontWeight: 600, marginTop: 5, color: fai.link ? '#1D4ED8' : '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: 4 }}>
                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{fai.testo}</span>
                               {fai.link && <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>}
                             </div>
@@ -380,7 +380,7 @@ export default function DashboardCliente() {
                         )}
                       </div>
 
-                      <span style={{ flexShrink: 0, fontSize: 10, fontWeight: 600, padding: '4px 10px', borderRadius: 999, background: s.bg, color: s.text, whiteSpace: 'nowrap' }}>
+                      <span style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 600, padding: '4px 10px', borderRadius: 999, background: s.bg, color: s.text, whiteSpace: 'nowrap' }}>
                         {s.label}
                       </span>
                     </div>
@@ -388,12 +388,12 @@ export default function DashboardCliente() {
                     {(p.indirizzo_ritiro || p.creato_il) && (
                       <div className="flex sm:hidden" style={{ alignItems: 'center', justifyContent: 'space-between', gap: 10, background: '#F8FAFC', borderTop: '1px solid #F1F3F6', padding: '7px 13px 7px 16px' }}>
                         {p.indirizzo_ritiro ? (
-                          <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 12.5, color: '#6B7280', minWidth: 0 }}>
+                          <span style={{ display: 'flex', alignItems: 'center', gap: 5, fontSize: 13.5, color: '#6B7280', minWidth: 0 }}>
                             <IconaPinPiccola />
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{p.indirizzo_ritiro}</span>
                           </span>
                         ) : <span />}
-                        <span style={{ fontSize: 12.5, color: '#9AA7B5', flexShrink: 0 }}>
+                        <span style={{ fontSize: 13.5, color: '#9AA7B5', flexShrink: 0 }}>
                           {new Date(p.creato_il).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })}
                         </span>
                       </div>

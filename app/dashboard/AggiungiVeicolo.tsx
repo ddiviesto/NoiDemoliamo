@@ -38,7 +38,7 @@ function Scelta({ href, icona, titolo, sotto }: { href: string; icona: React.Rea
       <span className="flex items-center justify-center flex-shrink-0" style={{ width: 38, height: 38, borderRadius: 11, background: '#DBEAFE' }}>{icona}</span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#111827' }}>{titolo}</span>
-        <span style={{ display: 'block', fontSize: 11.5, color: '#6B7280', marginTop: 1 }}>{sotto}</span>
+        <span style={{ display: 'block', fontSize: 12.5, color: '#6B7280', marginTop: 1 }}>{sotto}</span>
       </span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="9 18 15 12 9 6" /></svg>
     </Link>
@@ -61,7 +61,7 @@ function FoglioScelte({ onChiudi }: { onChiudi: () => void }) {
   return createPortal(
     <div className="sm:hidden fixed inset-0 z-[90] flex items-end justify-center foglio-velo" style={{ background: 'rgba(15,23,42,0.45)', overscrollBehavior: 'contain', touchAction: 'none' }} onClick={onChiudi}>
       <div className="w-full bg-white foglio-sale" style={{ borderRadius: '20px 20px 0 0', padding: '18px 16px calc(22px + env(safe-area-inset-bottom))', boxShadow: '0 -10px 30px rgba(15,27,51,0.18)' }} onClick={e => e.stopPropagation()}>
-        <h3 className="text-[16px] font-bold tracking-[-0.3px] text-[#0F172A]" style={{ marginBottom: 12 }}>{DOMANDA}</h3>
+        <h3 className="text-[16px] font-bold tracking-[-0.1px] text-[#0F172A]" style={{ marginBottom: 12 }}>{DOMANDA}</h3>
         <LeDueScelte />
       </div>
     </div>,
@@ -107,7 +107,7 @@ export default function AggiungiVeicolo() {
         {aperto && (
           <div className="hidden sm:block absolute z-[60] text-left nuvola-entra" style={{ top: 'calc(100% + 12px)', left: '50%', marginLeft: -220, width: 440, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 18, padding: 12, boxShadow: '0 14px 40px rgba(15,27,51,0.16)' }}>
             <span aria-hidden="true" style={{ position: 'absolute', top: -9, left: 'calc(50% - 8px)', width: 16, height: 16, background: '#fff', borderLeft: '1.5px solid #E5E7EB', borderTop: '1.5px solid #E5E7EB', transform: 'rotate(45deg)' }} />
-            <div style={{ fontSize: 13, fontWeight: 700, color: '#0F1B33', padding: '4px 6px 10px' }}>{DOMANDA}</div>
+            <div style={{ fontSize: 13.5, fontWeight: 700, color: '#0F1B33', padding: '4px 6px 10px' }}>{DOMANDA}</div>
             <LeDueScelte />
           </div>
         )}

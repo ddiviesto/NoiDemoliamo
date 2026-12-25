@@ -241,7 +241,7 @@ export default function HomeDemolitore() {
         <div className="p-4 lg:p-6 overflow-auto flex-1 min-h-0">
 
           {errore && (
-            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-semibold mb-4 bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>
+            <div className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold mb-4 bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C0392B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" /></svg>
               {errore}
             </div>
@@ -255,7 +255,7 @@ export default function HomeDemolitore() {
               tutte uguali (componente condiviso TessereFlusso): Assegnata
               (dentro: Allerta 8 ore) › Ritiro Programmato › Ritirata (dentro:
               Attesa Certificati, Attesa PRA) › Completata · Annullate */}
-          <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso pratiche</div>
+          <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso pratiche</div>
           <div className="mb-1">
           <TessereFlusso colonne={5} filtroAttivo={filtro !== 'tutte'}>
             <TesseraFase nome="Assegnata" valore={conta.arrivo} attivo={filtro === 'arrivo'} freccia onClick={() => cambiaFiltro(filtro === 'arrivo' ? 'tutte' : 'arrivo')}
@@ -429,7 +429,7 @@ function RigaPratica({ p, aperta, onOpen }: { p: PraticaDemolitore; aperta: bool
         <div className="text-[15px] font-bold truncate" style={{ color: '#111827' }}>
           {p.targa || 'Targa mancante'}{p.marca && ` · ${p.marca} ${p.modello || ''}`}{p.anno ? ` · ${p.anno}` : ''}{p.km != null ? ` · ${p.km.toLocaleString('it-IT')} km` : ''}
         </div>
-        <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }} title={gruppo === 'annullate' && p.motivo_annullamento ? p.motivo_annullamento : undefined}>
+        <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }} title={gruppo === 'annullate' && p.motivo_annullamento ? p.motivo_annullamento : undefined}>
           {p.comune_ritiro ? `${p.comune_ritiro}${p.provincia_ritiro ? ` (${p.provincia_ritiro})` : ''}` : (p.tipo_mezzo || '—')}
           {gruppo === 'annullate' && p.motivo_annullamento ? ` · ${p.motivo_annullamento}` : ''}
         </div>
@@ -438,7 +438,7 @@ function RigaPratica({ p, aperta, onOpen }: { p: PraticaDemolitore; aperta: bool
       {/* Cliente: nome, sotto la casistica e l'eventuale delegato (come il CRM) */}
       <div className="hidden md:block" style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
         <div className="text-[13.5px] font-semibold text-gray-900 truncate">{p.nome_richiedente || '—'}</div>
-        <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
+        <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
           {p.casistica ? (CASISTICA_LABEL[p.casistica] || p.casistica) : (p.tipo_mezzo || '—')}
           {p.delegato_nome && <> · delega a <b style={{ color: '#374151', fontWeight: 600 }}>{p.delegato_nome}</b></>}
         </div>
@@ -448,12 +448,12 @@ function RigaPratica({ p, aperta, onOpen }: { p: PraticaDemolitore; aperta: bool
           ragione sociale sotto (era il nome del demolitore stesso, inutile
           nella SUA area; nel CRM invece resta, lì dice chi è assegnato) */}
       <div className="hidden sm:block" style={{ flex: 1.4, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
-        <span className="inline-block text-[11.5px] font-bold rounded-full transition-colors" style={{ position: 'relative', background: evidenzia ? '#fff' : pillola.bg, color: pillola.color, border: `1px solid ${evidenzia ? `${pillola.color}55` : 'transparent'}`, padding: '3px 11px', whiteSpace: 'nowrap' }}>
+        <span className="inline-block text-[12.5px] font-bold rounded-full transition-colors" style={{ position: 'relative', background: evidenzia ? '#fff' : pillola.bg, color: pillola.color, border: `1px solid ${evidenzia ? `${pillola.color}55` : 'transparent'}`, padding: '3px 11px', whiteSpace: 'nowrap' }}>
           {pillola.label}
           {/* ⭐ 12/08 (mockup approvato): SPIA delle note di NoiDemoliamo non
               lette — si azzera aprendo la tendina (la cronologia le segna) */}
           {(p.note_non_lette || 0) > 0 && (
-            <span style={{ position: 'absolute', top: -8, right: -8, minWidth: 16, height: 16, borderRadius: 999, background: '#DC2626', color: '#fff', fontSize: 9, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff', padding: '0 4px' }}>{p.note_non_lette}</span>
+            <span style={{ position: 'absolute', top: -8, right: -8, minWidth: 16, height: 16, borderRadius: 999, background: '#DC2626', color: '#fff', fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff', padding: '0 4px' }}>{p.note_non_lette}</span>
           )}
         </span>
       </div>
@@ -526,7 +526,7 @@ function Metrica({ p, gruppo }: { p: PraticaDemolitore; gruppo: GruppoPratica })
       border: `1px solid ${urgente ? '#F3C8C8' : '#E5E9F0'}`,
     }}>
       <div className="text-[14px] font-extrabold leading-tight" style={{ color: urgente ? '#A32D2D' : '#3E4C63' }}>{big}</div>
-      <div className="text-[8.5px] font-bold uppercase" style={{ letterSpacing: 0.5, color: urgente ? '#C05E5E' : '#8B95A5', marginTop: 1 }}>{cap}</div>
+      <div className="text-[11px] font-bold uppercase" style={{ letterSpacing: 0.5, color: urgente ? '#C05E5E' : '#8B95A5', marginTop: 1 }}>{cap}</div>
     </div>
   )
 }

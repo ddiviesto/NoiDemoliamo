@@ -25,9 +25,9 @@ export function SchedaChi({ nome, email, telefono, onEsci }: { nome: string; ema
       <span className="flex items-center justify-center flex-shrink-0" style={{ width: 42, height: 42, borderRadius: 12, background: '#DBEAFE', color: '#1E4E8C', fontWeight: 700, fontSize: 14 }}>{iniziali(nome || email)}</span>
       <span className="flex-1 min-w-0">
         <span className="block truncate" style={{ fontSize: 14, fontWeight: 700, color: '#111827' }}>{nome || 'Il tuo account'}</span>
-        <span className="block truncate" style={{ fontSize: 12, color: '#6B7280', marginTop: 2 }}>{[email, telefono].filter(Boolean).join(' · ')}</span>
+        <span className="block truncate" style={{ fontSize: 13, color: '#6B7280', marginTop: 2 }}>{[email, telefono].filter(Boolean).join(' · ')}</span>
       </span>
-      <button type="button" onClick={onEsci} className="flex-shrink-0 transition-colors hover:bg-blue-100" style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '7px 12px', whiteSpace: 'nowrap', cursor: 'pointer' }}>
+      <button type="button" onClick={onEsci} className="flex-shrink-0 transition-colors hover:bg-blue-100" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '7px 12px', whiteSpace: 'nowrap', cursor: 'pointer' }}>
         Non sei tu? Esci
       </button>
     </div>
@@ -66,10 +66,10 @@ export function CampiAccesso({ email, password, onEmail, onPassword, mostra, onM
           </button>
         </div>
       </CampoModulo>
-      <p className="text-center" style={{ fontSize: 13, color: '#6B7280', margin: '2px 0 0' }}>
+      <p className="text-center" style={{ fontSize: 13.5, color: '#6B7280', margin: '2px 0 0' }}>
         Non la ricordi? <Link href="/recupera-password" className="font-bold underline" style={{ color: '#1D4ED8' }}>Recupera la password</Link>
         {' · '}
-        <button type="button" onClick={onUsaAltraEmail} className="font-bold underline" style={{ color: '#1D4ED8', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13 }}>Usa un&apos;altra email</button>
+        <button type="button" onClick={onUsaAltraEmail} className="font-bold underline" style={{ color: '#1D4ED8', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13.5 }}>Usa un&apos;altra email</button>
       </p>
     </>
   )

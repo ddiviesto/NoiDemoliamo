@@ -838,8 +838,8 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
               etichetta a sinistra, pillolina "Documento X di Y" a destra;
               il palco è della card qui sotto */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', margin: '2px 2px 10px' }}>
-            <span style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.8, color: '#6B7280' }}>DA PREPARARE</span>
-            <span style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 11, fontWeight: 700, borderRadius: 999, padding: '3px 10px' }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 0.8, color: '#6B7280' }}>DA PREPARARE</span>
+            <span style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '3px 10px' }}>
               Documento {Math.min(inviatiCount + 1, totaleDocWizard)} di {totaleDocWizard}
             </span>
           </div>
@@ -847,7 +847,7 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
           {/* Frase rassicurante SOLO sul primo documento (variante A, 22/07):
               dal secondo in poi il cliente ha capito il meccanismo */}
           {inviatiCount === 0 && (
-            <div style={{ fontSize: 11.5, color: '#7a8a9a', margin: '-4px 2px 10px', lineHeight: 1.4 }}>
+            <div style={{ fontSize: 12.5, color: '#7a8a9a', margin: '-4px 2px 10px', lineHeight: 1.4 }}>
               Un documento alla volta: bastano le foto.
             </div>
           )}
@@ -881,11 +881,11 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
               semplice, via il riquadro con le tessere numerate */}
           {codaWizard.length > 1 && (
             <div className="flex flex-col gap-2 sm:gap-2.5" style={{ margin: '13px 10px 0' }}>
-              <div className="hidden sm:block" style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', color: '#6B7280' }}>Dopo questo</div>
+              <div className="hidden sm:block" style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', color: '#6B7280' }}>Dopo questo</div>
               {codaWizard.slice(1).map((d, i) => (
                 <div key={d.id} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span className="sm:!w-[22px] sm:!h-[22px] sm:!text-[11px] sm:!bg-[#EDF0F5] sm:!text-[#64748B]" style={{ width: 18, height: 18, borderRadius: '50%', background: '#F1F4F8', color: '#9AA7B5', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{inviatiCount + i + 2}</span>
-                  <span className="sm:!text-[13.5px] sm:!text-[#6B7280]" style={{ fontSize: 12, color: '#8B98A9' }}>{nomeRitiro(d)}</span>
+                  <span className="sm:!w-[22px] sm:!h-[22px] sm:!text-[12px] sm:!bg-[#EDF0F5] sm:!text-[#64748B]" style={{ width: 18, height: 18, borderRadius: '50%', background: '#F1F4F8', color: '#9AA7B5', fontSize: 11.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{inviatiCount + i + 2}</span>
+                  <span className="sm:!text-[13.5px] sm:!text-[#6B7280]" style={{ fontSize: 13, color: '#8B98A9' }}>{nomeRitiro(d)}</span>
                 </div>
               ))}
             </div>
@@ -903,13 +903,13 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 600, fontSize: 13.5, color: '#0C447C' }}>Mancano le foto del veicolo</div>
-            <div style={{ fontSize: 11.5, color: '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>Ci servono per capire che tipo di carro attrezzi mandare ed evitare viaggi a vuoto. Puoi farle anche in un secondo momento, direttamente davanti al veicolo.</div>
+            <div style={{ fontSize: 12.5, color: '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>Ci servono per capire che tipo di carro attrezzi mandare ed evitare viaggi a vuoto. Puoi farle anche in un secondo momento, direttamente davanti al veicolo.</div>
           </div>
           <div style={{ textAlign: 'center', flexShrink: 0, alignSelf: 'center' }}>
             <span style={{ width: 40, height: 40, borderRadius: '50%', background: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto', boxShadow: '0 3px 9px rgba(37,99,235,0.25)' }}>
               <IcoCamera size={17} color="#fff" />
             </span>
-            <div style={{ fontSize: 10, fontWeight: 600, color: '#2563eb', marginTop: 3 }}>Aggiungi</div>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#2563eb', marginTop: 3 }}>Aggiungi</div>
           </div>
         </button>
       )}
@@ -941,7 +941,7 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
             <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'conic-gradient(from 0deg, rgba(255,255,255,0) 0% 12%, #fff 88% 100%)', WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 3.4px), #000 calc(100% - 3px))', mask: 'radial-gradient(farthest-side, transparent calc(100% - 3.4px), #000 calc(100% - 3px))', animation: 'nd-gira 0.9s linear infinite' }} />
-            <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 12.5, fontWeight: 600 }}>Preparo il documento…</div>
+            <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: 13.5, fontWeight: 600 }}>Preparo il documento…</div>
           </div>
         </div>
       )}
@@ -983,9 +983,9 @@ export default function TabDocumenti({ pratica, onDocRifiutatiCambiati, onStatoC
             </div>
             {anteprima.lista.length > 1 ? (
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12, padding: '12px 0 22px', flexShrink: 0 }}>
-                <button onClick={prec} style={{ background: 'rgba(255,255,255,0.14)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>‹ Prec.</button>
-                <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 11.5, fontWeight: 600 }}>{anteprima.indice + 1} di {anteprima.lista.length}</span>
-                <button onClick={succ} style={{ background: 'rgba(255,255,255,0.14)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>Succ. ›</button>
+                <button onClick={prec} style={{ background: 'rgba(255,255,255,0.14)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>‹ Prec.</button>
+                <span style={{ color: 'rgba(255,255,255,0.85)', fontSize: 12.5, fontWeight: 600 }}>{anteprima.indice + 1} di {anteprima.lista.length}</span>
+                <button onClick={succ} style={{ background: 'rgba(255,255,255,0.14)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>Succ. ›</button>
               </div>
             ) : (
               <div style={{ height: 18, flexShrink: 0 }} />
@@ -1020,10 +1020,10 @@ function ConfermaSullaFoto({ cosa, compatta, onAnnulla, onConferma }: {
 }) {
   const [inCorso, setInCorso] = useState(false)
   // ⭐ 29/07 (richiesta Davide): anche questi a PILLOLA, come i bottoni di pagina
-  const stileBtn: React.CSSProperties = { border: 'none', borderRadius: 999, padding: compatta ? '5px 0' : '7px 14px', fontSize: compatta ? 11 : 11.5, fontWeight: 600, cursor: 'pointer' }
+  const stileBtn: React.CSSProperties = { border: 'none', borderRadius: 999, padding: compatta ? '5px 0' : '7px 14px', fontSize: compatta ? 12 : 12.5, fontWeight: 600, cursor: 'pointer' }
   return (
     <div style={{ position: 'absolute', inset: 0, background: 'rgba(15,23,42,0.74)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: compatta ? 5 : 9, padding: 6, zIndex: 2 }}>
-      <span style={{ color: '#fff', fontSize: compatta ? 10.5 : 12.5, fontWeight: 600, textAlign: 'center', lineHeight: 1.3 }}>Eliminare {cosa}?</span>
+      <span style={{ color: '#fff', fontSize: compatta ? 12 : 13.5, fontWeight: 600, textAlign: 'center', lineHeight: 1.3 }}>Eliminare {cosa}?</span>
       <div style={{ display: 'flex', flexDirection: compatta ? 'column' : 'row', gap: 5, width: compatta ? '82%' : 'auto' }}>
         <button onClick={onAnnulla} disabled={inCorso} style={{ ...stileBtn, background: 'rgba(255,255,255,0.22)', color: '#fff' }}>Annulla</button>
         <button
@@ -1060,10 +1060,10 @@ function AvvisoInRiga({ avviso, onChiudi }: { avviso: Avviso; onChiudi: () => vo
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: rosso ? '#A94444' : '#1E4E8C' }}>{avviso.titolo}</span>
-        <span style={{ display: 'block', fontSize: 12.5, color: rosso ? '#7C2D2D' : '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>
+        <span style={{ display: 'block', fontSize: 13.5, color: rosso ? '#7C2D2D' : '#1E4E8C', marginTop: 2, lineHeight: 1.45 }}>
           {avviso.testo}
           {avviso.riprova && (
-            <button onClick={() => { onChiudi(); avviso.riprova?.() }} style={{ background: 'none', border: 'none', padding: 0, marginLeft: 6, color: '#A94444', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer', fontSize: 12.5 }}>Riprova</button>
+            <button onClick={() => { onChiudi(); avviso.riprova?.() }} style={{ background: 'none', border: 'none', padding: 0, marginLeft: 6, color: '#A94444', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer', fontSize: 13.5 }}>Riprova</button>
           )}
         </span>
       </span>
@@ -1082,12 +1082,12 @@ function ConfermaInRiga({ cosa, onAnnulla, onConferma }: {
   const [inCorso, setInCorso] = useState(false)
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, background: '#FEF6F6', border: '1px solid #F3C8C8', borderRadius: 10, padding: '8px 11px' }}>
-      <span style={{ flex: 1, minWidth: 0, fontSize: 12, fontWeight: 600, color: '#9B1C1C' }}>Eliminare {cosa}?</span>
-      <button onClick={onAnnulla} disabled={inCorso} style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 999, padding: '6px 12px', fontSize: 11.5, fontWeight: 600, color: '#374151', cursor: 'pointer', flexShrink: 0 }}>Annulla</button>
+      <span style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: '#9B1C1C' }}>Eliminare {cosa}?</span>
+      <button onClick={onAnnulla} disabled={inCorso} style={{ background: '#fff', border: '1px solid #E5E7EB', borderRadius: 999, padding: '6px 12px', fontSize: 12.5, fontWeight: 600, color: '#374151', cursor: 'pointer', flexShrink: 0 }}>Annulla</button>
       <button
         onClick={async () => { setInCorso(true); try { await onConferma() } finally { setInCorso(false) } }}
         disabled={inCorso}
-        style={{ background: '#DC2626', border: 'none', borderRadius: 999, padding: '6px 12px', fontSize: 11.5, fontWeight: 600, color: '#fff', cursor: 'pointer', flexShrink: 0, opacity: inCorso ? 0.75 : 1 }}
+        style={{ background: '#DC2626', border: 'none', borderRadius: 999, padding: '6px 12px', fontSize: 12.5, fontWeight: 600, color: '#fff', cursor: 'pointer', flexShrink: 0, opacity: inCorso ? 0.75 : 1 }}
       >{inCorso ? 'Elimino…' : 'Elimina'}</button>
     </div>
   )
@@ -1170,7 +1170,7 @@ function BollinoAzione({ etichetta, bg, colore, onClick, children }: {
       <span style={{ width: 38, height: 38, borderRadius: '50%', background: bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         {children}
       </span>
-      <span style={{ fontSize: 10.5, fontWeight: 600, color: colore, lineHeight: 1 }}>{etichetta}</span>
+      <span style={{ fontSize: 12, fontWeight: 600, color: colore, lineHeight: 1 }}>{etichetta}</span>
     </button>
   )
 }
@@ -1296,7 +1296,7 @@ function DocCard(props: {
       <div key={idx} style={{ position: 'relative', width: size, height: size, borderRadius: 10, overflow: 'hidden', border: selezionata ? '2px solid #DC2626' : '1px solid #E5E7EB' }}>
         <button onClick={() => props.onApri(url, doc.nome)} style={{ width: '100%', height: '100%', background: '#fff', display: 'block', padding: 0, border: 'none', cursor: 'pointer' }}>
           {isPdfUrl(f.nome) || isPdfUrl(f.url) ? (
-            <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 9, fontWeight: 600, color: '#c0392b' }}>PDF</div>
+            <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: '#c0392b' }}>PDF</div>
           ) : (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1356,13 +1356,13 @@ function DocCard(props: {
             : { position: 'relative', border: '1.5px solid #C7D6EC', borderRadius: 11, overflow: 'hidden', background: '#f3f5f8', aspectRatio: '4 / 3' }}>
             <button onClick={() => props.onApri(url, doc.nome)} aria-label={`Guarda il ${lato}`} style={{ display: 'block', width: '100%', height: '100%', padding: 0, border: 'none', background: 'none', cursor: 'pointer' }}>
               {pdf ? (
-                <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 600, color: '#c0392b' }}>PDF</div>
+                <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: '#c0392b' }}>PDF</div>
               ) : (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               )}
             </button>
-            {!pc && <span style={{ position: 'absolute', top: 6, left: 6, fontSize: 9.5, fontWeight: 600, letterSpacing: 0.5, color: colTile, background: 'rgba(255,255,255,0.92)', borderRadius: 20, padding: '2px 8px', textTransform: 'uppercase', pointerEvents: 'none' }}>{lato}</span>}
+            {!pc && <span style={{ position: 'absolute', top: 6, left: 6, fontSize: 11.5, fontWeight: 600, letterSpacing: 0.5, color: colTile, background: 'rgba(255,255,255,0.92)', borderRadius: 20, padding: '2px 8px', textTransform: 'uppercase', pointerEvents: 'none' }}>{lato}</span>}
             {props.eliminabile && <XElimina onClick={() => setConfermaIdx(idx)} />}
             {confermaIdx === idx && (
               <ConfermaSullaFoto
@@ -1388,17 +1388,17 @@ function DocCard(props: {
         <div className="doc-casella" style={pc
           ? { minHeight: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '16px' }
           : { borderRadius: 11, aspectRatio: '4 / 3', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-          {!pc && <div style={{ fontSize: 11, fontWeight: 600, color: colTile, letterSpacing: 0.5, textTransform: 'uppercase' }}>{lato}</div>}
+          {!pc && <div style={{ fontSize: 12, fontWeight: 600, color: colTile, letterSpacing: 0.5, textTransform: 'uppercase' }}>{lato}</div>}
           {props.eliminabile && (pc ? (
             inCarico ? (
               <>
                 <div className="w-7 h-7 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-                <span style={{ fontSize: 13, fontWeight: 600, color: '#1D4ED8' }}>Carico il {lato}…</span>
+                <span style={{ fontSize: 13.5, fontWeight: 600, color: '#1D4ED8' }}>Carico il {lato}…</span>
               </>
             ) : attesa ? (
               <>
                 {tondo('#E5E9F0')}
-                <span style={{ fontSize: 12.5, color: '#6B7280' }}>Dopo il fronte</span>
+                <span style={{ fontSize: 13.5, color: '#6B7280' }}>Dopo il fronte</span>
               </>
             ) : trascinaQui ? (
               <>
@@ -1408,8 +1408,8 @@ function DocCard(props: {
             ) : (
               <>
                 {tondo('#DBEAFE')}
-                <button onClick={() => camRef.current?.click()} aria-label={`Carica il ${lato}`} className="active:scale-[0.98]" style={{ background: 'linear-gradient(90deg,#1d4ed8,#2563eb)', color: '#fff', border: 'none', borderRadius: 999, padding: '10px 18px', fontSize: 13, fontWeight: 600, boxShadow: '0 6px 18px rgba(37,99,235,0.3)', cursor: 'pointer' }}>Scegli dal dispositivo</button>
-                <span style={{ fontSize: 12, color: '#6B7280' }}>oppure trascina qui l&apos;immagine</span>
+                <button onClick={() => camRef.current?.click()} aria-label={`Carica il ${lato}`} className="active:scale-[0.98]" style={{ background: 'linear-gradient(90deg,#1d4ed8,#2563eb)', color: '#fff', border: 'none', borderRadius: 999, padding: '10px 18px', fontSize: 13.5, fontWeight: 600, boxShadow: '0 6px 18px rgba(37,99,235,0.3)', cursor: 'pointer' }}>Scegli dal dispositivo</button>
+                <span style={{ fontSize: 13, color: '#6B7280' }}>oppure trascina qui l&apos;immagine</span>
               </>
             )
           ) : (
@@ -1418,7 +1418,7 @@ function DocCard(props: {
               <button onClick={() => camRef.current?.click()} aria-label={`Scatta il ${lato}`} className="active:scale-[0.96]" style={{ width: 42, height: 42, borderRadius: '50%', background: '#2563eb', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.25)', transition: 'transform 0.1s' }}>
                 <IcoCamera size={18} color="#fff" />
               </button>
-              <div style={{ fontSize: 10.5, fontWeight: 600, color: '#2563eb' }}>Scatta</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#2563eb' }}>Scatta</div>
             </>
           ))}
         </div>
@@ -1445,10 +1445,10 @@ function DocCard(props: {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 600, fontSize: 14.5, color: '#111827', lineHeight: 1.3 }}>{nomeRitiro(doc)}</span>
             {rifiutato && (
-              <span style={{ flexShrink: 0, fontSize: 10.5, fontWeight: 600, color: '#C0392B', background: '#FBDADA', padding: '2px 9px', borderRadius: 20 }}>Da rifare</span>
+              <span style={{ flexShrink: 0, fontSize: 12, fontWeight: 600, color: '#C0392B', background: '#FBDADA', padding: '2px 9px', borderRadius: 20 }}>Da rifare</span>
             )}
           </div>
-          {subtitle ? <div style={{ fontSize: 12, color: subColor, marginTop: 2, lineHeight: 1.4 }}>{subtitle}</div> : null}
+          {subtitle ? <div style={{ fontSize: 13, color: subColor, marginTop: 2, lineHeight: 1.4 }}>{subtitle}</div> : null}
         </div>
 
         {props.caricamento ? (
@@ -1469,18 +1469,18 @@ function DocCard(props: {
           si scarica SOLO dal box verde qui sotto (niente doppio bottone) */}
       {props.guidaAttestazione && (
         <div style={{ marginTop: 12, background: '#F0F7FF', border: '1px solid #CFE3F8', borderRadius: 11, padding: '11px 12px' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 0.5, color: '#1E4E8C', textTransform: 'uppercase', marginBottom: 8 }}>Come si ottiene</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.5, color: '#1E4E8C', textTransform: 'uppercase', marginBottom: 8 }}>Come si ottiene</div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 7 }}>
-            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>1</span>
-            <span style={{ flex: 1, fontSize: 12, color: '#1E4E8C', lineHeight: 1.45 }}>Scarica e firma l&apos;<b>Autodichiarazione veicolo fuori uso</b>: la trovi qui sotto, nel <b>box verde &quot;Documenti originali da portare al ritiro&quot;</b></span>
+            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 11.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>1</span>
+            <span style={{ flex: 1, fontSize: 13, color: '#1E4E8C', lineHeight: 1.45 }}>Scarica e firma l&apos;<b>Autodichiarazione veicolo fuori uso</b>: la trovi qui sotto, nel <b>box verde &quot;Documenti originali da portare al ritiro&quot;</b></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 7 }}>
-            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>2</span>
-            <span style={{ flex: 1, fontSize: 12, color: '#1E4E8C', lineHeight: 1.45 }}>Portala al tuo <b>Comune, alla Polizia locale o all&apos;ente competente</b>: devono rilasciarti la <b>Dichiarazione Inutilizzabilità Ente Pubblico</b></span>
+            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 11.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>2</span>
+            <span style={{ flex: 1, fontSize: 13, color: '#1E4E8C', lineHeight: 1.45 }}>Portala al tuo <b>Comune, alla Polizia locale o all&apos;ente competente</b>: devono rilasciarti la <b>Dichiarazione Inutilizzabilità Ente Pubblico</b></span>
           </div>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 10, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>3</span>
-            <span style={{ flex: 1, fontSize: 12, color: '#1E4E8C', lineHeight: 1.45 }}><b>Fotografa qui la dichiarazione che ti hanno rilasciato</b> e inviacela: l&apos;<b>originale</b> va consegnato al ritiro</span>
+            <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#DBEAFE', color: '#1E4E8C', fontSize: 11.5, fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>3</span>
+            <span style={{ flex: 1, fontSize: 13, color: '#1E4E8C', lineHeight: 1.45 }}><b>Fotografa qui la dichiarazione che ti hanno rilasciato</b> e inviacela: l&apos;<b>originale</b> va consegnato al ritiro</span>
           </div>
         </div>
       )}
@@ -1502,7 +1502,7 @@ function DocCard(props: {
             {files.map((f, idx) => (
               <div key={idx} style={{ width: 56 }}>
                 {renderMini(f, idx)}
-                <div style={{ fontSize: 9, color: '#9AA7B5', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.nome || 'File'}</div>
+                <div style={{ fontSize: 11, color: '#9AA7B5', marginTop: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{f.nome || 'File'}</div>
               </div>
             ))}
           </div>
@@ -1519,7 +1519,7 @@ function DocCard(props: {
               posto del rettangolone tratteggiato */}
           {props.eliminabile && (
             <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 2px' }}>
-              <button onClick={() => inputAllega.current?.click()} className="active:scale-[0.98]" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1.5px solid #BFDBFE', borderRadius: 999, background: '#fff', color: '#2563eb', fontSize: 12.5, fontWeight: 700, padding: '8px 18px', cursor: 'pointer', transition: 'transform 0.1s' }}>
+              <button onClick={() => inputAllega.current?.click()} className="active:scale-[0.98]" style={{ display: 'inline-flex', alignItems: 'center', gap: 7, border: '1.5px solid #BFDBFE', borderRadius: 999, background: '#fff', color: '#2563eb', fontSize: 13.5, fontWeight: 700, padding: '8px 18px', cursor: 'pointer', transition: 'transform 0.1s' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
                 {files.length === 0 ? 'Allega file' : 'Allega un altro file'}
               </button>
@@ -1537,7 +1537,7 @@ function DocCard(props: {
             {props.eliminabile && (
               <button onClick={() => inputCamLibero.current?.click()} aria-label="Aggiungi un'altra foto" style={{ width: 56, height: 56, borderRadius: 10, border: '1.5px dashed #B5C6E0', background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, color: '#2563eb', cursor: 'pointer' }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-                <span style={{ fontSize: 9, fontWeight: 600 }}>Aggiungi</span>
+                <span style={{ fontSize: 11, fontWeight: 600 }}>Aggiungi</span>
               </button>
             )}
           </div>
@@ -1555,7 +1555,7 @@ function DocCard(props: {
 
       {/* SUGGERIMENTO: solo quando manca qualcosa (rosso spento se rifiutato) */}
       {props.eliminabile && hint && (
-        <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: 11.5, fontWeight: 600, color: rifiutatoVuoto ? '#B03A2E' : completo ? '#1D9E75' : '#9AA7B5' }}>
+        <p style={{ margin: '10px 0 0', textAlign: 'center', fontSize: 12.5, fontWeight: 600, color: rifiutatoVuoto ? '#B03A2E' : completo ? '#1D9E75' : '#9AA7B5' }}>
           {hint}
         </p>
       )}
@@ -1563,7 +1563,7 @@ function DocCard(props: {
       {/* POSTICINO ALLEGATI: per chi ha scansioni o PDF invece delle foto */}
       {props.eliminabile && modoSlot && files.length === 0 && (
         <div style={{ textAlign: 'center', marginTop: 10, paddingTop: 10, borderTop: '1px solid #EEF1F5' }}>
-          <button onClick={() => setModoFile(true)} style={{ background: 'none', border: 'none', fontSize: 12, color: '#6B7280', cursor: 'pointer' }}>
+          <button onClick={() => setModoFile(true)} style={{ background: 'none', border: 'none', fontSize: 13, color: '#6B7280', cursor: 'pointer' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }}><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
             Hai una scansione o un PDF{pc ? ' con fronte e retro insieme' : ''}? <span style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}>Allega il file</span>
           </button>
@@ -1571,14 +1571,14 @@ function DocCard(props: {
       )}
       {props.eliminabile && inModoFile && files.length === 0 && (
         <div style={{ textAlign: 'center', marginTop: 10, paddingTop: 10, borderTop: '1px solid #EEF1F5' }}>
-          <button onClick={() => setModoFile(false)} style={{ background: 'none', border: 'none', fontSize: 12, color: '#8a98a8', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer' }}>
+          <button onClick={() => setModoFile(false)} style={{ background: 'none', border: 'none', fontSize: 13, color: '#8a98a8', fontWeight: 600, textDecoration: 'underline', cursor: 'pointer' }}>
             Preferisco scattare le foto
           </button>
         </div>
       )}
       {props.eliminabile && !frDoc && (
         <div style={{ textAlign: 'center', marginTop: 10, paddingTop: 10, borderTop: '1px solid #EEF1F5' }}>
-          <button onClick={() => inputAllega.current?.click()} style={{ background: 'none', border: 'none', fontSize: 12, color: '#6B7280', cursor: 'pointer' }}>
+          <button onClick={() => inputAllega.current?.click()} style={{ background: 'none', border: 'none', fontSize: 13, color: '#6B7280', cursor: 'pointer' }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ display: 'inline', verticalAlign: '-2px', marginRight: 4 }}><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
             Hai una scansione o un PDF? <span style={{ color: '#2563eb', fontWeight: 600, textDecoration: 'underline' }}>Allega file</span>
           </button>
@@ -1602,7 +1602,7 @@ function DocCard(props: {
 
 function PillolaStato({ approvato }: { approvato: boolean }) {
   return (
-    <span style={{ display: 'inline-block', fontSize: 10, fontWeight: 600, color: approvato ? '#1F7A43' : '#1E4E8C', background: approvato ? '#DCF3E4' : '#E0EDFB', borderRadius: 20, padding: '2px 9px' }}>
+    <span style={{ display: 'inline-block', fontSize: 11.5, fontWeight: 600, color: approvato ? '#1F7A43' : '#1E4E8C', background: approvato ? '#DCF3E4' : '#E0EDFB', borderRadius: 20, padding: '2px 9px' }}>
       {approvato ? 'Approvato' : 'In verifica'}
     </span>
   )
@@ -1612,7 +1612,7 @@ function PillolaStato({ approvato }: { approvato: boolean }) {
 // carro attrezzi): pillola neutra "Inviate", mai stati di approvazione (22/07)
 function PillolaInviate() {
   return (
-    <span style={{ display: 'inline-block', fontSize: 10, fontWeight: 600, color: '#1F7A43', background: '#DCF3E4', borderRadius: 20, padding: '2px 9px' }}>
+    <span style={{ display: 'inline-block', fontSize: 11.5, fontWeight: 600, color: '#1F7A43', background: '#DCF3E4', borderRadius: 20, padding: '2px 9px' }}>
       Inviate
     </span>
   )
@@ -1703,11 +1703,11 @@ function PannelloInviati(props: {
               <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#111827', lineHeight: 1.25 }}>
                 {docs.length === 1 ? 'Documento inviato' : 'Documenti inviati'}
               </span>
-              <span style={{ display: 'block', fontSize: 11, color: '#6B7280', marginTop: 1 }}>
+              <span style={{ display: 'block', fontSize: 12, color: '#6B7280', marginTop: 1 }}>
                 {inVerifica ? 'In verifica da NoiDemoliamo' : docs.length === 1 ? 'Approvato' : 'Tutti approvati'}
               </span>
             </span>
-            <span style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '2px 10px', flexShrink: 0 }}>{docs.length}</span>
+            <span style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 13, fontWeight: 700, borderRadius: 999, padding: '2px 10px', flexShrink: 0 }}>{docs.length}</span>
             <span style={{ transform: props.aperta ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}><IcoChevronDown size={16} color="#9AA7B5" /></span>
           </button>
 
@@ -1731,7 +1731,7 @@ function PannelloInviati(props: {
             <span style={{ width: 26, height: 26, borderRadius: '50%', background: '#EFF3F9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#374151" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
             </span>
-            <span style={{ fontSize: 12, fontWeight: 600, color: '#374151' }}>Torna ai documenti inviati</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#374151' }}>Torna ai documenti inviati</span>
           </button>
 
           {docGirato && (() => {
@@ -1752,7 +1752,7 @@ function PannelloInviati(props: {
                         <div style={{ position: 'relative', aspectRatio: '4 / 3', borderRadius: 12, overflow: 'hidden', border: '1px solid #E5E7EB', background: '#f3f5f8' }}>
                           <button onClick={() => props.onApri(url, nomeRitiro(docGirato))} style={{ display: 'block', width: '100%', height: '100%', padding: 0, border: 'none', background: 'none', cursor: 'pointer' }}>
                             {pdf ? (
-                              <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 600, color: '#c0392b' }}>PDF</div>
+                              <div style={{ width: '100%', height: '100%', background: '#fbeaea', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13.5, fontWeight: 600, color: '#c0392b' }}>PDF</div>
                             ) : (
                               /* eslint-disable-next-line @next/next/no-img-element */
                               <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
@@ -1768,7 +1768,7 @@ function PannelloInviati(props: {
                           )}
                         </div>
                         {f.lato && (
-                          <div style={{ fontSize: 10.5, fontWeight: 600, color: '#6B7280', textAlign: 'center', marginTop: 3, textTransform: 'capitalize' }}>{f.lato}</div>
+                          <div style={{ fontSize: 12, fontWeight: 600, color: '#6B7280', textAlign: 'center', marginTop: 3, textTransform: 'capitalize' }}>{f.lato}</div>
                         )}
                       </div>
                     )
@@ -1777,7 +1777,7 @@ function PannelloInviati(props: {
                 {/* 28/07 sera: via la spiegazione "toccalo/✕" (superflua) —
                     resta solo la conferma per il documento approvato */}
                 {approvato && (
-                  <p style={{ fontSize: 11, color: '#9AA7B5', margin: '10px 0 0', lineHeight: 1.4 }}>
+                  <p style={{ fontSize: 12, color: '#9AA7B5', margin: '10px 0 0', lineHeight: 1.4 }}>
                     Documento approvato: non serve fare altro.
                   </p>
                 )}
@@ -1811,11 +1811,11 @@ function PannelloInviati(props: {
                 {props.eliminabile && (
                   <button onClick={() => inputFoto.current?.click()} style={{ width: 'calc(50% - 5px)', aspectRatio: '4 / 3', borderRadius: 12, border: '1.5px dashed #B5C4D6', background: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 4, color: '#2563eb', cursor: 'pointer' }}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
-                    <span style={{ fontSize: 11, fontWeight: 600 }}>Aggiungi</span>
+                    <span style={{ fontSize: 12, fontWeight: 600 }}>Aggiungi</span>
                   </button>
                 )}
               </div>
-              <p style={{ fontSize: 11, color: '#9AA7B5', margin: '10px 0 0', lineHeight: 1.4 }}>Tocca una foto per vederla a schermo intero.</p>
+              <p style={{ fontSize: 12, color: '#9AA7B5', margin: '10px 0 0', lineHeight: 1.4 }}>Tocca una foto per vederla a schermo intero.</p>
             </div>
           )}
         </div>
@@ -1882,14 +1882,14 @@ function CardFotoVeicolo({ foto, eliminabile, onUpload, onApri, onElimina, onFin
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 600, fontSize: 14.5, color: '#111827' }}>Foto del veicolo</div>
-          <div style={{ fontSize: 12, color: '#6B7280', marginTop: 1 }}>Falle direttamente davanti al veicolo</div>
+          <div style={{ fontSize: 13, color: '#6B7280', marginTop: 1 }}>Falle direttamente davanti al veicolo</div>
         </div>
       </div>
 
       {/* PERCHÉ servono: il carro attrezzi giusto, niente viaggi a vuoto */}
       <div style={{ display: 'flex', gap: 9, marginTop: 12, background: '#F0F7FF', border: '1px solid #CFE3F8', borderRadius: 11, padding: '10px 12px' }}>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E4E8C" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-        <span style={{ fontSize: 12, color: '#1E4E8C', lineHeight: 1.5 }}>Dalle foto capiamo <b>che tipo di carro attrezzi mandare</b>: così il ritiro riesce al primo colpo, senza viaggi a vuoto.</span>
+        <span style={{ fontSize: 13, color: '#1E4E8C', lineHeight: 1.5 }}>Dalle foto capiamo <b>che tipo di carro attrezzi mandare</b>: così il ritiro riesce al primo colpo, senza viaggi a vuoto.</span>
       </div>
 
       {/* GRIGLIA: foto caricate + casella tratteggiata "Scatta" (stesso
@@ -1911,14 +1911,14 @@ function CardFotoVeicolo({ foto, eliminabile, onUpload, onApri, onElimina, onFin
           caricando ? (
             <div style={{ aspectRatio: '1', border: '1.5px dashed #B5C6E0', borderRadius: 11, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
               <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />
-              <span style={{ fontSize: 10.5, fontWeight: 600, color: '#2563eb' }}>Carico…</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#2563eb' }}>Carico…</span>
             </div>
           ) : (
             <button onClick={() => inputCamera.current?.click()} className="active:scale-[0.97]" style={{ aspectRatio: '1', border: '1.5px dashed #B5C6E0', borderRadius: 11, background: '#fff', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 5, cursor: 'pointer', transition: 'transform 0.1s' }}>
               <span style={{ width: 34, height: 34, borderRadius: '50%', background: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 3px 9px rgba(37,99,235,0.25)' }}>
                 <IcoCamera size={15} color="#fff" />
               </span>
-              <span style={{ fontSize: 10.5, fontWeight: 600, color: '#2563eb' }}>Scatta</span>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#2563eb' }}>Scatta</span>
             </button>
           )
         )}
@@ -1926,9 +1926,9 @@ function CardFotoVeicolo({ foto, eliminabile, onUpload, onApri, onElimina, onFin
 
       {/* Alternativa discreta: foto già sul telefono (come "Allega file") */}
       {eliminabile && (
-        <p style={{ textAlign: 'center', fontSize: 12, color: '#6B7280', margin: '12px 0 0', paddingTop: 11, borderTop: '1px solid #F1F4F8' }}>
+        <p style={{ textAlign: 'center', fontSize: 13, color: '#6B7280', margin: '12px 0 0', paddingTop: 11, borderTop: '1px solid #F1F4F8' }}>
           Hai le foto sul telefono?{' '}
-          <button onClick={() => inputGalleria.current?.click()} style={{ background: 'none', border: 'none', padding: 0, color: '#2563eb', fontWeight: 600, fontSize: 12, textDecoration: 'underline', cursor: 'pointer' }}>
+          <button onClick={() => inputGalleria.current?.click()} style={{ background: 'none', border: 'none', padding: 0, color: '#2563eb', fontWeight: 600, fontSize: 13, textDecoration: 'underline', cursor: 'pointer' }}>
             Scegli dalla galleria
           </button>
         </p>

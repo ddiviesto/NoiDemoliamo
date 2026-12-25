@@ -106,7 +106,7 @@ type SezioneTendina = 'cliente' | 'casistiche' | 'veicolo' | 'ritiro'
 
 // Campo "slim" della modifica sul posto: stessa taglia del valore in
 // lettura, solo il FILO BLU sotto (pattern delle impostazioni cliente)
-const CAMPO_TENDINA = 'w-full h-[22px] bg-transparent border-0 border-b-2 border-blue-300 focus:border-blue-600 rounded-none outline-none text-[11.5px] text-right text-gray-900 px-0.5 transition-colors placeholder:text-gray-400'
+const CAMPO_TENDINA = 'w-full h-[22px] bg-transparent border-0 border-b-2 border-blue-300 focus:border-blue-600 rounded-none outline-none text-[12.5px] text-right text-gray-900 px-0.5 transition-colors placeholder:text-gray-400'
 
 // Un'unica lista di campi per il caricamento e le ricariche (stessa forma)
 const CAMPI_LISTA = 'id, targa, tipo_mezzo, marca, modello, casistica, nome_richiedente, telefono, comune_ritiro, provincia_ritiro, libretto, certificato_proprieta, demolitore_id, stato, creato_il, aggiornato_il, in_attesa, attesa_motivo, scadenza_proposta_ritiro, user_id, codice_fiscale, anno, km, tipo_cambio, alimentazione, incidentato, marciante, va_in_moto, parti_mancanti, fermo_amministrativo, targhe_presenti, indirizzo_ritiro, cap_ritiro, spazio_carro_attrezzi, note_veicolo, spazio_carro_attrezzi_note, delegato_nome, delegato_telefono, fee_concordata, data_assegnazione, data_ritiro_prevista, data_ritiro_effettuato, motivo_annullamento'
@@ -728,7 +728,7 @@ export default function AdminDashboard() {
               uguali in una riga; "Allerta 8 ore" sta dentro Assegnata, "Attesa
               Certificati" e "Attesa PRA" dentro Ritirata. Componente condiviso
               con l'area demolitore (app/components/TessereFlusso.tsx). */}
-          <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso pratiche</div>
+          <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso pratiche</div>
           <TessereFlusso colonne={9} filtroAttivo={filtro !== 'tutte'}>
             {/* "Da contattare" e "In attesa" non sono fasi (anomalie e pause): niente freccia */}
             <TesseraFase nome="Da contattare" valore={conta('contattare')} rossa attivo={filtro === 'contattare'} onClick={() => cambiaFiltro(filtro === 'contattare' ? 'tutte' : 'contattare')}
@@ -811,7 +811,7 @@ export default function AdminDashboard() {
                       {/* ⭐ 07/08 (richiesta Davide): il titolo resta NERO anche
                           da aperta, come il nome del cliente — il blu stonava */}
                       <div className="text-[15px] font-bold truncate" style={{ color: '#111827' }}>{p.targa || 'Targa mancante'}{p.marca && ` · ${p.marca} ${p.modello || ''}`}{p.anno ? ` · ${p.anno}` : ''}{p.km != null && p.km !== '' ? ` · ${Number(p.km).toLocaleString('it-IT')} km` : ''}</div>
-                      <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
+                      <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
                         {p.comune_ritiro ? `${p.comune_ritiro}${p.provincia_ritiro ? ` (${p.provincia_ritiro})` : ''}` : (p.tipo_mezzo || '—')}
                       </div>
                     </div>
@@ -821,7 +821,7 @@ export default function AdminDashboard() {
                         DELEGATO alla consegna */}
                     <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
                       <div className="text-[13.5px] font-semibold text-gray-900 truncate">{p.nome_richiedente || '—'}</div>
-                      <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
+                      <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
                         {p.casistica ? (NOMI_CASISTICHE[p.casistica] || p.casistica) : (p.tipo_mezzo || '—')}
                         {p.delegato_nome && <> · delega a <b style={{ color: '#374151', fontWeight: 600 }}>{p.delegato_nome}</b></>}
                       </div>
@@ -846,7 +846,7 @@ export default function AdminDashboard() {
                         const rossa = pillBg === '#F3D9D9' || pillBg === '#FBDADA'
                         const evidenzia = (aperta || hoverId === p.id) && !rossa
                         return (
-                          <span className="inline-block text-[11.5px] font-bold rounded-full transition-colors" style={{ background: evidenzia ? '#fff' : pillBg, color: pillText, border: `1px solid ${evidenzia ? `${pillText}55` : 'transparent'}`, padding: '3px 11px' }}>
+                          <span className="inline-block text-[12.5px] font-bold rounded-full transition-colors" style={{ background: evidenzia ? '#fff' : pillBg, color: pillText, border: `1px solid ${evidenzia ? `${pillText}55` : 'transparent'}`, padding: '3px 11px' }}>
                             {(p.in_attesa && !chiusa) ? 'In attesa' : contatta ? 'Da contattare' : m.label}
                           </span>
                         )
@@ -854,14 +854,14 @@ export default function AdminDashboard() {
                       {/* Il PERCHÉ dell'attesa, sempre sott'occhio in lista —
                           ⭐ 27/07 sera: allineato al TESTO della pillola */}
                       {p.in_attesa && !chiusa && p.attesa_motivo && (
-                        <div className="text-[11px] mt-1 truncate" style={{ color: '#5B6779', paddingLeft: 12 }} title={p.attesa_motivo}>
+                        <div className="text-[12px] mt-1 truncate" style={{ color: '#5B6779', paddingLeft: 12 }} title={p.attesa_motivo}>
                           {p.attesa_motivo}
                         </div>
                       )}
                       {/* ⭐ 27/07 sera: anche il PERCHÉ dell'annullo si legge in
                           riga, senza aprire la cronologia */}
                       {p.stato === 'annullata' && p.motivo_annullamento && (
-                        <div className="text-[11px] mt-1 truncate" style={{ color: '#5B6779', paddingLeft: 12 }} title={p.motivo_annullamento}>
+                        <div className="text-[12px] mt-1 truncate" style={{ color: '#5B6779', paddingLeft: 12 }} title={p.motivo_annullamento}>
                           {p.motivo_annullamento}
                         </div>
                       )}
@@ -869,7 +869,7 @@ export default function AdminDashboard() {
                           (a 13px sembrava una campanella) — solo il nome */}
                       {p.demolitore_id && demolitori[p.demolitore_id] && (
                         <div style={{ marginTop: 5 }}>
-                          <span className="text-[12.5px] font-semibold truncate" style={{ color: '#374151', display: 'block' }}>{demolitori[p.demolitore_id]}</span>
+                          <span className="text-[13.5px] font-semibold truncate" style={{ color: '#374151', display: 'block' }}>{demolitori[p.demolitore_id]}</span>
                         </div>
                       )}
                     </div>
@@ -883,21 +883,21 @@ export default function AdminDashboard() {
                       <>
                         {p.data_ritiro_prevista && (
                           <div style={{ flexShrink: 0, textAlign: 'center', background: '#E8ECF3', borderRadius: 10, padding: '6px 11px', minWidth: 96 }}>
-                            <div className="text-[13px] font-extrabold" style={{ color: '#5B6779' }}>{fmtDataBox(p.data_ritiro_prevista)}</div>
-                            <div className="text-[8px] font-bold uppercase" style={{ color: '#5B6779', letterSpacing: 0.4 }}>Ritiro Programmato</div>
+                            <div className="text-[13.5px] font-extrabold" style={{ color: '#5B6779' }}>{fmtDataBox(p.data_ritiro_prevista)}</div>
+                            <div className="text-[11px] font-bold uppercase" style={{ color: '#5B6779', letterSpacing: 0.4 }}>Ritiro Programmato</div>
                           </div>
                         )}
                         {p.data_ritiro_effettuato && (
                           <div style={{ flexShrink: 0, textAlign: 'center', background: '#EFF6FF', borderRadius: 10, padding: '6px 11px', minWidth: 96 }}>
-                            <div className="text-[13px] font-extrabold" style={{ color: '#1D4ED8' }}>{fmtDataBox(p.data_ritiro_effettuato)}</div>
-                            <div className="text-[8px] font-bold uppercase" style={{ color: '#1D4ED8', letterSpacing: 0.4 }}>Ritiro Effettivo</div>
+                            <div className="text-[13.5px] font-extrabold" style={{ color: '#1D4ED8' }}>{fmtDataBox(p.data_ritiro_effettuato)}</div>
+                            <div className="text-[11px] font-bold uppercase" style={{ color: '#1D4ED8', letterSpacing: 0.4 }}>Ritiro Effettivo</div>
                           </div>
                         )}
                       </>
                     ) : !chiusa ? (
                       <div style={{ flexShrink: 0, textAlign: 'center', background: rosso ? '#FCEBEB' : '#F3F5F9', borderRadius: 10, padding: '6px 12px', minWidth: 74 }}>
                         <div className="text-[14px] font-bold" style={{ color: rosso ? '#A32D2D' : '#374151' }}>{formatAttesa(min)}</div>
-                        <div className="text-[10px] font-semibold uppercase" style={{ color: rosso ? '#A32D2D' : '#6B7280' }}>{azioneRichiesta ? 'in attesa' : 'in corso'}</div>
+                        <div className="text-[11.5px] font-semibold uppercase" style={{ color: rosso ? '#A32D2D' : '#6B7280' }}>{azioneRichiesta ? 'in attesa' : 'in corso'}</div>
                       </div>
                     ) : (
                       <div style={{ flexShrink: 0, minWidth: 74 }} />
@@ -925,17 +925,17 @@ export default function AdminDashboard() {
                         <button
                           onClick={() => { setMenuStato(null); setNuvolaImporto(false); setNuvolaElimina(false); if (selAssegnaAperta) setAssegnaChiudi(x => x + 1); setDocTrigger(prev => ({ ...prev, [p.id]: (prev[p.id] ?? 0) + 1 })) }}
                           className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-                          style={{ position: 'relative', background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
+                          style={{ position: 'relative', background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
                         >
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
                           Documenti e Foto
-                          <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 10, padding: '1px 7px' }}>{docStats[p.id] ? `${docStats[p.id].approvati}/${docStats[p.id].totale}` : '…'}</span>
+                          <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 11.5, padding: '1px 7px' }}>{docStats[p.id] ? `${docStats[p.id].approvati}/${docStats[p.id].totale}` : '…'}</span>
                           {(docStats[p.id]?.daVerificare ?? 0) > 0 && <span style={{ position: 'absolute', top: -3, right: -1, width: 10, height: 10, borderRadius: 999, background: '#DC2626', border: '2px solid #EFF6FF' }} />}
                         </button>
                         <button
                           onClick={() => { setMenuStato(null); if (selChatAperta) setChatChiudi(x => x + 1); else setSelChatAperta(true) }}
                           className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-                          style={{ position: 'relative', background: selChatAperta ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
+                          style={{ position: 'relative', background: selChatAperta ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
                         >
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" /></svg>
                           Chat
@@ -945,7 +945,7 @@ export default function AdminDashboard() {
                           <button
                             onClick={() => { setMenuStato(m => (m ? null : 'menu')); setMotivoStato(''); setStatoErr(null) }}
                             className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-                            style={{ background: menuStato ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
+                            style={{ background: menuStato ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
                           >
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
                             Stato pratica
@@ -967,13 +967,13 @@ export default function AdminDashboard() {
                                   const anello = (attiva: boolean): React.CSSProperties => attiva ? { border: '1.5px solid #2563EB', boxShadow: '0 0 0 3px rgba(37,99,235,0.10)' } : { border: '1.5px solid transparent' }
                                   return (
                                     <>
-                                      <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, marginBottom: 8 }}>STATO DELLA PRATICA</div>
+                                      <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, marginBottom: 8 }}>STATO DELLA PRATICA</div>
                                       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                                         <button
                                           onClick={() => azioneStato(p, 'attiva')}
                                           disabled={statoBusy || statoCorrente === 'attiva'}
                                           className="transition-all"
-                                          style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: statoCorrente === 'attiva' ? 'default' : 'pointer', opacity: statoBusy ? 0.5 : 1, ...anello(evidenziata === 'attiva') }}
+                                          style={{ background: '#EFF6FF', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: statoCorrente === 'attiva' ? 'default' : 'pointer', opacity: statoBusy ? 0.5 : 1, ...anello(evidenziata === 'attiva') }}
                                         >
                                           Attiva
                                         </button>
@@ -981,7 +981,7 @@ export default function AdminDashboard() {
                                           onClick={() => { setMenuStato('attesa'); setStatoErr(null) }}
                                           disabled={statoBusy || p.stato === 'annullata' || !!p.in_attesa}
                                           className="transition-all disabled:opacity-45"
-                                          style={{ display: 'flex', alignItems: 'center', gap: 5, background: '#E8ECF3', color: '#5B6779', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: 'pointer', ...anello(evidenziata === 'attesa') }}
+                                          style={{ display: 'flex', alignItems: 'center', gap: 5, background: '#E8ECF3', color: '#5B6779', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: 'pointer', ...anello(evidenziata === 'attesa') }}
                                         >
                                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
                                           In attesa
@@ -990,7 +990,7 @@ export default function AdminDashboard() {
                                           onClick={() => { setMenuStato('annulla'); setStatoErr(null) }}
                                           disabled={statoBusy || p.stato === 'annullata'}
                                           className="transition-all disabled:opacity-45"
-                                          style={{ background: '#F3D9D9', color: '#A94444', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: 'pointer', ...anello(evidenziata === 'annullata') }}
+                                          style={{ background: '#F3D9D9', color: '#A94444', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '4px 12px', cursor: 'pointer', ...anello(evidenziata === 'annullata') }}
                                         >
                                           Annullata
                                         </button>
@@ -1003,17 +1003,17 @@ export default function AdminDashboard() {
                                             placeholder="Motivo (resta nella cronologia)…"
                                             rows={2}
                                             autoFocus
-                                            className="w-full rounded-lg px-2.5 py-2 text-[12px] outline-none resize-none focus:border-blue-300"
+                                            className="w-full rounded-lg px-2.5 py-2 text-[13px] outline-none resize-none focus:border-blue-300"
                                             style={{ border: '1.5px solid #E5E7EB', color: '#111827' }}
                                           />
-                                          {statoErr && <div className="text-[10.5px] text-red-600 mt-1">{statoErr}</div>}
+                                          {statoErr && <div className="text-[12px] text-red-600 mt-1">{statoErr}</div>}
                                           <div className="flex gap-2 items-center justify-end mt-1.5">
-                                            <button onClick={() => { setMenuStato('menu'); setStatoErr(null); setMotivoStato('') }} disabled={statoBusy} className="disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 11, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
-                                            <button onClick={() => azioneStato(p, menuStato as 'attesa' | 'annulla')} disabled={statoBusy} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 11, fontWeight: 700, borderRadius: 8, padding: '5px 13px', cursor: 'pointer' }}>{statoBusy ? 'Salvo…' : 'Conferma'}</button>
+                                            <button onClick={() => { setMenuStato('menu'); setStatoErr(null); setMotivoStato('') }} disabled={statoBusy} className="disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
+                                            <button onClick={() => azioneStato(p, menuStato as 'attesa' | 'annulla')} disabled={statoBusy} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 8, padding: '5px 13px', cursor: 'pointer' }}>{statoBusy ? 'Salvo…' : 'Conferma'}</button>
                                           </div>
                                         </div>
                                       )}
-                                      {menuStato === 'menu' && statoErr && <div className="text-[10.5px] text-red-600 mt-2">{statoErr}</div>}
+                                      {menuStato === 'menu' && statoErr && <div className="text-[12px] text-red-600 mt-2">{statoErr}</div>}
                                     </>
                                   )
                                 })()}
@@ -1027,11 +1027,11 @@ export default function AdminDashboard() {
                           <button
                             onClick={() => { setMenuStato(null); setNuvolaElimina(false); setNuvolaImporto(v => { const nv = !v; if (nv) { setImportoVal(p.fee_concordata != null ? String(p.fee_concordata) : ''); setImportoErr(null) } return nv }) }}
                             className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-                            style={{ background: nuvolaImporto ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
+                            style={{ background: nuvolaImporto ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
                           >
                             {/* ⭐ 12/08 (richiesta Davide): niente simbolo dell'euro */}
                             Trattativa
-                            {p.fee_concordata != null && <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 10, padding: '1px 7px' }}>{p.fee_concordata}€</span>}
+                            {p.fee_concordata != null && <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 11.5, padding: '1px 7px' }}>{p.fee_concordata}€</span>}
                           </button>
                           {nuvolaImporto && (
                             <>
@@ -1041,26 +1041,26 @@ export default function AdminDashboard() {
                                   questa pratica, va in prefattura così), campo con
                                   etichetta, Salva; "Rimuovi" quando è attiva */}
                               <div style={{ position: 'absolute', top: 'calc(100% + 6px)', left: 0, width: 295, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 13, boxShadow: '0 10px 28px rgba(15,23,42,0.18)', padding: '13px 14px', zIndex: 6 }}>
-                                <div className="text-[12px] font-bold" style={{ color: '#0F1B33' }}>Trattativa</div>
-                                <div className="text-[11px] mt-1" style={{ color: '#5B6779', lineHeight: 1.55 }}>
+                                <div className="text-[13px] font-bold" style={{ color: '#0F1B33' }}>Trattativa</div>
+                                <div className="text-[12px] mt-1" style={{ color: '#5B6779', lineHeight: 1.55 }}>
                                   Importo concordato con il demolitore <b>solo per questa pratica</b>: sostituisce la sua tariffa e a fine mese entra così in proforma fattura. Vale anche <b>zero</b>: per questo mezzo non paga nulla.
                                 </div>
                                 <div className="flex items-center gap-2 mt-2.5">
-                                  <label className="text-[11.5px] font-semibold whitespace-nowrap" style={{ color: '#1E293B' }}>Importo concordato</label>
+                                  <label className="text-[12.5px] font-semibold whitespace-nowrap" style={{ color: '#1E293B' }}>Importo concordato</label>
                                   <input
                                     value={importoVal}
                                     onChange={e => { setImportoVal(e.target.value); setImportoErr(null) }}
                                     inputMode="numeric"
                                     placeholder="0"
-                                    className="flex-1 min-w-0 rounded-[9px] px-2.5 py-1.5 text-[12px] text-right outline-none focus:border-blue-300"
+                                    className="flex-1 min-w-0 rounded-[9px] px-2.5 py-1.5 text-[13px] text-right outline-none focus:border-blue-300"
                                     style={{ border: '1.5px solid #E5E7EB', color: '#111827' }}
                                   />
-                                  <span className="text-[12px] font-bold" style={{ color: '#4B5563' }}>€</span>
+                                  <span className="text-[13px] font-bold" style={{ color: '#4B5563' }}>€</span>
                                 </div>
-                                {importoErr && <div className="text-[10.5px] text-red-600 mt-1">{importoErr}</div>}
+                                {importoErr && <div className="text-[12px] text-red-600 mt-1">{importoErr}</div>}
                                 <div className="flex items-center justify-end gap-3 mt-2.5">
                                   {p.fee_concordata != null && (
-                                    <button onClick={() => salvaImporto(p, null)} disabled={importoBusy} className="mr-auto disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#A94444', fontSize: 11, fontWeight: 500, textDecoration: 'underline', cursor: 'pointer' }}>Rimuovi</button>
+                                    <button onClick={() => salvaImporto(p, null)} disabled={importoBusy} className="mr-auto disabled:opacity-50" style={{ background: 'none', border: 'none', color: '#A94444', fontSize: 12, fontWeight: 500, textDecoration: 'underline', cursor: 'pointer' }}>Rimuovi</button>
                                   )}
                                   <button
                                     // ⭐ 12/08 (richiesta Davide): lo ZERO è un importo
@@ -1068,7 +1068,7 @@ export default function AdminDashboard() {
                                     onClick={() => { const n = parseFloat(importoVal.replace(',', '.')); if (isNaN(n) || n < 0) { setImportoErr('Scrivi un importo valido.'); return } salvaImporto(p, n) }}
                                     disabled={importoBusy}
                                     className="transition-colors hover:bg-blue-700 disabled:opacity-50"
-                                    style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 8, padding: '6px 15px', cursor: 'pointer' }}
+                                    style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 8, padding: '6px 15px', cursor: 'pointer' }}
                                   >
                                     {importoBusy ? 'Salvo…' : 'Salva'}
                                   </button>
@@ -1082,7 +1082,7 @@ export default function AdminDashboard() {
                         <button
                           onClick={() => { setMenuStato(null); setNuvolaImporto(false); setNuvolaElimina(false); if (selAssegnaAperta) setAssegnaChiudi(x => x + 1); else setSelAssegnaAperta(true) }}
                           className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-                          style={{ background: selAssegnaAperta ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
+                          style={{ background: selAssegnaAperta ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}
                         >
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14" /><path d="M10 21v-6h4v6" /></svg>
                           Assegnazione
@@ -1108,17 +1108,17 @@ export default function AdminDashboard() {
                               <div style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, width: 260, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 13, boxShadow: '0 10px 28px rgba(15,23,42,0.18)', padding: 8, zIndex: 6 }}>
                                 <button onClick={() => eliminaDallaTendina(p, false)} disabled={!!eliminando} className="w-full text-left flex items-start gap-2 rounded-[9px] px-3 py-2 transition-colors hover:bg-red-50 disabled:opacity-40" style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                                   <span>
-                                    <span className="block text-[12px] font-bold" style={{ color: '#A94444' }}>{eliminando === 'pratica' ? 'Elimino…' : 'Elimina solo la pratica'}</span>
-                                    <span className="block text-[10px] mt-0.5" style={{ color: '#8B95A5' }}>documenti e foto compresi · l&apos;account resta</span>
+                                    <span className="block text-[13px] font-bold" style={{ color: '#A94444' }}>{eliminando === 'pratica' ? 'Elimino…' : 'Elimina solo la pratica'}</span>
+                                    <span className="block text-[11.5px] mt-0.5" style={{ color: '#8B95A5' }}>documenti e foto compresi · l&apos;account resta</span>
                                   </span>
                                 </button>
                                 <button onClick={() => eliminaDallaTendina(p, true)} disabled={!!eliminando} className="w-full text-left flex items-start gap-2 rounded-[9px] px-3 py-2 transition-colors hover:bg-red-50 disabled:opacity-40" style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                                   <span>
-                                    <span className="block text-[12px] font-bold" style={{ color: '#A94444' }}>{eliminando === 'account' ? 'Elimino…' : 'Elimina pratica e account'}</span>
-                                    <span className="block text-[10px] mt-0.5" style={{ color: '#8B95A5' }}>solo se non ha altre pratiche o valutazioni</span>
+                                    <span className="block text-[13px] font-bold" style={{ color: '#A94444' }}>{eliminando === 'account' ? 'Elimino…' : 'Elimina pratica e account'}</span>
+                                    <span className="block text-[11.5px] mt-0.5" style={{ color: '#8B95A5' }}>solo se non ha altre pratiche o valutazioni</span>
                                   </span>
                                 </button>
-                                {eliminaErr && <div className="text-[10.5px] text-red-600 px-3 pb-1.5">{eliminaErr}</div>}
+                                {eliminaErr && <div className="text-[12px] text-red-600 px-3 pb-1.5">{eliminaErr}</div>}
                               </div>
                             </>
                           )}
@@ -1185,7 +1185,7 @@ export default function AdminDashboard() {
                             // ⭐ Avviso "Dal modulo" (27/07, variante B su mockup):
                             // pillola blu tenue con le sole risposte critiche del
                             // cliente; sparisce da sola quando l'admin le corregge
-                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, background: '#EFF6FF', borderRadius: 10, padding: '5px 11px', marginBottom: 8, fontSize: 10.5, color: '#1E4E8C', minWidth: 0 }}>
+                            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6, background: '#EFF6FF', borderRadius: 10, padding: '5px 11px', marginBottom: 8, fontSize: 12, color: '#1E4E8C', minWidth: 0 }}>
                               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
                               <span style={{ lineHeight: 1.5 }}>
                                 <b style={{ color: '#1D4ED8', fontWeight: 700 }}>Dal modulo:</b>{' '}
@@ -1325,8 +1325,8 @@ export default function AdminDashboard() {
                                   SPAZIO del carro attrezzi — solo quando esiste */}
                               {p.spazio_carro_attrezzi_note && (
                                 <div style={{ marginTop: 8, background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 10, padding: '8px 10px' }}>
-                                  <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5, color: '#1D4ED8', textTransform: 'uppercase', marginBottom: 3 }}>Nota cliente sullo spazio</div>
-                                  <div style={{ fontSize: 11.5, color: '#1E3A5F', lineHeight: 1.5 }}>{p.spazio_carro_attrezzi_note}</div>
+                                  <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.5, color: '#1D4ED8', textTransform: 'uppercase', marginBottom: 3 }}>Nota cliente sullo spazio</div>
+                                  <div style={{ fontSize: 12.5, color: '#1E3A5F', lineHeight: 1.5 }}>{p.spazio_carro_attrezzi_note}</div>
                                 </div>
                               )}
                               {(daPortare[p.id]?.length ?? 0) > 0 && (
@@ -1334,10 +1334,10 @@ export default function AdminDashboard() {
                                 // documenti — spunta blu = originale da consegnare,
                                 // fotocamera = solo online, pillolina = già caricato
                                 <div style={{ paddingTop: 8 }}>
-                                  <div style={{ fontSize: 9.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>Originali da consegnare al ritiro</div>
+                                  <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>Originali da consegnare al ritiro</div>
                                   <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                                     {daPortare[p.id].map((doc, i) => (
-                                      <span key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 11.5, color: '#374151', lineHeight: 1.35, opacity: doc.consegna ? 1 : 0.85 }}>
+                                      <span key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 12.5, color: '#374151', lineHeight: 1.35, opacity: doc.consegna ? 1 : 0.85 }}>
                                         {doc.consegna ? (
                                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><polyline points="20 6 9 17 4 12" /></svg>
                                         ) : (
@@ -1345,7 +1345,7 @@ export default function AdminDashboard() {
                                         )}
                                         <span>
                                           {doc.nome}
-                                          {doc.caricato && <span style={{ marginLeft: 5, fontSize: 9, fontWeight: 700, background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '1px 7px', whiteSpace: 'nowrap' }}>Caricato online</span>}
+                                          {doc.caricato && <span style={{ marginLeft: 5, fontSize: 11, fontWeight: 700, background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '1px 7px', whiteSpace: 'nowrap' }}>Caricato online</span>}
                                         </span>
                                       </span>
                                     ))}
@@ -1449,7 +1449,7 @@ function PillBool({ valore, labelSi, labelNo, buonoSeNo, onClick }: {
         background: buono == null ? '#F3F5F9' : buono ? '#EAF3DE' : '#FBE2E2',
         color: buono == null ? '#6B7280' : buono ? '#27500A' : '#9B1C1C',
         border: `1px solid ${buono == null ? '#D8DDE5' : 'currentColor'}`,
-        fontSize: 9.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px', cursor: 'pointer', opacity: 0.92,
+        fontSize: 11.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px', cursor: 'pointer', opacity: 0.92,
       }}
     >
       {testo}
@@ -1588,24 +1588,24 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
     const top = daClassifica && vincitoreId === c.id
     const vel = c.velocita_media_giorni != null && c.velocita_media_giorni < 999 ? `${c.velocita_media_giorni.toFixed(1)} gg` : 'nuovo'
     return (
-      <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 11px', fontSize: 12, border: `1.5px solid ${top ? '#BFDBFE' : '#E5E7EB'}`, borderRadius: 10, background: top ? '#F8FAFF' : '#fff', flexShrink: 0 }}>
-        {daClassifica && <span style={{ width: 19, height: 19, borderRadius: 999, background: '#EFF4FF', color: '#1D4ED8', fontSize: 10.5, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{i + 1}</span>}
+      <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 11px', fontSize: 13, border: `1.5px solid ${top ? '#BFDBFE' : '#E5E7EB'}`, borderRadius: 10, background: top ? '#F8FAFF' : '#fff', flexShrink: 0 }}>
+        {daClassifica && <span style={{ width: 19, height: 19, borderRadius: 999, background: '#EFF4FF', color: '#1D4ED8', fontSize: 12, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{i + 1}</span>}
         <span style={{ flex: 1, minWidth: 0 }}>
-          <span style={{ display: 'block', fontWeight: 700, color: '#111827', fontSize: 12, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.ragione_sociale}</span>
-          <span style={{ display: 'block', color: '#6B7280', fontSize: 10.5, marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <span style={{ display: 'block', fontWeight: 700, color: '#111827', fontSize: 13, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.ragione_sociale}</span>
+          <span style={{ display: 'block', color: '#6B7280', fontSize: 12, marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {c.citta || ''}
             {c.distanza_km != null && <> · <b style={{ color: '#374151' }}>{Math.round(c.distanza_km)} km</b></>}
             {daClassifica && <> · {vel} · {c.da_ritirare ?? 0} da ritirare</>}
           </span>
         </span>
         {daClassifica && c.fee_applicabile != null && (
-          <span title={c.zona_fee ? ZONA_LABEL[c.zona_fee] : undefined} style={{ fontWeight: 800, color: '#111827', fontSize: 12, flexShrink: 0 }}>{c.fee_applicabile}€</span>
+          <span title={c.zona_fee ? ZONA_LABEL[c.zona_fee] : undefined} style={{ fontWeight: 800, color: '#111827', fontSize: 13, flexShrink: 0 }}>{c.fee_applicabile}€</span>
         )}
         <button
           onClick={() => assegna(c.id, daClassifica ? c.id !== vincitoreId : true)}
           disabled={busyId != null}
           className="transition-colors disabled:opacity-50"
-          style={top ? { background: '#2563EB', border: '1.5px solid #2563EB', color: '#fff', fontSize: 10, fontWeight: 700, borderRadius: 999, padding: '3px 10px', flexShrink: 0, cursor: 'pointer' } : { background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 10, fontWeight: 700, borderRadius: 999, padding: '3px 10px', flexShrink: 0, cursor: 'pointer' }}
+          style={top ? { background: '#2563EB', border: '1.5px solid #2563EB', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 10px', flexShrink: 0, cursor: 'pointer' } : { background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 10px', flexShrink: 0, cursor: 'pointer' }}
         >
           {busyId === c.id ? 'Assegno…' : 'Assegna'}
         </button>
@@ -1643,13 +1643,13 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
           assegnare a mano basta cliccare Assegna nella lista qui sotto */}
       {puoAssegnare && !assegnata && (
         <div style={{ display: 'flex', gap: 6, marginBottom: 10, flexShrink: 0 }}>
-          <button onClick={() => vincitoreId && assegna(vincitoreId, false)} disabled={busyId != null || caricando || !vincitoreId} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: '1.5px solid #2563EB', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Assegna in automatico</button>
+          <button onClick={() => vincitoreId && assegna(vincitoreId, false)} disabled={busyId != null || caricando || !vincitoreId} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: '1.5px solid #2563EB', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Assegna in automatico</button>
         </div>
       )}
       {assegnata && !confermaRimuovi && (
         <div style={{ display: 'flex', gap: 6, marginBottom: 10, flexShrink: 0 }}>
-          <button onClick={caricaClassifica} disabled={rimuovendo} className="transition-colors hover:bg-blue-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Riassegna</button>
-          <button onClick={() => setConfermaRimuovi(true)} disabled={rimuovendo} className="transition-colors hover:bg-red-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #F3C8C8', color: '#C0392B', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Rimuovi</button>
+          <button onClick={caricaClassifica} disabled={rimuovendo} className="transition-colors hover:bg-blue-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Riassegna</button>
+          <button onClick={() => setConfermaRimuovi(true)} disabled={rimuovendo} className="transition-colors hover:bg-red-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #F3C8C8', color: '#C0392B', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 13px', whiteSpace: 'nowrap', cursor: 'pointer' }}>Rimuovi</button>
         </div>
       )}
 
@@ -1658,16 +1658,16 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
         <div style={{ borderRadius: 10, padding: '9px 11px', background: '#E6F1FB', border: '1px solid #B5D4F4', marginBottom: vista === 'classifica' ? 8 : 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E4E8C" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14" /><path d="M10 21v-6h4v6" /></svg>
-            <span style={{ fontSize: 12.5, fontWeight: 700, color: '#0C447C' }}>{demolitoreNome || 'Demolitore'}</span>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0C447C' }}>{demolitoreNome || 'Demolitore'}</span>
             {pratica.data_assegnazione && (
-              <span style={{ fontSize: 10.5, color: '#1E4E8C' }}>· assegnata il {new Date(pratica.data_assegnazione).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</span>
+              <span style={{ fontSize: 12, color: '#1E4E8C' }}>· assegnata il {new Date(pratica.data_assegnazione).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })}</span>
             )}
           </div>
           {confermaRimuovi && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 10.5, color: '#1E4E8C', flex: 1, minWidth: 160 }}>La pratica torna da assegnare e il cliente vedrà &quot;stiamo scegliendo un nuovo demolitore&quot;.</span>
-              <button onClick={() => setConfermaRimuovi(false)} disabled={rimuovendo} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 10.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
-              <button onClick={rimuovi} disabled={rimuovendo} className="transition-colors hover:!bg-[#D25151] disabled:opacity-50" style={{ background: '#E15E5E', border: 'none', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer' }}>{rimuovendo ? 'Rimuovo…' : 'Sì, rimuovi'}</button>
+              <span style={{ fontSize: 12, color: '#1E4E8C', flex: 1, minWidth: 160 }}>La pratica torna da assegnare e il cliente vedrà &quot;stiamo scegliendo un nuovo demolitore&quot;.</span>
+              <button onClick={() => setConfermaRimuovi(false)} disabled={rimuovendo} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 12, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
+              <button onClick={rimuovi} disabled={rimuovendo} className="transition-colors hover:!bg-[#D25151] disabled:opacity-50" style={{ background: '#E15E5E', border: 'none', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer' }}>{rimuovendo ? 'Rimuovo…' : 'Sì, rimuovi'}</button>
             </div>
           )}
         </div>
@@ -1675,33 +1675,33 @@ function PannelloAssegnazioneTendina({ pratica, demolitoreNome, onFatto, onChiud
 
       {/* Non ancora assegnabile: i documenti prima di tutto */}
       {!assegnata && !puoAssegnare && (
-        <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 11.5, color: '#9AA7B5', padding: '6px 2px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, color: '#9AA7B5', padding: '6px 2px' }}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
           Prima approva tutti i documenti
         </div>
       )}
 
-      {errore && <div style={{ fontSize: 10.5, color: '#C0392B', fontWeight: 600, marginBottom: 6 }}>{errore}</div>}
+      {errore && <div style={{ fontSize: 12, color: '#C0392B', fontWeight: 600, marginBottom: 6 }}>{errore}</div>}
 
       {/* ⭐ ELENCO UNICO a schedine (28/07): prima la classifica di chi copre
           la zona, sotto "Non coprono la zona" con gli altri attivi. Scorre
           dentro il pannello, a tutta altezza. */}
       {vista === 'classifica' && (
         caricando ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', padding: '14px 0', fontSize: 11.5, color: '#6B7280' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', padding: '14px 0', fontSize: 12.5, color: '#6B7280' }}>
             <div className="w-4 h-4 border-2 border-blue-600 border-t-transparent rounded-full animate-spin" />Calcolo in corso…
           </div>
         ) : candidati.length === 0 && altri.length === 0 ? (
-          <p style={{ fontSize: 11.5, color: '#9AA7B5', padding: '4px 2px' }}>Nessun demolitore attivo nel sistema.</p>
+          <p style={{ fontSize: 12.5, color: '#9AA7B5', padding: '4px 2px' }}>Nessun demolitore attivo nel sistema.</p>
         ) : (
           <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', overscrollBehavior: 'contain', display: 'flex', flexDirection: 'column', gap: 6 }}>
             {candidati.length === 0 && (
-              <p style={{ fontSize: 11.5, color: '#6B7280', padding: '2px 2px 0', flexShrink: 0 }}>{motivo || 'Nessun demolitore copre questa zona.'}</p>
+              <p style={{ fontSize: 12.5, color: '#6B7280', padding: '2px 2px 0', flexShrink: 0 }}>{motivo || 'Nessun demolitore copre questa zona.'}</p>
             )}
             {candidati.map((c, i) => rigaCandidato(c, i, true))}
             {altri.length > 0 && (
               <>
-                <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.4, textTransform: 'uppercase', padding: '6px 2px 0', flexShrink: 0 }}>Non coprono la zona</div>
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.4, textTransform: 'uppercase', padding: '6px 2px 0', flexShrink: 0 }}>Non coprono la zona</div>
                 {altri.map((c, i) => rigaCandidato(c, i, false))}
               </>
             )}

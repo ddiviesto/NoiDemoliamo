@@ -36,7 +36,7 @@ export function RuoloButton({ iconSvg, label, sub, selected, onClick, errorBorde
       </div>
       <div className="flex-1 min-w-0">
         <div className="font-bold text-[15px] leading-snug" style={{ color: '#0F172A' }}>{label}</div>
-        <div className="text-[12.5px] mt-0.5" style={{ color: selected ? '#1E4E8C' : '#4B5563' }}>{sub}</div>
+        <div className="text-[13.5px] mt-0.5" style={{ color: selected ? '#1E4E8C' : '#4B5563' }}>{sub}</div>
       </div>
       <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${selected ? 'border-blue-600 bg-blue-600' : 'border-gray-300 bg-white'}`}>
         {selected && (
@@ -178,7 +178,7 @@ export function BarraAvanzamento({ percento }: { percento: number }) {
 export function TitoloPasso({ titolo, sotto }: { titolo: string; sotto?: string }) {
   return (
     <>
-      <h1 className="flusso-titolo text-[21px] sm:text-[36px] font-extrabold text-[#0F172A] tracking-tight sm:tracking-[-1.2px] leading-tight mb-1 sm:mb-3">
+      <h1 className="flusso-titolo text-[21px] sm:text-[33px] font-extrabold text-[#0F172A] tracking-[-0.1px] sm:tracking-[-0.2px] leading-tight mb-1 sm:mb-3">
         {titolo.split('*').map((p, i) => (i % 2 === 1 ? <span key={i} className="parola" style={{ color: '#1D4ED8' }}>{p}</span> : p))}
       </h1>
       {sotto && <p className="text-[14px] sm:text-[16px] text-gray-700 leading-relaxed mb-[22px] sm:mb-7 sm:max-w-[560px]">{sotto}</p>}
@@ -200,8 +200,8 @@ export function FascettaServizio({ servizio, mezzo }: { servizio: string; mezzo:
     >
       {/* ⚠️ 19/08 (Davide): niente puntino di separazione, dava fastidio.
           Servizio e mezzo si separano con lo spazio e col colore. */}
-      <span style={{ fontSize: 11.5, fontWeight: 700, color: '#1D4ED8' }}>{servizio}</span>
-      <span style={{ fontSize: 11.5, fontWeight: 600, color: '#3E4C63', marginLeft: 6 }}>{mezzo}</span>
+      <span style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8' }}>{servizio}</span>
+      <span style={{ fontSize: 12.5, fontWeight: 600, color: '#3E4C63', marginLeft: 6 }}>{mezzo}</span>
     </div>
   )
 }

@@ -72,7 +72,7 @@ export default function RecuperaPassword() {
     <main className="flusso-scena min-h-screen flex justify-center sm:p-7 sm:pt-8 bg-white">
       {/* ⭐ 05/10 (mockup C approvato): su PC la scatola resta piccola e centrata ma sta sul fondo lilla, con l'isola in cima */}
       <div className="w-full sm:max-w-[1000px] flex flex-col items-center">
-      <IsolaSito className="w-full mb-8" destra={<a href="/" style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</a>} />
+      <IsolaSito className="w-full mb-8" destra={<a href="/" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</a>} />
       <div className="w-full sm:max-w-md bg-white sm:rounded-3xl sm:shadow-lg overflow-hidden min-h-screen sm:min-h-0" style={{ alignSelf: 'center' }}>
 
         {/* BANNER SOTTILE (pagina di passaggio) */}
@@ -161,7 +161,7 @@ export default function RecuperaPassword() {
                 </div>
                 <div>
                   <div className="text-sm font-semibold text-gray-900 mb-0.5">Non la vedi?</div>
-                  <div className="text-[12.5px] text-gray-600 leading-relaxed">Può metterci qualche minuto. Guarda anche nella posta indesiderata (spam).</div>
+                  <div className="text-[13.5px] text-gray-600 leading-relaxed">Può metterci qualche minuto. Guarda anche nella posta indesiderata (spam).</div>
                 </div>
               </div>
 
@@ -177,7 +177,7 @@ export default function RecuperaPassword() {
             </>
           )}
 
-          <Link href="/login" className="block text-center text-[13px] mt-[18px]" style={{ color: '#5B6779' }}>
+          <Link href="/login" className="block text-center text-[13.5px] mt-[18px]" style={{ color: '#5B6779' }}>
             Ricordi la password? <b className="font-semibold text-blue-600">Torna ad Accedi</b>
           </Link>
 

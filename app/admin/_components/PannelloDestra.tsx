@@ -69,8 +69,8 @@ export default function PannelloDestra({ icona, titolo, sotto, onChiudi, chiudiS
             {icona}
           </span>
           <span style={{ minWidth: 0 }}>
-            <span style={{ display: 'block', fontSize: 13, fontWeight: 700, color: '#1D4ED8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{titolo}</span>
-            {sotto && <span style={{ display: 'block', fontSize: 11, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sotto}</span>}
+            <span style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{titolo}</span>
+            {sotto && <span style={{ display: 'block', fontSize: 12, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{sotto}</span>}
           </span>
           <span style={{ flex: 1 }} />
           <button onClick={chiudi} aria-label="Chiudi" className="text-gray-400 hover:text-gray-700" style={{ fontSize: 21, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0, lineHeight: 1 }}>×</button>

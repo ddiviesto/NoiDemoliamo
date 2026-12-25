@@ -69,9 +69,9 @@ function Porta({ href, esterno, forte, icona, titolo, pillola, testo, punti, bot
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={forte ? '#fff' : '#1D4ED8'} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{icona}</svg>
       </span>
 
-      <h2 style={{ fontSize: 25, fontWeight: 700, letterSpacing: '-0.8px', color: forte ? '#fff' : '#0F1B33' }}>{titolo}</h2>
+      <h2 style={{ fontSize: 25, fontWeight: 700, letterSpacing: '-0.2px', color: forte ? '#fff' : '#0F1B33' }}>{titolo}</h2>
       <span className="inline-flex self-start" style={{
-        marginTop: 10, fontSize: 11.5, fontWeight: 600, padding: '5px 12px', borderRadius: 999,
+        marginTop: 10, fontSize: 12.5, fontWeight: 600, padding: '5px 12px', borderRadius: 999,
         background: forte ? 'rgba(255,255,255,0.92)' : '#DCF3E4', color: forte ? '#16653C' : '#1F7A43',
       }}>{pillola}</span>
       <p style={{ fontSize: 15, lineHeight: 1.62, margin: '14px 0 16px', color: forte ? '#CFDDFF' : '#5B6779' }}>{testo}</p>
@@ -105,8 +105,8 @@ function Porta({ href, esterno, forte, icona, titolo, pillola, testo, punti, bot
 function TestaSezione({ occhiello, titolo, testo }: { occhiello: string; titolo: string; testo?: string }) {
   return (
     <div className="text-center mx-auto" style={{ maxWidth: 640, marginBottom: 34 }}>
-      <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>{occhiello}</div>
-      <h2 style={{ fontSize: 'clamp(23px, 3.2vw, 32px)', fontWeight: 700, letterSpacing: '-1px', marginTop: 8, lineHeight: 1.16, color: '#0F1B33' }}>{titolo}</h2>
+      <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>{occhiello}</div>
+      <h2 style={{ fontSize: 'clamp(23px, 3.2vw, 32px)', fontWeight: 700, letterSpacing: '-0.2px', marginTop: 8, lineHeight: 1.16, color: '#0F1B33' }}>{titolo}</h2>
       {testo && <p style={{ fontSize: 15.5, color: '#5B6779', lineHeight: 1.62, marginTop: 12 }}>{testo}</p>}
     </div>
   )
@@ -129,7 +129,7 @@ function Passo({ numero, titolo, testo, tempo }: { numero: number; titolo: strin
           il cronometro pieno: a quella misura i tratti fini e la lancetta
           ritagliata sembravano sgranati. Il fulmine è una massa unica, quindi
           resta pulito anche piccolo. */}
-      <div className="inline-flex items-center gap-1.5 self-start" style={{ marginTop: 'auto', background: '#EEF4FF', color: '#2563eb', fontSize: 12.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999 }}>
+      <div className="inline-flex items-center gap-1.5 self-start" style={{ marginTop: 'auto', background: '#EEF4FF', color: '#2563eb', fontSize: 13.5, fontWeight: 700, padding: '6px 13px', borderRadius: 999 }}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="#2563eb" style={{ flexShrink: 0, marginLeft: -1 }}>
           <path d="M13.5 2 4 13.6h6.1L9.5 22 20 10.2h-6.4z" />
         </svg>
@@ -156,7 +156,7 @@ export default function Home() {
 
         {/* ---------- la scena ---------- */}
         <div className="text-center" style={{ padding: '78px 0 42px' }}>
-          <h1 style={{ fontSize: 'clamp(34px, 5.6vw, 62px)', lineHeight: 1.04, letterSpacing: '-2.2px', fontWeight: 700, margin: 0, color: '#0F1B33' }}>
+          <h1 style={{ fontSize: 'max(min(7.7vw, 30px), min(5.1vw, 56px))', lineHeight: 1.08, letterSpacing: '-0.4px', fontWeight: 700, margin: 0, color: '#0F1B33' }}>
             La tua auto da rottamare,<br />
             <span style={{
               background: 'linear-gradient(100deg, #2563eb, #7c3aed)',
@@ -243,11 +243,11 @@ export default function Home() {
           <div className="flex-1">
             {/* ⚠️ 18/08: l'occhiello NON deve ripetere il titolo ("Nessun costo"
                 sopra "Zero Stress, Zero Costi" era un doppione). */}
-            <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>La nostra missione</div>
+            <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#2563eb' }}>La nostra missione</div>
             {/* ⚠️ REGOLA (Davide, 18/08): qui NON si spiega da dove arrivano i
                 soldi e non si dice mai che il cliente deve portare il mezzo da
                 qualche parte. Si parla solo del peso che gli togliamo. */}
-            <h2 style={{ fontSize: 'clamp(23px, 3.2vw, 32px)', fontWeight: 700, letterSpacing: '-1px', marginTop: 8, lineHeight: 1.16, color: '#0F1B33' }}>
+            <h2 style={{ fontSize: 'clamp(23px, 3.2vw, 32px)', fontWeight: 700, letterSpacing: '-0.2px', marginTop: 8, lineHeight: 1.16, color: '#0F1B33' }}>
               Zero Stress, Zero Costi
             </h2>
             <p style={{ fontSize: 15, color: '#5B6779', lineHeight: 1.68, marginTop: 13 }}>
@@ -273,7 +273,7 @@ export default function Home() {
             {['Pratica di Demolizione', 'Ritiro col Carro Attrezzi', 'Costi di Burocrazia', 'Certificato di Rottamazione', 'Radiazione al PRA', 'Assistenza fino alla Chiusura'].map((v, i, tutte) => (
               <div key={v} className="flex items-center justify-between gap-3.5" style={{ padding: '15px 0', borderBottom: i === tutte.length - 1 ? 'none' : '1px solid #EEF1F6' }}>
                 <span style={{ fontSize: 14.5, fontWeight: 600, color: '#374151' }}>{v}</span>
-                <span style={{ fontSize: 13, fontWeight: 700, color: '#1F7A43', background: '#DCF3E4', padding: '5px 13px', borderRadius: 999, whiteSpace: 'nowrap' }}>0 €</span>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: '#1F7A43', background: '#DCF3E4', padding: '5px 13px', borderRadius: 999, whiteSpace: 'nowrap' }}>0 €</span>
               </div>
             ))}
           </div>

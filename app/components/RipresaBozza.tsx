@@ -29,7 +29,7 @@ export default function RipresaBozza({ modulo, chiaro = false }: { modulo: keyof
   const passo = useSyncExternalStore(iscriviti, () => leggiPasso(CHIAVI[modulo]), () => '')
   if (!passo) return null
   return (
-    <span className="flex items-center gap-2" style={{ fontSize: 12.5, fontWeight: 600, color: chiaro ? '#fff' : '#1D4ED8', marginTop: 0, marginBottom: 14 }}>
+    <span className="flex items-center gap-2" style={{ fontSize: 13.5, fontWeight: 600, color: chiaro ? '#fff' : '#1D4ED8', marginTop: 0, marginBottom: 14 }}>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
       Hai una richiesta a metà: riprendi dal passo {passo}
     </span>

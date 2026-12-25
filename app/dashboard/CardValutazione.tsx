@@ -135,12 +135,12 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
           </div>
         </div>
         <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#6B7280' }}>Richiesta di valutazione</div>
+          <div style={{ fontSize: 12, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.6px', color: '#6B7280' }}>Richiesta di valutazione</div>
           <div style={{ fontSize: 13.5, color: '#374151', fontWeight: 600, marginTop: 2 }}>Inviata il {new Date(r.creato_il).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })}</div>
         </div>
         <div style={{ flex: 1.2, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
-          <span style={{ display: 'inline-block', fontSize: 11, fontWeight: 700, padding: '5px 12px', borderRadius: 999, background: pillola.bg, color: pillola.text, whiteSpace: 'nowrap' }}>{pillola.label}</span>
-          <div style={{ fontSize: 12.5, fontWeight: 600, marginTop: 5, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+          <span style={{ display: 'inline-block', fontSize: 12, fontWeight: 700, padding: '5px 12px', borderRadius: 999, background: pillola.bg, color: pillola.text, whiteSpace: 'nowrap' }}>{pillola.label}</span>
+          <div style={{ fontSize: 13.5, fontWeight: 600, marginTop: 5, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {rifiutata ? 'Puoi cambiare idea qui sotto' : accettata ? 'Completa la pratica qui sotto' : proposta ? 'Leggi la proposta qui sotto' : 'A breve riceverai la tua proposta'}
           </div>
         </div>
@@ -160,12 +160,12 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
           )}
           <div style={{ fontSize: 13.5, color: '#6B7280', marginTop: 1 }}>Richiesta di valutazione</div>
         </div>
-        <span style={{ flexShrink: 0, fontSize: 10, fontWeight: 600, padding: '4px 10px', borderRadius: 999, background: pillola.bg, color: pillola.text, whiteSpace: 'nowrap' }}>{pillola.label}</span>
+        <span style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 600, padding: '4px 10px', borderRadius: 999, background: pillola.bg, color: pillola.text, whiteSpace: 'nowrap' }}>{pillola.label}</span>
       </div>
 
       {/* In valutazione: solo il piede */}
       {r.stato === 'da_valutare' && (
-        <div className="flex sm:hidden" style={{ justifyContent: 'space-between', gap: 10, background: '#F8FAFC', borderTop: '1px solid #F1F3F6', padding: '7px 13px 7px 16px', fontSize: 12.5, color: '#6B7280' }}>
+        <div className="flex sm:hidden" style={{ justifyContent: 'space-between', gap: 10, background: '#F8FAFC', borderTop: '1px solid #F1F3F6', padding: '7px 13px 7px 16px', fontSize: 13.5, color: '#6B7280' }}>
           {/* ⭐ 19/11 (Davide): niente promesse sui tempi */}
           <span>A breve riceverai la tua proposta</span>
           <span style={{ color: '#9AA7B5', flexShrink: 0 }}>{dataBreve(r.creato_il)}</span>
@@ -180,15 +180,15 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
         <div className="hidden sm:flex" style={{ gap: 16, alignItems: 'flex-start', borderTop: '1px solid #EEF1F5', padding: '16px 18px 18px 22px' }}>
           <span style={{ width: 50, flexShrink: 0 }} />
           <div style={{ flex: 1.4, minWidth: 0 }}>
-            <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
-            <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-1px' : '-0.4px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
+            <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-0.2px' : '-0.1px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
             {/* ⭐ 22/11 (Davide, mockup B "riga-fissa"): sotto il titolo NON c'è più la
                 riga fissa di cosa comprende. Ritiro, costi e certificato li dice già il
                 messaggio scritto dall'admin: il cliente li leggeva due volte. */}
           </div>
           <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
-            {r.offerta_messaggio && <div style={{ fontSize: 13, color: '#374151', lineHeight: 1.55, whiteSpace: 'pre-line', marginBottom: 8 }}>{r.offerta_messaggio}</div>}
-            <div style={{ fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>
+            {r.offerta_messaggio && <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.55, whiteSpace: 'pre-line', marginBottom: 8 }}>{r.offerta_messaggio}</div>}
+            <div style={{ fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>
               {r.offerta_tipo === 'acquisto'
                 ? 'Se accetti, ti chiediamo quattro cose in più e fissiamo il ritiro.'
                 : 'Se accetti, ti chiediamo quattro cose in più e la richiesta diventa una pratica di demolizione.'}
@@ -197,7 +197,7 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
           <div style={{ flex: 1.2, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 16 }}>
             {confermaNo ? (
               <>
-                <div style={{ fontSize: 12.5, color: '#374151', lineHeight: 1.5, marginBottom: 8 }}>Rifiuti la proposta? Potrai ripensarci dalla tua area personale.</div>
+                <div style={{ fontSize: 13.5, color: '#374151', lineHeight: 1.5, marginBottom: 8 }}>Rifiuti la proposta? Potrai ripensarci dalla tua area personale.</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                   {bottonePc(lavoro ? '…' : 'Sì, rifiuto', () => rispondi('rifiuta'), true)}
                   {bottonePc('Torna indietro', () => setConfermaNo(false))}
@@ -209,7 +209,7 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
                 {bottonePc('No, grazie', () => setConfermaNo(true))}
               </div>
             )}
-            {errore && <div style={{ marginTop: 8, fontSize: 12.5, color: '#9B1C1C' }}>{errore}</div>}
+            {errore && <div style={{ marginTop: 8, fontSize: 13.5, color: '#9B1C1C' }}>{errore}</div>}
           </div>
           <span style={{ width: 18, flexShrink: 0 }} />
         </div>
@@ -218,23 +218,23 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
       {/* La proposta sul telefono, tutta nella card */}
       {proposta && (
         <div className="sm:hidden" style={{ padding: '0 14px 14px 16px' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
-          <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-1px' : '-0.4px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.8px', textTransform: 'uppercase', color: '#1D4ED8' }}>La nostra proposta</div>
+          <div style={{ fontSize: r.offerta_tipo === 'acquisto' ? 30 : 20, fontWeight: 800, letterSpacing: r.offerta_tipo === 'acquisto' ? '-0.2px' : '-0.1px', color: '#0F172A', marginTop: 2, lineHeight: 1.1 }}>{cifra}</div>
           {/* ⭐ 22/11 (Davide, mockup C "messaggio-telefono"): sul telefono il messaggio sta sul
               bianco della card, senza il riquadro grigino, un po' più grande e più scuro:
               è la cosa principale da leggere. Su PC resta com'è. */}
           {r.offerta_messaggio && (
             <div style={{ marginTop: 10, fontSize: 14.5, color: '#1F2937', lineHeight: 1.6, whiteSpace: 'pre-line' }}>{r.offerta_messaggio}</div>
           )}
-          <div style={{ marginTop: 8, fontSize: 12, color: '#6B7280', lineHeight: 1.5 }}>
+          <div style={{ marginTop: 8, fontSize: 13, color: '#6B7280', lineHeight: 1.5 }}>
             {r.offerta_tipo === 'acquisto'
               ? 'Se accetti, ti chiediamo quattro cose in più e fissiamo il ritiro.'
               : 'Se accetti, ti chiediamo quattro cose in più e la richiesta diventa una pratica di demolizione.'}
           </div>
-          {errore && <div style={{ marginTop: 8, fontSize: 12.5, color: '#9B1C1C' }}>{errore}</div>}
+          {errore && <div style={{ marginTop: 8, fontSize: 13.5, color: '#9B1C1C' }}>{errore}</div>}
           {confermaNo ? (
             <div style={{ marginTop: 12 }}>
-              <div style={{ fontSize: 13, color: '#374151', marginBottom: 8 }}>Rifiuti la proposta? Potrai ripensarci dalla tua area personale.</div>
+              <div style={{ fontSize: 13.5, color: '#374151', marginBottom: 8 }}>Rifiuti la proposta? Potrai ripensarci dalla tua area personale.</div>
               <div style={{ display: 'flex', gap: 8 }}>
                 {bottone('Torna indietro', () => setConfermaNo(false))}
                 {bottone(lavoro ? '…' : 'Sì, rifiuto', () => rispondi('rifiuta'), true)}
@@ -252,7 +252,7 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
       {/* Accettata: manca solo completare */}
       {accettata && (
         <div style={{ padding: '0 14px 14px 16px' }}>
-          <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', background: '#DCF3E4', border: '1.5px solid #B7E4C7', borderRadius: 10, padding: '9px 10px', fontSize: 12.5, color: '#1F7A43', lineHeight: 1.5 }}>
+          <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', background: '#DCF3E4', border: '1.5px solid #B7E4C7', borderRadius: 10, padding: '9px 10px', fontSize: 13.5, color: '#1F7A43', lineHeight: 1.5 }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F7A43" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 1 }}><polyline points="20 6 9 17 4 12" /></svg>
             <span>Hai accettato: <strong>{cifra}</strong>. Ora mancano quattro risposte veloci: spazio per il carro attrezzi, chi consegna, libretto, certificato di proprietà.</span>
           </div>
@@ -262,9 +262,9 @@ export default function CardValutazione({ r, onCambiata }: { r: RichiestaValutaz
 
       {/* Rifiutata: spenta, con "Cambia idea" */}
       {rifiutata && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, background: '#F8FAFC', borderTop: '1px solid #F1F3F6', padding: '7px 13px 7px 16px', fontSize: 12.5, color: '#6B7280' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, background: '#F8FAFC', borderTop: '1px solid #F1F3F6', padding: '7px 13px 7px 16px', fontSize: 13.5, color: '#6B7280' }}>
           <span>Hai rifiutato la proposta{r.risposta_il ? ` il ${dataBreve(r.risposta_il)}` : ''}</span>
-          <button type="button" onClick={() => rispondi('riapri')} disabled={lavoro} style={{ color: '#1D4ED8', fontWeight: 600, fontSize: 12.5, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>Cambia idea →</button>
+          <button type="button" onClick={() => rispondi('riapri')} disabled={lavoro} style={{ color: '#1D4ED8', fontWeight: 600, fontSize: 13.5, background: 'none', border: 'none', cursor: 'pointer', flexShrink: 0 }}>Cambia idea →</button>
         </div>
       )}
     </div>

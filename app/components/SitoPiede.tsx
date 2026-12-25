@@ -15,7 +15,7 @@ import Marchio from './Marchio'
 function Colonna({ titolo, children }: { titolo: string; children: React.ReactNode }) {
   return (
     <div>
-      <div style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#A9C4FF', marginBottom: 13 }}>{titolo}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#A9C4FF', marginBottom: 13 }}>{titolo}</div>
       {children}
     </div>
   )
@@ -75,7 +75,7 @@ export default function SitoPiede() {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-between gap-3" style={{ paddingTop: 20, fontSize: 12.5, color: '#A9C4FF' }}>
+        <div className="flex flex-wrap justify-between gap-3" style={{ paddingTop: 20, fontSize: 13.5, color: '#A9C4FF' }}>
           <div><Marchio misura={15} chiaro /></div>
           <div>Demolizione Auto Gratuita in tutta Italia</div>
         </div>

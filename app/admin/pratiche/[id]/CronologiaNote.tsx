@@ -208,13 +208,13 @@ export default function CronologiaNote({ praticaId, praticaCreataIl, refreshKey,
               "Demolitore" = il filtro con la vista di lui */}
           {demolitoreId && (
             <div style={{ display: 'flex', gap: 4, marginBottom: 8, flexShrink: 0 }}>
-              <button onClick={() => setCanale('tutte')} style={{ fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer', border: `1.5px solid ${canale === 'tutte' ? '#BFDBFE' : '#E5E7EB'}`, background: canale === 'tutte' ? '#EFF6FF' : '#fff', color: canale === 'tutte' ? '#1D4ED8' : '#6B7280' }}>NoiDemoliamo</button>
+              <button onClick={() => setCanale('tutte')} style={{ fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer', border: `1.5px solid ${canale === 'tutte' ? '#BFDBFE' : '#E5E7EB'}`, background: canale === 'tutte' ? '#EFF6FF' : '#fff', color: canale === 'tutte' ? '#1D4ED8' : '#6B7280' }}>NoiDemoliamo</button>
               {/* ⭐ 12/08 (mockup approvato): la SPIA ROSSA conta le note del
                   demolitore non ancora lette; si azzera aprendo la linguetta */}
-              <button onClick={() => setCanale('demolitore')} style={{ position: 'relative', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer', border: `1.5px solid ${canale === 'demolitore' ? '#BFDBFE' : '#E5E7EB'}`, background: canale === 'demolitore' ? '#EFF6FF' : '#fff', color: canale === 'demolitore' ? '#1D4ED8' : '#6B7280' }}>
+              <button onClick={() => setCanale('demolitore')} style={{ position: 'relative', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer', border: `1.5px solid ${canale === 'demolitore' ? '#BFDBFE' : '#E5E7EB'}`, background: canale === 'demolitore' ? '#EFF6FF' : '#fff', color: canale === 'demolitore' ? '#1D4ED8' : '#6B7280' }}>
                 Demolitore
                 {spiaNote > 0 && (
-                  <span style={{ position: 'absolute', top: -6, right: -6, minWidth: 16, height: 16, borderRadius: 999, background: '#DC2626', color: '#fff', fontSize: 9, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff', padding: '0 4px' }}>{spiaNote}</span>
+                  <span style={{ position: 'absolute', top: -6, right: -6, minWidth: 16, height: 16, borderRadius: 999, background: '#DC2626', color: '#fff', fontSize: 11, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px solid #fff', padding: '0 4px' }}>{spiaNote}</span>
                 )}
               </button>
             </div>
@@ -319,7 +319,7 @@ export default function CronologiaNote({ praticaId, praticaCreataIl, refreshKey,
                   <DettaglioVoce>
                     {firma && <span style={{ fontWeight: 700, color: '#1D4ED8' }}>{firma}: </span>}
                     {statoRipresa ? (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', background: statoRipresa.bg, color: statoRipresa.text, fontSize: 10.5, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>{statoRipresa.label}</span>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', background: statoRipresa.bg, color: statoRipresa.text, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>{statoRipresa.label}</span>
                     ) : testoMostrato}
                   </DettaglioVoce>
                 )}
@@ -349,7 +349,7 @@ export default function CronologiaNote({ praticaId, praticaCreataIl, refreshKey,
       <div style={{ flex: 1.25, minWidth: 250, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
           <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
-          <span style={{ fontSize: 12, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
         </div>
         {corpo}
       </div>
@@ -366,8 +366,8 @@ export default function CronologiaNote({ praticaId, praticaCreataIl, refreshKey,
       <div style={{ position: 'relative', flexShrink: 0, width: espansa ? 470 : 340, height: espansa ? 'min(600px, calc(100vh - 32px))' : 430, maxWidth: 'calc(100vw - 32px)', background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 16, boxShadow: '0 16px 44px rgba(15,23,42,0.28)', overflow: 'hidden', display: 'flex', flexDirection: 'column', transition: 'width .2s ease, height .2s ease' }}>
         <div style={{ background: 'linear-gradient(90deg,#1D4ED8,#2563EB)', color: '#fff', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="text-[12.5px] font-bold truncate">{titolo || 'Cronologia e note'}</div>
-            <div className="text-[10px]" style={{ color: '#BFDBFE' }}>la vedi solo tu</div>
+            <div className="text-[13.5px] font-bold truncate">{titolo || 'Cronologia e note'}</div>
+            <div className="text-[11.5px]" style={{ color: '#BFDBFE' }}>la vedi solo tu</div>
           </div>
           <button onClick={() => setEspansa(e => !e)} aria-label={espansa ? 'Rimpicciolisci' : 'Ingrandisci'} title={espansa ? 'Rimpicciolisci' : 'Ingrandisci'} className="flex-shrink-0 flex items-center justify-center transition-colors hover:bg-white/30" style={{ width: 22, height: 22, borderRadius: 7, background: 'rgba(255,255,255,0.18)', border: 'none', cursor: 'pointer' }}>
             {espansa ? (
@@ -398,7 +398,7 @@ export default function CronologiaNote({ praticaId, praticaCreataIl, refreshKey,
         <p style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 700, color: '#0F1B33', margin: 0, flex: 1, minWidth: 0 }}>
           <span style={{ width: 3, height: 15, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
           Cronologia e note
-          <span className="truncate" style={{ fontWeight: 400, fontSize: 11, color: '#64748b' }}>
+          <span className="truncate" style={{ fontWeight: 400, fontSize: 12, color: '#64748b' }}>
             {note.length > 0 ? `· ultima: ${fmtGiorno(note[0].creato_il)} ${fmtOra(note[0].creato_il)}` : '· le vedi solo tu'}
           </span>
         </p>

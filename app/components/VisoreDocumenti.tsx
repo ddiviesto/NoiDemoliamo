@@ -120,14 +120,14 @@ export function ZoomImg({ src, alt, badge }: { src: string; alt: string; badge?:
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', transform: `translate(${t.x}px, ${t.y}px) scale(${t.s})`, transformOrigin: 'center center', userSelect: 'none' }}
       />
       {badge && (
-        <span style={{ position: 'absolute', top: 8, left: 8, background: 'rgba(15,23,42,0.65)', color: '#fff', fontSize: 10, fontWeight: 700, letterSpacing: 0.5, borderRadius: 20, padding: '2px 9px', zIndex: 2 }}>{badge}</span>
+        <span style={{ position: 'absolute', top: 8, left: 8, background: 'rgba(15,23,42,0.65)', color: '#fff', fontSize: 11.5, fontWeight: 700, letterSpacing: 0.5, borderRadius: 20, padding: '2px 9px', zIndex: 2 }}>{badge}</span>
       )}
       {/* Barretta di zoom sempre visibile */}
       <div data-barra-zoom style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 8, display: 'flex', alignItems: 'center', gap: 2, background: 'rgba(15,23,42,0.72)', borderRadius: 999, padding: 3, zIndex: 2 }}>
         <button type="button" onClick={() => zoomStep(-1)} style={bottoneBarra}>−</button>
-        <span style={{ color: '#fff', fontSize: 10.5, fontWeight: 700, minWidth: 40, textAlign: 'center' }}>{Math.round(t.s * 100)}%</span>
+        <span style={{ color: '#fff', fontSize: 12, fontWeight: 700, minWidth: 40, textAlign: 'center' }}>{Math.round(t.s * 100)}%</span>
         <button type="button" onClick={() => zoomStep(1)} style={bottoneBarra}>+</button>
-        <button type="button" onClick={() => setT({ s: 1, x: 0, y: 0 })} style={{ ...bottoneBarra, width: 'auto', padding: '0 9px', fontSize: 10 }}>Adatta</button>
+        <button type="button" onClick={() => setT({ s: 1, x: 0, y: 0 })} style={{ ...bottoneBarra, width: 'auto', padding: '0 9px', fontSize: 11.5 }}>Adatta</button>
       </div>
     </div>
   )
@@ -176,8 +176,8 @@ export function PdfZoom({ src, badge }: { src: string; badge?: string }) {
   // Sul palco scuro (27/07): niente sfondi chiari, testi e rotellina in chiaro
   if (errore) return (
     <div style={{ width: '100%', height: '100%', borderRadius: 12, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-      <p style={{ fontSize: 12, color: '#E2E8F0' }}>Non riesco a mostrare questo PDF qui.</p>
-      <a href={src} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, fontWeight: 700, color: '#BFDBFE', textDecoration: 'underline' }}>Aprilo in un&apos;altra scheda</a>
+      <p style={{ fontSize: 13, color: '#E2E8F0' }}>Non riesco a mostrare questo PDF qui.</p>
+      <a href={src} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, fontWeight: 700, color: '#BFDBFE', textDecoration: 'underline' }}>Aprilo in un&apos;altra scheda</a>
     </div>
   )
   if (!pagine) return (
@@ -194,7 +194,7 @@ export function PdfZoom({ src, badge }: { src: string; badge?: string }) {
           <button type="button" onClick={() => setPagina(p => (p - 1 + pagine.length) % pagine.length)} style={bottonePag} aria-label="Pagina precedente">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
           </button>
-          <span style={{ color: '#fff', fontSize: 10.5, fontWeight: 700, padding: '0 4px' }}>Pag. {pagina + 1}/{pagine.length}</span>
+          <span style={{ color: '#fff', fontSize: 12, fontWeight: 700, padding: '0 4px' }}>Pag. {pagina + 1}/{pagine.length}</span>
           <button type="button" onClick={() => setPagina(p => (p + 1) % pagine.length)} style={bottonePag} aria-label="Pagina successiva">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
           </button>
@@ -398,8 +398,8 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
   const files = voce.tipo === 'doc' ? voce.doc.files : []
   const nScelte = voci.filter(v => scelte.has(chiaveVoce(v))).length
   const nDocs = documenti.length
-  const miStile: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: 9, width: '100%', textAlign: 'left', background: 'none', border: 'none', borderRadius: 8, padding: '8px 10px', fontSize: 12.5, color: '#1E293B', fontWeight: 600, cursor: 'pointer' }
-  const mdescStile: React.CSSProperties = { display: 'block', fontSize: 10.5, fontWeight: 400, color: '#8A94A3', marginTop: 1 }
+  const miStile: React.CSSProperties = { display: 'flex', alignItems: 'flex-start', gap: 9, width: '100%', textAlign: 'left', background: 'none', border: 'none', borderRadius: 8, padding: '8px 10px', fontSize: 13.5, color: '#1E293B', fontWeight: 600, cursor: 'pointer' }
+  const mdescStile: React.CSSProperties = { display: 'block', fontSize: 12, fontWeight: 400, color: '#8A94A3', marginTop: 1 }
 
   return (
     // Il visore è un PANNELLO che SCIVOLA DA DESTRA a tutta altezza — la
@@ -421,14 +421,14 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
           </span>
           <span style={{ minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#1D4ED8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{[targa, veicolo].filter(Boolean).join(' · ') || 'Documenti'}</span>
-            {cliente && <span style={{ display: 'block', fontSize: 11.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{cliente}</span>}
+            {cliente && <span style={{ display: 'block', fontSize: 12.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{cliente}</span>}
           </span>
           <span style={{ flex: 1 }} />
           <span style={{ position: 'relative', flexShrink: 0 }}>
             <button
               onClick={e => { e.stopPropagation(); setMenuScarica(m => !m) }}
               disabled={pdfInCorso}
-              style={{ display: 'flex', alignItems: 'center', gap: 7, background: '#fff', border: '1.5px solid #BFDBFE', borderRadius: 999, padding: '6px 13px', fontSize: 11.5, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer', opacity: pdfInCorso ? 0.6 : 1 }}
+              style={{ display: 'flex', alignItems: 'center', gap: 7, background: '#fff', border: '1.5px solid #BFDBFE', borderRadius: 999, padding: '6px 13px', fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', cursor: 'pointer', opacity: pdfInCorso ? 0.6 : 1 }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
               {pdfInCorso ? 'Preparo il PDF…' : 'Scarica'}
@@ -456,7 +456,7 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
               compaiono le caselle e il clic sceglie la voce. Niente pallini
               di stato: qui è tutto già approvato */}
           <div style={{ width: 262, borderRight: '1px solid #E0E4EB', background: '#ECEEF2', overflowY: 'auto', overscrollBehavior: 'contain', padding: '10px 0', flexShrink: 0 }}>
-            <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '0 16px 8px' }}>DOCUMENTI · {nDocs}</div>
+            <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '0 16px 8px' }}>DOCUMENTI · {nDocs}</div>
             {documenti.map((doc, i) => {
               const v = voci[i]
               const attiva = i === visoreIdx
@@ -469,7 +469,7 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
                   title={doc.titolo}
                   style={{
                     width: '100%', textAlign: 'left', display: 'flex', alignItems: 'center', gap: 9,
-                    padding: '7px 14px', fontSize: 12, border: 'none', cursor: 'pointer',
+                    padding: '7px 14px', fontSize: 13, border: 'none', cursor: 'pointer',
                     background: attiva ? '#EFF6FF' : 'transparent', boxShadow: attiva ? 'inset 3px 0 0 #2563eb' : 'none',
                     color: attiva ? '#1D4ED8' : '#374151', fontWeight: attiva ? 600 : 400,
                   }}
@@ -490,7 +490,7 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
             {/* Le FOTO sono SOLO MINIATURE, griglia pulita di immagini */}
             {foto.length > 0 && (
               <>
-                <div style={{ fontSize: 10, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '10px 16px 8px', borderTop: '1px solid #EEF1F5', marginTop: 8 }}>FOTO DEL VEICOLO · {foto.length}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6, padding: '10px 16px 8px', borderTop: '1px solid #EEF1F5', marginTop: 8 }}>FOTO DEL VEICOLO · {foto.length}</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '0 14px 8px' }}>
                   {foto.map((url, idx) => {
                     const i = nDocs + idx
@@ -523,7 +523,7 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '12px 16px', minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 9, minWidth: 0 }}>
               <span style={{ fontWeight: 600, fontSize: 13.5, color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{titoloVoce(voce)}</span>
-              <span style={{ fontSize: 11, color: '#9AA7B5', flexShrink: 0 }}>{visoreIdx + 1} di {voci.length}</span>
+              <span style={{ fontSize: 12, color: '#9AA7B5', flexShrink: 0 }}>{visoreIdx + 1} di {voci.length}</span>
             </div>
 
             {/* PALCO grigio ardesia: FILE (fronte/retro affiancati) o FOTO
@@ -560,16 +560,16 @@ export default function VisoreDocumenti({ apriTrigger, documenti, foto, targa, v
               </button>
             </div>
 
-            {pdfErrore && <p style={{ fontSize: 11.5, fontWeight: 600, color: '#C0392B', marginTop: 8 }}>{pdfErrore}</p>}
+            {pdfErrore && <p style={{ fontSize: 12.5, fontWeight: 600, color: '#C0392B', marginTop: 8 }}>{pdfErrore}</p>}
 
             {/* BARRA DI SELEZIONE: solo Annulla e Scarica PDF col conteggio */}
             {selezione && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 14, marginTop: 12, minHeight: 34 }}>
-                <button onClick={() => { setSelezione(false); setScelte(new Set()); setPdfErrore(null) }} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 12.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
+                <button onClick={() => { setSelezione(false); setScelte(new Set()); setPdfErrore(null) }} style={{ background: 'none', border: 'none', color: '#5B6779', fontSize: 13.5, fontWeight: 600, cursor: 'pointer' }}>Annulla</button>
                 <button
                   onClick={() => scaricaPdf(voci.filter(v => scelte.has(chiaveVoce(v))))}
                   disabled={nScelte === 0 || pdfInCorso}
-                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563EB', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 15px', fontSize: 12.5, fontWeight: 700, cursor: 'pointer', opacity: nScelte === 0 || pdfInCorso ? 0.5 : 1 }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 6, background: '#2563EB', color: '#fff', border: 'none', borderRadius: 9, padding: '8px 15px', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', opacity: nScelte === 0 || pdfInCorso ? 0.5 : 1 }}
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
                   {pdfInCorso ? 'Preparo il PDF…' : `Scarica PDF (${nScelte})`}

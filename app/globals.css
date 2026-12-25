@@ -103,8 +103,12 @@ html.area-lavoro *::-webkit-scrollbar-thumb:hover { background: #A8B2C1; }
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* ⭐ 25/12: un carattere solo per tutti i testi (caricato in layout.tsx) */
+  --font-sans: var(--font-testi), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-testi), Arial, Helvetica, sans-serif;
+  /* ⭐ 25/12 (Davide): testi piccoli più grandi, text-xs passa da 12 a 13 */
+  --text-xs: 13px;
+  --text-xs--line-height: 1.35;
 }
 
 /* ⭐ 28/07: il sito è SOLO chiaro — il tema scuro del telefono rendeva NERO
@@ -113,7 +117,7 @@ html.area-lavoro *::-webkit-scrollbar-thumb:hover { background: #A8B2C1; }
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-testi), Arial, Helvetica, sans-serif;
 }
 
 /* ⭐ 29/07 (mockup B approvato da Davide): IL BOTTONE BLU DI PAGINA — pillola
@@ -242,8 +246,6 @@ body {
 /* ⭐ 19/08 (Davide: "i testi piccoli non si leggono"): su PC il flusso alza
    le misure minime — nessun testo sotto i 13px. */
 @media (min-width: 640px) {
-  .flusso-scena .text-\[10px\] { font-size: 12.5px; }
-  .flusso-scena .text-\[10\.5px\] { font-size: 12.5px; }
   .flusso-scena .text-\[11px\] { font-size: 13px; }
   .flusso-scena .text-\[11\.5px\] { font-size: 13px; }
   .flusso-scena .text-\[12px\] { font-size: 13.5px; }
@@ -299,7 +301,7 @@ body {
 /* l'etichetta sopra il campo, fuori dalla pillola */
 .campo-etichetta {
   display: block;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: #4A5A75;
   line-height: 1.2;
@@ -408,7 +410,7 @@ body {
 @media (min-width: 640px) {
   .flusso-scena .campo-pillola { font-size: 15.5px; }
   .flusso-scena .campo-pillola--grande { font-size: 19px; }
-  .flusso-scena .campo-aiuto { font-size: 13px; }
+  .flusso-scena .campo-aiuto { font-size: 14px; }
 }
 
 /* Le scelte in fila: sul TELEFONO quelle con l'etichetta lunga si
@@ -600,8 +602,8 @@ body {
      con la testata bianca numerata; la casella stessa non ha più bordo */
   .doc-casella { border: none; background: transparent; border-radius: 0; }
   .doc-tessera { border: 1.5px solid #E5E9F0; border-radius: 14px; overflow: hidden; background: #F5F7FB; transition: border-color .16s, background .16s, box-shadow .16s; }
-  .doc-tessera-cap { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #fff; border-bottom: 1px solid #E5E9F0; font-size: 11.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #4B5A72; transition: background .16s, color .16s; }
-  .doc-tessera-cap b { width: 20px; height: 20px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .doc-tessera-cap { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #fff; border-bottom: 1px solid #E5E9F0; font-size: 12.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #4B5A72; transition: background .16s, color .16s; }
+  .doc-tessera-cap b { width: 20px; height: 20px; border-radius: 999px; background: #2563EB; color: #fff; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .doc-tessera--piena { background: #fff; }
   .doc-tessera--piena .doc-tessera-cap b { background: #1F7A43; }
   .doc-tessera--attesa { background: #FAFBFD; }
@@ -656,6 +658,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .foglio-velo, .foglio-sale, .nuvola-entra { animation: none; }
 }
+
 
 
 

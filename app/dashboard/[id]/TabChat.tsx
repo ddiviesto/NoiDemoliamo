@@ -111,7 +111,7 @@ export default function TabChat({ pratica, onMessaggiLetti }: Props) {
         <button
           onClick={() => setSubTab('admin')}
           className="transition-all"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '6px 13px', cursor: 'pointer',
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '6px 13px', cursor: 'pointer',
             background: subTab === 'admin' ? '#DBEAFE' : '#fff',
             border: `1.5px solid ${subTab === 'admin' ? '#BFDBFE' : '#E5E7EB'}`,
             color: subTab === 'admin' ? '#1D4ED8' : '#5F6C7E' }}
@@ -122,7 +122,7 @@ export default function TabChat({ pratica, onMessaggiLetti }: Props) {
         <button
           onClick={() => setSubTab('demolitore')}
           className="transition-all"
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '6px 13px', cursor: 'pointer',
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '6px 13px', cursor: 'pointer',
             background: subTab === 'demolitore' ? '#DBEAFE' : '#fff',
             border: `1.5px solid ${subTab === 'demolitore' ? '#BFDBFE' : '#E5E7EB'}`,
             color: subTab === 'demolitore' ? '#1D4ED8' : '#5F6C7E' }}
@@ -168,7 +168,7 @@ function PlaceholderPrimaAssegnazione() {
       <p className="text-xs text-gray-500 max-w-xs leading-relaxed">
         Non appena assegneremo un demolitore alla tua pratica, potrai parlare con lui da qui per organizzare il ritiro.
       </p>
-      <div className="mt-4 bg-blue-50 rounded-xl px-3 py-2 text-[11px] text-blue-700 max-w-xs flex items-start gap-1.5">
+      <div className="mt-4 bg-blue-50 rounded-xl px-3 py-2 text-[12px] text-blue-700 max-w-xs flex items-start gap-1.5">
         <span className="flex-shrink-0 mt-0.5">
           <IconaInfo size={13} color="#1d4ed8" />
         </span>
@@ -189,7 +189,7 @@ function PlaceholderArchiviata() {
       <p className="text-xs text-gray-500 max-w-xs leading-relaxed">
         Il demolitore ha completato il suo lavoro e caricato il certificato di rottamazione. La chat è stata archiviata.
       </p>
-      <div className="mt-4 bg-blue-50 rounded-xl px-3 py-2 text-[11px] text-blue-700 max-w-xs flex items-start gap-1.5">
+      <div className="mt-4 bg-blue-50 rounded-xl px-3 py-2 text-[12px] text-blue-700 max-w-xs flex items-start gap-1.5">
         <span className="flex-shrink-0 mt-0.5">
           <IconaInfo size={13} color="#1d4ed8" />
         </span>
@@ -319,7 +319,7 @@ function Chat({
         </div>
         <div className="flex-1 min-w-0">
           <div style={{ fontSize: 14, fontWeight: 700, color: '#111827' }}>{headerNome}</div>
-          <div style={{ fontSize: 11, color: '#6B7280', marginTop: 1, display: 'flex', alignItems: 'center', gap: 5 }}>
+          <div style={{ fontSize: 12, color: '#6B7280', marginTop: 1, display: 'flex', alignItems: 'center', gap: 5 }}>
             <span style={{ width: 7, height: 7, borderRadius: 999, background: '#22C55E', flexShrink: 0 }} />
             {headerSubtitle}
           </div>
@@ -339,7 +339,7 @@ function Chat({
               )}
             </span>
             <div style={{ fontSize: 13.5, fontWeight: 700, color: '#111827' }}>{isAdmin ? 'Siamo qui per te' : 'Organizza il ritiro'}</div>
-            <p style={{ fontSize: 11.5, color: '#6B7280', lineHeight: 1.5, maxWidth: 240, margin: 0 }}>
+            <p style={{ fontSize: 12.5, color: '#6B7280', lineHeight: 1.5, maxWidth: 240, margin: 0 }}>
               {isAdmin ? 'Scrivici per qualsiasi dubbio sulla tua pratica: ti rispondiamo subito.' : 'Scrivi al demolitore per accordarvi su giorno e ora del ritiro.'}
             </p>
           </div>
@@ -349,13 +349,13 @@ function Chat({
             return (
               <div key={m.id} className={`flex ${isMio ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className="max-w-[78%] px-3 py-2 text-[13px] leading-relaxed"
+                  className="max-w-[78%] px-3 py-2 text-[13.5px] leading-relaxed"
                   style={isMio
                     ? { background: '#2563eb', color: '#fff', borderRadius: 16, borderBottomRightRadius: 6 }
                     : { background: '#F1F4F8', color: '#1E293B', borderRadius: 16, borderBottomLeftRadius: 6 }}
                 >
                   {m.testo}
-                  <span style={{ display: 'block', fontSize: 9.5, marginTop: 3, opacity: 0.65, textAlign: 'right' }}>
+                  <span style={{ display: 'block', fontSize: 11.5, marginTop: 3, opacity: 0.65, textAlign: 'right' }}>
                     {new Date(m.creato_il).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
@@ -376,7 +376,7 @@ function Chat({
           onKeyDown={e => e.key === 'Enter' && invia()}
           placeholder="Scrivi un messaggio…"
           disabled={inviando}
-          className="flex-1 rounded-full px-4 py-2.5 text-base sm:text-[13px] text-gray-900 outline-none focus:border-blue-500 disabled:opacity-50 placeholder:text-gray-500"
+          className="flex-1 rounded-full px-4 py-2.5 text-base sm:text-[13.5px] text-gray-900 outline-none focus:border-blue-500 disabled:opacity-50 placeholder:text-gray-500"
           style={{ border: '1.5px solid #D6DBE3' }}
         />
         <button

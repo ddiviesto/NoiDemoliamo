@@ -451,7 +451,7 @@ function BannerStep({ stepKey, curIdx, total, tipo, tipoAltro, intestazione, onB
           <Icona />
         </div>
         <div className="flex flex-col min-w-0">
-          <div className="text-[10px] font-semibold uppercase tracking-widest text-blue-100">
+          <div className="text-[11.5px] font-semibold uppercase tracking-widest text-blue-100">
             Passo {curIdx + 1} di {total}
           </div>
           <div className="text-sm font-semibold leading-tight truncate">{meta.titoloBanner}</div>
@@ -952,7 +952,7 @@ export default function IniziaPage() {
                         type="button"
                         onClick={() => { update({ indirizzo: '', spazioCarroAttrezzi: null, spazioCarroAttrezziNote: '' }); setIndirizzoConfermato(false); setDatiIndirizzoExtra(null); setErroreSpazio(false) }}
                         className="flex-shrink-0 transition-colors hover:bg-blue-100"
-                        style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}
+                        style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}
                       >
                         Cambia
                       </button>
@@ -1209,7 +1209,7 @@ export default function IniziaPage() {
                 </span>
                 <span>
                   <span className="block text-[13.5px] font-bold text-blue-900">Il debito non si cancella</span>
-                  <span className="block text-[12.5px] text-[#37507E] leading-snug mt-0.5">La demolizione toglie il veicolo dalla circolazione, ma <strong className="text-blue-900">il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</span>
+                  <span className="block text-[13.5px] text-[#37507E] leading-snug mt-0.5">La demolizione toglie il veicolo dalla circolazione, ma <strong className="text-blue-900">il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</span>
                 </span>
               </div>
             )}
@@ -1321,19 +1321,19 @@ export default function IniziaPage() {
             <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
               <div className="flex items-center gap-2 mb-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-                <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
+                <span className="text-[13.5px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
               </div>
               <div className="flex items-start gap-2 mb-2 pb-2" style={{ borderBottom: '1px solid #BFDBFE' }}>
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-                <span className="text-[13px] leading-relaxed font-semibold" style={{ color: '#1E3A8A' }}><strong>Non è il libretto di circolazione</strong>: è un documento a parte.</span>
+                <span className="text-[13.5px] leading-relaxed font-semibold" style={{ color: '#1E3A8A' }}><strong>Non è il libretto di circolazione</strong>: è un documento a parte.</span>
               </div>
               <div className="flex items-start gap-2 mb-1.5">
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-                <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio di proprietà <strong>prima di ottobre 2015</strong>: foglio <strong>cartaceo</strong> con stemma ACI in alto.</span>
+                <span className="text-[13.5px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio di proprietà <strong>prima di ottobre 2015</strong>: foglio <strong>cartaceo</strong> con stemma ACI in alto.</span>
               </div>
               <div className="flex items-start gap-2">
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-                <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
+                <span className="text-[13.5px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
               </div>
             </div>
             {erroreCdc && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
@@ -1400,7 +1400,7 @@ export default function IniziaPage() {
             <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
               <div className="flex items-center gap-2 mb-2">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-                <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Cosa succede dopo</span>
+                <span className="text-[13.5px] font-bold" style={{ color: '#1E3A8A' }}>Cosa succede dopo</span>
               </div>
               <div className="flex flex-col gap-2">
                 {[
@@ -1410,10 +1410,10 @@ export default function IniziaPage() {
                   <>Documenti ok: fissiamo insieme il <strong>ritiro gratuito a domicilio</strong></>,
                 ].map((testo, i) => (
                   <div key={i} className="flex items-start gap-2.5">
-                    <div className="rounded-full flex items-center justify-center flex-shrink-0 text-[11.5px] font-bold" style={{ width: 22, height: 22, background: '#fff', border: '1.5px solid #93C5FD', color: '#1D4ED8' }}>
+                    <div className="rounded-full flex items-center justify-center flex-shrink-0 text-[12.5px] font-bold" style={{ width: 22, height: 22, background: '#fff', border: '1.5px solid #93C5FD', color: '#1D4ED8' }}>
                       {i + 1}
                     </div>
-                    <span className="mt-0.5 text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>{testo}</span>
+                    <span className="mt-0.5 text-[13.5px] leading-relaxed" style={{ color: '#1E3A8A' }}>{testo}</span>
                   </div>
                 ))}
               </div>
@@ -1489,22 +1489,22 @@ export default function IniziaPage() {
               {/* Benefit account (solo per chi si registra ora) */}
               {!utenteLoggato && !giaRegistrata && (
               <div>
-                <div className="text-[11px] font-bold text-blue-900 text-center mb-2">Col tuo account gratuito hai:</div>
+                <div className="text-[12px] font-bold text-blue-900 text-center mb-2">Col tuo account gratuito hai:</div>
                 <div className="flex items-center justify-center gap-4 flex-wrap">
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-blue-900">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-blue-900">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600 flex-shrink-0">
                       <rect x="3" y="4" width="18" height="16" rx="2"/>
                       <line x1="3" y1="10" x2="21" y2="10"/>
                     </svg>
                     Area personale
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-blue-900">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-blue-900">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600 flex-shrink-0">
                       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                     </svg>
                     Chat col demolitore
                   </div>
-                  <div className="flex items-center gap-1.5 text-[10px] font-semibold text-blue-900">
+                  <div className="flex items-center gap-1.5 text-[11.5px] font-semibold text-blue-900">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-blue-600 flex-shrink-0">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                       <polyline points="9 15 11 17 15 13"/>

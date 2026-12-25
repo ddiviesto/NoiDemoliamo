@@ -116,7 +116,7 @@ export default function AdminSidebar({ attivo, extra }: { attivo: Sezione; extra
         
         <div>
           <div className="leading-none"><Marchio misura={17} chiaro /></div>
-          <div className="text-[10px] font-semibold uppercase tracking-wide mt-1" style={{ color: '#BFDBFE' }}>Admin</div>
+          <div className="text-[11.5px] font-semibold uppercase tracking-wide mt-1" style={{ color: '#BFDBFE' }}>Admin</div>
         </div>
       </div>
 
@@ -191,7 +191,7 @@ export default function AdminSidebar({ attivo, extra }: { attivo: Sezione; extra
                 {candidatiPulizia.map(u => (
                   <div key={u.id} className="flex items-center justify-between px-3 py-2 text-sm">
                     <span className="text-gray-800">{u.nome || 'Senza nome'}</span>
-                    <span className="text-[11px] text-gray-400">{u.tipo || 'cliente'}</span>
+                    <span className="text-[12px] text-gray-400">{u.tipo || 'cliente'}</span>
                   </div>
                 ))}
               </div>

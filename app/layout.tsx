@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Radio_Canada_Big } from "next/font/google";
 import "./globals.css";
 import { RegistraApp } from "./components/InstallaApp";
 
@@ -10,6 +10,15 @@ const marchio = Outfit({
   subsets: ["latin"],
   weight: ["500", "800"],   // "Noi" leggero + "Demoliamo" pieno
   variable: "--font-marchio",
+  display: "swap",
+});
+
+// ⭐ 25/12 (scelto da Davide sul mockup "carattere-del-sito"): IL CARATTERE DI
+// TUTTI I TESTI, uguale in ogni pagina: sito, moduli, area cliente, admin e
+// demolitore. Prima era Arial. I pesi vanno da 400 a 700.
+const testi = Radio_Canada_Big({
+  subsets: ["latin"],
+  variable: "--font-testi",
   display: "swap",
 });
 
@@ -39,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it" className={`h-full antialiased ${marchio.variable}`}>
+    <html lang="it" className={`h-full antialiased ${marchio.variable} ${testi.variable}`}>
       <body className="min-h-full flex flex-col"><RegistraApp />{children}</body>
     </html>
   );

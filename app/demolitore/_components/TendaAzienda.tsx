@@ -82,7 +82,7 @@ export default function TendaAzienda({ aperta, onChiudi }: {
           <div className="flex-1 min-w-0">
             {/* La voce è appena stata cliccata: "La tua azienda" fa da
                 scrittina, il protagonista è il NOME del demolitore */}
-            <div className="text-[9.5px] font-bold uppercase" style={{ letterSpacing: '0.1em', color: '#5B6779' }}>La tua azienda</div>
+            <div className="text-[11.5px] font-bold uppercase" style={{ letterSpacing: '0.1em', color: '#5B6779' }}>La tua azienda</div>
             <div className="text-[15px] font-semibold leading-tight truncate" style={{ color: '#3E4C63', marginTop: 1 }}>{profilo?.ragione_sociale || '…'}</div>
           </div>
           <button onClick={onChiudi} aria-label="Chiudi" className="w-8 h-8 rounded-full bg-white flex items-center justify-center flex-shrink-0 transition-colors hover:bg-blue-50" style={{ border: '1.5px solid #DBEAFE' }}>
@@ -133,7 +133,7 @@ function Scheda({ titolo, icona, children }: { titolo: string; icona: React.Reac
     <div className="bg-white overflow-hidden" style={{ border: '1.5px solid #E5E7EB', borderRadius: 14 }}>
       <div className="flex items-center gap-2.5" style={{ padding: '10px 13px 8px' }}>
         <div className="w-8 h-8 rounded-[9px] flex items-center justify-center flex-shrink-0" style={{ background: '#DBEAFE' }}>{icona}</div>
-        <span className="text-[13px] font-bold" style={{ color: '#111827' }}>{titolo}</span>
+        <span className="text-[13.5px] font-bold" style={{ color: '#111827' }}>{titolo}</span>
       </div>
       <div style={{ padding: '0 13px 9px' }}>{children}</div>
     </div>
@@ -143,7 +143,7 @@ function Scheda({ titolo, icona, children }: { titolo: string; icona: React.Reac
 // Riga dato in famiglia: etichetta scura a sinistra, valore grigio a destra
 function RigaDato({ k, v }: { k: string; v: string | null | undefined }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 text-[12px]" style={{ padding: '6.5px 0', borderBottom: '1px solid #F5F7FA' }}>
+    <div className="flex items-baseline justify-between gap-3 text-[13px]" style={{ padding: '6.5px 0', borderBottom: '1px solid #F5F7FA' }}>
       <span className="font-semibold flex-shrink-0" style={{ color: '#1E293B' }}>{k}</span>
       <span className="text-right break-words min-w-0" style={{ color: '#6B7280' }}>{v || '—'}</span>
     </div>

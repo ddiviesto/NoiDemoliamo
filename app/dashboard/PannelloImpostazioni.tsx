@@ -253,7 +253,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
   // ⭐ 28/07 (mockup approvato): come le righe del CRM — etichetta scura
   // in evidenza, valore grigio leggero (prima era il contrario)
   function etichetta(testo: string) {
-    return <div style={{ fontSize: 12, fontWeight: 600, color: '#1E293B' }}>{testo}</div>
+    return <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{testo}</div>
   }
 
   // ⭐ 29/07 (mockup approvato dal giro iPhone): in LETTURA la riga resta
@@ -279,10 +279,10 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
           <div className="flex items-center gap-2.5">
             <div style={{ flex: 1, minWidth: 0 }}>
               {etichetta(opts.label)}
-              <div style={{ marginTop: 2, fontSize: 12.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{opts.valore}</div>
+              <div style={{ marginTop: 2, fontSize: 13.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{opts.valore}</div>
             </div>
             {/* ⭐ 28/07 (mockup approvato): l'azione è un link blu sottolineato */}
-            <button onClick={opts.onApri} className="flex-shrink-0 transition-colors hover:text-blue-800" style={{ background: 'none', border: 'none', color: '#1D4ED8', fontSize: 11.5, fontWeight: 600, textDecoration: 'underline', padding: '5px 2px', cursor: 'pointer' }}>
+            <button onClick={opts.onApri} className="flex-shrink-0 transition-colors hover:text-blue-800" style={{ background: 'none', border: 'none', color: '#1D4ED8', fontSize: 12.5, fontWeight: 600, textDecoration: 'underline', padding: '5px 2px', cursor: 'pointer' }}>
               {opts.azione}
             </button>
           </div>
@@ -291,12 +291,12 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
             {etichetta(opts.label)}
             <div style={{ marginTop: 8 }}>{opts.campi}</div>
             {opts.campiExtra && <div style={{ marginTop: 8 }}>{opts.campiExtra}</div>}
-            {opts.hint && <div style={{ fontSize: 11, color: '#9AA7B5', marginTop: 7, lineHeight: 1.45 }}>{opts.hint}</div>}
+            {opts.hint && <div style={{ fontSize: 12, color: '#9AA7B5', marginTop: 7, lineHeight: 1.45 }}>{opts.hint}</div>}
             <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', marginTop: 10 }}>
-              <button onClick={() => setSezione(null)} disabled={busy} className="transition-colors hover:bg-gray-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>
+              <button onClick={() => setSezione(null)} disabled={busy} className="transition-colors hover:bg-gray-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>
                 Annulla
               </button>
-              <button onClick={opts.onSalva} disabled={busy} className="transition-all hover:brightness-105 disabled:opacity-50" style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}>
+              <button onClick={opts.onSalva} disabled={busy} className="transition-all hover:brightness-105 disabled:opacity-50" style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}>
                 {busy ? 'Salvo…' : (opts.testoSalva || 'Salva')}
               </button>
             </div>
@@ -364,7 +364,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
 
           {/* Esito operazioni */}
           {esito && (
-            <div className="mx-4 mt-3 rounded-xl px-3 py-2.5 text-[12px]" style={esito.tipo === 'ok'
+            <div className="mx-4 mt-3 rounded-xl px-3 py-2.5 text-[13px]" style={esito.tipo === 'ok'
               ? { background: '#DCF3E4', color: '#1F7A43', border: '1px solid #C8E6D5' }
               : { background: '#FBE2E2', color: '#9B1C1C', border: '1px solid #F3C8C8' }}>
               {esito.testo}
@@ -372,7 +372,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
           )}
 
           {/* ====== I TUOI DATI: lettura pulita, modifica col tasto ====== */}
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.6, color: '#9AA7B5', padding: '14px 16px 7px' }}>I TUOI DATI</div>
+          <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.6, color: '#9AA7B5', padding: '14px 16px 7px' }}>I TUOI DATI</div>
 
           {riga({
             label: 'Nome e cognome',
@@ -420,7 +420,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
           })}
 
           {/* ====== ALTRO ====== */}
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.6, color: '#9AA7B5', padding: '14px 16px 7px' }}>ALTRO</div>
+          <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.6, color: '#9AA7B5', padding: '14px 16px 7px' }}>ALTRO</div>
 
           {/* ⭐ 05/10 (mockup approvato): "Installa l'app" come prima voce.
               Dentro l'app installata diventa "App installata" con la spunta. */}
@@ -430,7 +430,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
               <span className="flex-1 min-w-0">
                 <span className="block text-[13.5px] font-semibold" style={{ color: '#1F7A43' }}>App installata</span>
                 {/* ⭐ 07/11: dal browser, se l'app c'è già, dice dove trovarla */}
-                {installaStato === 'gia' && <span className="block text-[11.5px] text-gray-500" style={{ marginTop: 1 }}>La trovi {doveStaLApp()}</span>}
+                {installaStato === 'gia' && <span className="block text-[12.5px] text-gray-500" style={{ marginTop: 1 }}>La trovi {doveStaLApp()}</span>}
               </span>
             </div>
           ) : (

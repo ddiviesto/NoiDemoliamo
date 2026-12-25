@@ -98,7 +98,7 @@ export default function SchedaProposta({ r, chiama, ricarica, testiSalvati }: { 
   return (
     // stessa veste delle schede accanto (SezTendinaMod)
     <div ref={scheda} style={{ flex: `0 0 ${LARGA}px`, minWidth: 0, minHeight: ALTA, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7, fontSize: 12, fontWeight: 700, color: '#0F1B33', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7, fontSize: 13, fontWeight: 700, color: '#0F1B33', flexShrink: 0 }}>
         <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
         Proposta
       </div>
@@ -110,7 +110,7 @@ export default function SchedaProposta({ r, chiama, ricarica, testiSalvati }: { 
 }
 
 // il messaggio in lettura: nel riquadro grigino, come lo leggerà il cliente
-const RIQUADRO = { background: '#F7F9FC', borderRadius: 10, padding: '8px 12px', fontSize: 12.5, lineHeight: '19px', color: '#1F2937', whiteSpace: 'pre-line' as const, overflowY: 'auto' as const, minHeight: 0 }
+const RIQUADRO = { background: '#F7F9FC', borderRadius: 10, padding: '8px 12px', fontSize: 13.5, lineHeight: '19px', color: '#1F2937', whiteSpace: 'pre-line' as const, overflowY: 'auto' as const, minHeight: 0 }
 // il campo acceso, con lo stesso filo blu dei campi in modifica del CRM
 const ACCESO = { border: '1.5px solid #60A5FA', boxShadow: '0 0 0 3px rgba(37,99,235,0.10)', borderRadius: 10, outline: 'none' }
 
@@ -226,14 +226,14 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
 
   // la pillola delle scelte e dei messaggi pronti: quella dei filtri, in piccolo
   const pillola = (testo: string, scelta: boolean, onClick: () => void) => (
-    <button key={testo} type="button" onClick={onClick} className="transition-colors hover:!border-blue-200" style={{ fontSize: 11.5, fontWeight: 600, borderRadius: 999, padding: '4px 11px', border: `1.5px solid ${scelta ? '#93C5FD' : '#E5E7EB'}`, background: scelta ? '#EFF6FF' : '#fff', color: scelta ? '#1D4ED8' : '#55637A', cursor: 'pointer', whiteSpace: 'nowrap' }}>{testo}</button>
+    <button key={testo} type="button" onClick={onClick} className="transition-colors hover:!border-blue-200" style={{ fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '4px 11px', border: `1.5px solid ${scelta ? '#93C5FD' : '#E5E7EB'}`, background: scelta ? '#EFF6FF' : '#fff', color: scelta ? '#1D4ED8' : '#55637A', cursor: 'pointer', whiteSpace: 'nowrap' }}>{testo}</button>
   )
   // i bottoni di dopo l'invio (stretti, al centro)
   const bottone = (testo: string, onClick: () => void, blu?: boolean) => (
-    <button type="button" onClick={onClick} disabled={lavoro} className={`disabled:opacity-50 transition-colors ${blu ? 'hover:!bg-blue-700' : 'hover:!bg-gray-50'}`} style={{ borderRadius: 999, fontSize: 12, fontWeight: 700, padding: blu ? '8px 20px' : '7px 16px', border: `1.5px solid ${blu ? '#2563EB' : '#E5E7EB'}`, background: blu ? '#2563EB' : '#fff', color: blu ? '#fff' : '#1F2937', cursor: 'pointer' }}>{testo}</button>
+    <button type="button" onClick={onClick} disabled={lavoro} className={`disabled:opacity-50 transition-colors ${blu ? 'hover:!bg-blue-700' : 'hover:!bg-gray-50'}`} style={{ borderRadius: 999, fontSize: 13, fontWeight: 700, padding: blu ? '8px 20px' : '7px 16px', border: `1.5px solid ${blu ? '#2563EB' : '#E5E7EB'}`, background: blu ? '#2563EB' : '#fff', color: blu ? '#fff' : '#1F2937', cursor: 'pointer' }}>{testo}</button>
   )
   const fila = { display: 'flex', gap: 8, justifyContent: 'center' }
-  const scrittaErrore = errore && <div role="alert" style={{ fontSize: 11.5, fontWeight: 600, color: '#A94444', marginTop: 7, lineHeight: 1.5, flexShrink: 0 }}>{errore}</div>
+  const scrittaErrore = errore && <div role="alert" style={{ fontSize: 12.5, fontWeight: 600, color: '#A94444', marginTop: 7, lineHeight: 1.5, flexShrink: 0 }}>{errore}</div>
 
   // ---------- la proposta già fatta: cosa, quando, la risposta ----------
   if (!daScrivere) {
@@ -262,7 +262,7 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
                 {bottone('Chiudi senza seguito', () => setConferma('chiudi'))}
               </div>
             ) : (
-              <div style={{ fontSize: 12, color: '#3E4C63', lineHeight: 1.5 }}>
+              <div style={{ fontSize: 13, color: '#3E4C63', lineHeight: 1.5 }}>
                 {conferma === 'riapri' ? 'La proposta inviata sparisce dall’area del cliente. Vai avanti?' : 'La richiesta si chiude senza seguito. Vai avanti?'}
                 <div style={{ ...fila, marginTop: 8 }}>
                   {bottone(lavoro ? 'Un attimo…' : 'Sì', () => azione({ azione: conferma }), true)}
@@ -293,15 +293,15 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
       {tipo === 'acquisto' && (
         <RigaScheda k={<label htmlFor={`cifra-${r.id}`}>La tua cifra</label>} alta>
           {/* affusolato e alto come le pillole della riga sopra (Davide, 23/11) */}
-          <label className="transition-all focus-within:!border-blue-600 focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.12)]" style={{ display: 'inline-flex', alignItems: 'baseline', gap: 5, border: '1.5px solid #BFDBFE', borderRadius: 999, background: '#fff', padding: '4px 13px', cursor: 'text', fontSize: 13, lineHeight: '16px', fontWeight: 700, color: '#0F172A' }}>
-            <input id={`cifra-${r.id}`} autoFocus={!importo} value={importo ? migliaia(importo) : ''} onChange={e => { setImporto(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 6)); setErrore(null) }} inputMode="numeric" autoComplete="off" placeholder="scrivi" className="outline-none placeholder:text-[#A9B4C4] placeholder:font-medium placeholder:text-[11.5px]" style={{ width: `${importo ? migliaia(importo).length + 0.4 : 5.4}ch`, font: 'inherit', color: 'inherit', border: 'none', background: 'none', padding: 0, textAlign: 'right' }} />
+          <label className="transition-all focus-within:!border-blue-600 focus-within:shadow-[0_0_0_3px_rgba(37,99,235,0.12)]" style={{ display: 'inline-flex', alignItems: 'baseline', gap: 5, border: '1.5px solid #BFDBFE', borderRadius: 999, background: '#fff', padding: '4px 13px', cursor: 'text', fontSize: 13.5, lineHeight: '16px', fontWeight: 700, color: '#0F172A' }}>
+            <input id={`cifra-${r.id}`} autoFocus={!importo} value={importo ? migliaia(importo) : ''} onChange={e => { setImporto(e.target.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 6)); setErrore(null) }} inputMode="numeric" autoComplete="off" placeholder="scrivi" className="outline-none placeholder:text-[#A9B4C4] placeholder:font-medium placeholder:text-[12.5px]" style={{ width: `${importo ? migliaia(importo).length + 0.4 : 5.4}ch`, font: 'inherit', color: 'inherit', border: 'none', background: 'none', padding: 0, textAlign: 'right' }} />
             <span>€</span>
           </label>
         </RigaScheda>
       )}
 
       {!tipo || !bozza ? (
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: 12, color: '#8A94A6', lineHeight: 1.55, padding: '0 22px' }}>
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: 13, color: '#8A94A6', lineHeight: 1.55, padding: '0 22px' }}>
           <span>Scegli cosa proporre.<br />Qui sotto compare il messaggio, già scritto.</span>
         </div>
       ) : (
@@ -318,7 +318,7 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
           </div>
           {inModifica ? (
             // il campo riempie lo spazio del messaggio: aprendolo la scheda non cambia altezza
-            <textarea autoFocus onFocus={e => { const fine = e.target.value.length; e.target.setSelectionRange(fine, fine) }} value={nelCampo} onChange={e => cambiaBozza({ testo: dalCampo(e.target.value), ritoccato: true })} aria-label="Messaggio per il cliente" className="w-full" style={{ ...ACCESO, flex: '1 1 0px', minHeight: 76, padding: '7px 11px', resize: 'none', fontSize: 12.5, lineHeight: '19px', color: '#111827', display: 'block' }} />
+            <textarea autoFocus onFocus={e => { const fine = e.target.value.length; e.target.setSelectionRange(fine, fine) }} value={nelCampo} onChange={e => cambiaBozza({ testo: dalCampo(e.target.value), ritoccato: true })} aria-label="Messaggio per il cliente" className="w-full" style={{ ...ACCESO, flex: '1 1 0px', minHeight: 76, padding: '7px 11px', resize: 'none', fontSize: 13.5, lineHeight: '19px', color: '#111827', display: 'block' }} />
           ) : (
             <div style={{ ...RIQUADRO, flex: '1 1 0px' }}>
               {bozza.testo.trim()
@@ -327,7 +327,7 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
             </div>
           )}
           {daSalvare && (
-            <button type="button" role="checkbox" aria-checked={salvaTesto} onClick={() => setSalvaTesto(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 7, padding: 0, border: 'none', background: 'none', fontSize: 11.5, color: '#3E4C63', cursor: 'pointer', textAlign: 'left', flexShrink: 0 }}>
+            <button type="button" role="checkbox" aria-checked={salvaTesto} onClick={() => setSalvaTesto(v => !v)} style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 7, padding: 0, border: 'none', background: 'none', fontSize: 12.5, color: '#3E4C63', cursor: 'pointer', textAlign: 'left', flexShrink: 0 }}>
               <span style={{ width: 16, height: 16, borderRadius: 5, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: salvaTesto ? '#2563EB' : '#fff', border: `1.5px solid ${salvaTesto ? '#2563EB' : '#C5CEDB'}`, transition: 'background .15s, border-color .15s' }}>
                 {salvaTesto && <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>}
               </span>
@@ -335,9 +335,9 @@ function CorpoProposta({ r, chiama, ricarica, testiSalvati }: { r: RichiestaProp
             </button>
           )}
           {scrittaErrore}
-          {r.stato === 'chiusa' && <div style={{ fontSize: 11.5, color: '#6B7280', marginTop: 7, textAlign: 'center', flexShrink: 0 }}>La richiesta è chiusa: inviando una proposta si riapre.</div>}
+          {r.stato === 'chiusa' && <div style={{ fontSize: 12.5, color: '#6B7280', marginTop: 7, textAlign: 'center', flexShrink: 0 }}>La richiesta è chiusa: inviando una proposta si riapre.</div>}
           {/* stretto e al centro (Davide, 23/11: largo quanto la scheda era troppo) */}
-          <button type="button" onClick={invia} disabled={lavoro} className="disabled:opacity-50 transition-colors hover:!bg-blue-700" style={{ alignSelf: 'center', marginTop: 9, height: 34, padding: '0 22px', borderRadius: 999, border: 'none', background: '#2563EB', color: '#fff', fontSize: 13, fontWeight: 700, cursor: 'pointer', flexShrink: 0 }}>{lavoro ? 'Invio…' : 'Invia la proposta'}</button>
+          <button type="button" onClick={invia} disabled={lavoro} className="disabled:opacity-50 transition-colors hover:!bg-blue-700" style={{ alignSelf: 'center', marginTop: 9, height: 34, padding: '0 22px', borderRadius: 999, border: 'none', background: '#2563EB', color: '#fff', fontSize: 13.5, fontWeight: 700, cursor: 'pointer', flexShrink: 0 }}>{lavoro ? 'Invio…' : 'Invia la proposta'}</button>
         </>
       )}
     </>

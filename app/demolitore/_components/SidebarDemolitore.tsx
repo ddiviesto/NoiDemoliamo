@@ -55,8 +55,8 @@ function Contenuto({ attiva, nome, onPratiche, onRitiri, onAzienda, onEsci }: {
       <div className="px-4 py-4 flex items-center gap-2.5" style={{ borderBottom: '1px solid rgba(255,255,255,0.3)' }}>
         
         <div className="min-w-0">
-          <div className="text-[13px] font-bold leading-tight">{nome || '…'}</div>
-          <div className="text-[10px] font-semibold uppercase tracking-wide mt-0.5" style={{ color: '#BFDBFE' }}>Demolitore</div>
+          <div className="text-[13.5px] font-bold leading-tight">{nome || '…'}</div>
+          <div className="text-[11.5px] font-semibold uppercase tracking-wide mt-0.5" style={{ color: '#BFDBFE' }}>Demolitore</div>
         </div>
       </div>
 
@@ -70,7 +70,7 @@ function Contenuto({ attiva, nome, onPratiche, onRitiri, onAzienda, onEsci }: {
         <Voce attiva={attiva === 'azienda'} onClick={onAzienda} label="La tua azienda"
           icona={<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M6 21V7l6-4 6 4v14" /><path d="M10 21v-6h4v6" /></svg>} />
         <Voce disabilitata label="Fatturazione"
-          extra={<span style={{ fontSize: 8.5, fontWeight: 700, background: 'rgba(255,255,255,0.22)', color: '#fff', borderRadius: 999, padding: '1px 7px' }}>PRESTO</span>}
+          extra={<span style={{ fontSize: 11, fontWeight: 700, background: 'rgba(255,255,255,0.22)', color: '#fff', borderRadius: 999, padding: '1px 7px' }}>PRESTO</span>}
           icona={<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><line x1="2" y1="10" x2="22" y2="10" /></svg>} />
       </nav>
 

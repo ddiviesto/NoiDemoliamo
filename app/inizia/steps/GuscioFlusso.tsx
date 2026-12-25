@@ -61,10 +61,10 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
             <Marchio misura={20} />
           </Link>
           <span className="flex items-center gap-2.5">
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '7px 14px' }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '7px 14px' }}>
               {servizio}
             </span>
-            <span style={{ fontSize: 12, fontWeight: 600, color: '#3E4C63' }}>{mezzo}</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: '#3E4C63' }}>{mezzo}</span>
             {/* ⭐ 07/11 (Davide): l'aiuto WhatsApp nell'isola anche su PC, via il tondo che galleggiava */}
             <WhatsAppBarra className="ml-1" />
           </span>
@@ -86,7 +86,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
             <div className="flex-1 flex items-center justify-center gap-3 min-w-0">
               <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">{icona}</div>
               <div className="flex flex-col min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-blue-100">Passo {passo} di {totale}</div>
+                <div className="text-[11.5px] font-semibold uppercase tracking-widest text-blue-100">Passo {passo} di {totale}</div>
                 <div className="text-sm font-semibold leading-tight truncate">{titoloBanner}</div>
               </div>
             </div>
@@ -99,8 +99,8 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
             className="sm:hidden -mx-7 -mt-5 mb-5 flex items-center"
             style={{ background: '#EFF6FF', borderBottom: '1px solid #DBEAFE', padding: '9px 16px' }}
           >
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: '#1D4ED8' }}>{servizio}</span>
-            <span style={{ fontSize: 11.5, fontWeight: 600, color: '#3E4C63', marginLeft: 6 }}>{mezzo}</span>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8' }}>{servizio}</span>
+            <span style={{ fontSize: 12.5, fontWeight: 600, color: '#3E4C63', marginLeft: 6 }}>{mezzo}</span>
           </div>
 
           {/* RIGA ALTA — solo PC: freccia tonda, barra, "PASSO N DI M" */}
@@ -116,7 +116,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
             <div className="flex-1 overflow-hidden" style={{ height: 5, background: 'rgba(15,27,51,0.07)', borderRadius: 999 }}>
               <div className="transition-all duration-500 ease-out" style={{ height: '100%', width: `${pct}%`, background: 'linear-gradient(90deg,#2563eb,#7c3aed)', borderRadius: 999 }} />
             </div>
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#7C8AA5', letterSpacing: '0.4px', whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: 13, fontWeight: 700, color: '#7C8AA5', letterSpacing: '0.4px', whiteSpace: 'nowrap' }}>
               PASSO {passo} DI {totale}
             </span>
           </div>
@@ -141,7 +141,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
               {/* "A CHE PUNTO SEI" — solo PC */}
               {daMostrare.length > 0 && (
                 <div className="hidden sm:block" style={{ marginTop: 26, paddingTop: 20, borderTop: '1px solid rgba(15,27,51,0.08)' }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#8A94A3', marginBottom: 10 }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#8A94A3', marginBottom: 10 }}>
                     A che punto sei
                   </div>
                   {daMostrare.map((etichetta, i) => {
@@ -151,7 +151,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
                         <span
                           className="flex items-center justify-center flex-shrink-0"
                           style={{
-                            width: 21, height: 21, borderRadius: 999, fontSize: 11, fontWeight: 700,
+                            width: 21, height: 21, borderRadius: 999, fontSize: 12, fontWeight: 700,
                             background: attivo ? 'linear-gradient(135deg,#2563eb,#4f46e5)' : 'rgba(15,27,51,0.07)',
                             color: attivo ? '#fff' : '#8A94A3',
                           }}
@@ -164,7 +164,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
                   })}
                   {restanti > 0 && (
                     <div className="flex items-center gap-2.5" style={{ padding: '5px 0', fontSize: 14, color: '#7C8AA5' }}>
-                      <span className="flex items-center justify-center flex-shrink-0" style={{ width: 21, height: 21, borderRadius: 999, fontSize: 11, fontWeight: 700, background: 'rgba(15,27,51,0.07)', color: '#8A94A3' }}>…</span>
+                      <span className="flex items-center justify-center flex-shrink-0" style={{ width: 21, height: 21, borderRadius: 999, fontSize: 12, fontWeight: 700, background: 'rgba(15,27,51,0.07)', color: '#8A94A3' }}>…</span>
                       altri {restanti} pass{restanti === 1 ? 'o' : 'i'}
                     </div>
                   )}

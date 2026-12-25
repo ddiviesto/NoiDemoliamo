@@ -274,7 +274,7 @@ export default function RitiriDemolitore() {
               <button
                 onClick={() => { setNuvolaAperta(x => !x); setQuandoImpegno(''); setTitoloImpegno(''); setLuogoImpegno(''); setErroreImpegno('') }}
                 className="flex items-center gap-2 transition-all hover:brightness-105"
-                style={{ background: 'linear-gradient(90deg,#1d4ed8,#2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '8px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
+                style={{ background: 'linear-gradient(90deg,#1d4ed8,#2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '8px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
               >
                 {/* ⭐ 08/08 (richiesta Davide): icona calendario, via il "+" */}
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
@@ -296,7 +296,7 @@ export default function RitiriDemolitore() {
                       </span>
                       <span style={{ minWidth: 0 }}>
                         <b style={{ display: 'block', fontSize: 13.5, fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>Aggiungi un impegno personale</b>
-                        <span style={{ display: 'block', fontSize: 11, color: '#4B5563', marginTop: 1 }}>Lo vedi solo tu: NoiDemoliamo non lo tocca</span>
+                        <span style={{ display: 'block', fontSize: 12, color: '#4B5563', marginTop: 1 }}>Lo vedi solo tu: NoiDemoliamo non lo tocca</span>
                       </span>
                     </div>
 
@@ -312,7 +312,7 @@ export default function RitiriDemolitore() {
                           value={titoloImpegno}
                           onChange={e => setTitoloImpegno(e.target.value)}
                           placeholder="Es. Ritiro furgone da officina Bianchi"
-                          className="w-full text-base sm:text-[12.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors"
+                          className="w-full text-base sm:text-[13.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors"
                           style={{ border: '1.5px solid #E5E7EB', borderRadius: 10, padding: '8px 10px' }}
                         />
                       </div>
@@ -322,28 +322,28 @@ export default function RitiriDemolitore() {
                           value={luogoImpegno}
                           onChange={e => setLuogoImpegno(e.target.value)}
                           placeholder="Comune o indirizzo…"
-                          className="w-full text-base sm:text-[12.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors"
+                          className="w-full text-base sm:text-[13.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors"
                           style={{ border: '1.5px solid #E5E7EB', borderRadius: 10, padding: '8px 10px' }}
                         />
                       </div>
-                      {erroreImpegno && <div className="text-[11.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{erroreImpegno}</div>}
+                      {erroreImpegno && <div className="text-[12.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{erroreImpegno}</div>}
                     </div>
 
                     <div className="flex items-center" style={{ gap: 10, padding: '11px 16px', borderTop: '1px solid #EEF1F5', background: '#FCFDFE' }}>
                       {quandoImpegno ? (
-                        <span className="flex items-center" style={{ gap: 7, fontSize: 12, fontWeight: 700, color: '#1D4ED8', minWidth: 0 }}>
+                        <span className="flex items-center" style={{ gap: 7, fontSize: 13, fontWeight: 700, color: '#1D4ED8', minWidth: 0 }}>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
                           <span className="truncate">Impegno {fraseQuando(quandoImpegno)}</span>
                         </span>
                       ) : (
-                        <span style={{ fontSize: 10, color: '#9AA7B5', lineHeight: 1.4, minWidth: 0 }}>Ti serve per incastrare bene i ritiri:<br />conta nella scena globale.</span>
+                        <span style={{ fontSize: 11.5, color: '#9AA7B5', lineHeight: 1.4, minWidth: 0 }}>Ti serve per incastrare bene i ritiri:<br />conta nella scena globale.</span>
                       )}
-                      <button onClick={() => setNuvolaAperta(false)} disabled={busyImpegno} className="ml-auto flex-shrink-0 transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>Annulla</button>
+                      <button onClick={() => setNuvolaAperta(false)} disabled={busyImpegno} className="ml-auto flex-shrink-0 transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>Annulla</button>
                       <button
                         onClick={salvaImpegno}
                         disabled={busyImpegno || !quandoImpegno || !titoloImpegno.trim()}
                         className="flex-shrink-0 transition-all hover:brightness-105 disabled:opacity-60"
-                        style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '7px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
+                        style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '7px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
                       >
                         {busyImpegno ? 'Un attimo…' : 'Salva impegno'}
                       </button>
@@ -357,7 +357,7 @@ export default function RitiriDemolitore() {
 
         {errore && (
           <div className="px-4 lg:px-6 pt-4">
-            <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[12.5px] font-semibold bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>{errore}</span>
+            <span className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13.5px] font-semibold bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>{errore}</span>
           </div>
         )}
 
@@ -371,7 +371,7 @@ export default function RitiriDemolitore() {
           {/* NAVIGAZIONE SUL CALENDARIO: il mese fa da contesto a sinistra,
               le parole nel mezzo, "Torna a oggi" solo se spostati */}
           <div className="flex items-center flex-shrink-0" style={{ gap: 12, marginBottom: 12 }}>
-            <span className="hidden sm:block" style={{ fontSize: 10, fontWeight: 800, letterSpacing: 1, color: '#9AA7B5', textTransform: 'uppercase', minWidth: 110 }}>
+            <span className="hidden sm:block" style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 1, color: '#9AA7B5', textTransform: 'uppercase', minWidth: 110 }}>
               {MESI_LUNGHI[fine.getMonth()]} {fine.getFullYear()}
             </span>
             <button onClick={() => setSalto(s => s - 1)} aria-label="Settimana precedente" className="flex items-center justify-center bg-white transition-colors hover:bg-blue-50" style={{ width: 30, height: 30, borderRadius: 999, border: '1.5px solid #DBEAFE', color: '#1D4ED8', cursor: 'pointer' }}>
@@ -379,7 +379,7 @@ export default function RitiriDemolitore() {
             </button>
             <div className="flex-1 text-center min-w-0">
               <b className="block text-[14px] font-bold leading-tight" style={{ color: '#0F1B33' }}>{titoloSettimana}</b>
-              {sottotitoloVisibile && <span className="block text-[11px] font-semibold" style={{ color: '#8A94A3', marginTop: 1 }}>{dateParole}</span>}
+              {sottotitoloVisibile && <span className="block text-[12px] font-semibold" style={{ color: '#8A94A3', marginTop: 1 }}>{dateParole}</span>}
             </div>
             <button onClick={() => setSalto(s => s + 1)} aria-label="Settimana successiva" className="flex items-center justify-center bg-white transition-colors hover:bg-blue-50" style={{ width: 30, height: 30, borderRadius: 999, border: '1.5px solid #DBEAFE', color: '#1D4ED8', cursor: 'pointer' }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
@@ -387,7 +387,7 @@ export default function RitiriDemolitore() {
             {/* Slot fisso a destra: bilancia il mese e non fa slittare nulla */}
             <span className="hidden sm:flex justify-end" style={{ minWidth: 110 }}>
               {salto !== 0 && (
-                <button onClick={() => setSalto(0)} className="transition-colors hover:bg-blue-200" style={{ border: 'none', background: '#DBEAFE', color: '#1D4ED8', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 12px', cursor: 'pointer' }}>Torna a oggi</button>
+                <button onClick={() => setSalto(0)} className="transition-colors hover:bg-blue-200" style={{ border: 'none', background: '#DBEAFE', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 12px', cursor: 'pointer' }}>Torna a oggi</button>
               )}
             </span>
           </div>
@@ -413,12 +413,12 @@ export default function RitiriDemolitore() {
                     {/* Testata della colonna: giorno + conteggio a pillolina */}
                     <div className="flex items-center justify-between flex-shrink-0" style={{ padding: '9px 11px 7px', borderBottom: `1px solid ${eOggi ? '#DBEAFE' : '#ECF0F5'}` }}>
                       <span className="flex items-baseline" style={{ gap: 5 }}>
-                        <span style={{ fontSize: 9.5, fontWeight: 800, letterSpacing: 0.6, color: eOggi ? '#1D4ED8' : '#9AA7B5', textTransform: 'uppercase' }}>{GIORNI_BREVI[d.getDay()]}</span>
+                        <span style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 0.6, color: eOggi ? '#1D4ED8' : '#9AA7B5', textTransform: 'uppercase' }}>{GIORNI_BREVI[d.getDay()]}</span>
                         <span style={{ fontSize: 16, fontWeight: 700, color: eOggi ? '#1D4ED8' : '#1E293B' }}>{d.getDate()}</span>
                       </span>
                       <span className="flex items-center" style={{ gap: 5 }}>
-                        {eOggi && <span style={{ fontSize: 8, fontWeight: 800, letterSpacing: 0.5, background: '#2563eb', color: '#fff', borderRadius: 999, padding: '1.5px 7px' }}>OGGI</span>}
-                        <span style={{ fontSize: 9.5, fontWeight: 800, background: eOggi ? '#2563eb' : '#E8ECF3', color: eOggi ? '#fff' : '#5B6779', borderRadius: 999, padding: '2px 8px', opacity: lista.length === 0 && !eOggi ? 0.45 : 1 }}>{lista.length}</span>
+                        {eOggi && <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, background: '#2563eb', color: '#fff', borderRadius: 999, padding: '1.5px 7px' }}>OGGI</span>}
+                        <span style={{ fontSize: 11.5, fontWeight: 800, background: eOggi ? '#2563eb' : '#E8ECF3', color: eOggi ? '#fff' : '#5B6779', borderRadius: 999, padding: '2px 8px', opacity: lista.length === 0 && !eOggi ? 0.45 : 1 }}>{lista.length}</span>
                       </span>
                     </div>
 
@@ -427,7 +427,7 @@ export default function RitiriDemolitore() {
                       {lista.length === 0 ? (
                         <div className="h-full flex flex-col items-center justify-center" style={{ gap: 6, color: '#C0C8D4', paddingBottom: 20 }}>
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
-                          <span style={{ fontSize: 10.5, fontWeight: 600 }}>Libero</span>
+                          <span style={{ fontSize: 12, fontWeight: 600 }}>Libero</span>
                         </div>
                       ) : (
                         // Involucro relativo ALTO QUANTO IL CONTENUTO: così il
@@ -490,19 +490,19 @@ function CardPratica({ p, onApri }: { p: PraticaDemolitore; onApri: () => void }
       style={{ background: '#fff', border: '1.5px solid #E5E7EB', borderLeft: `3px solid ${fatta ? '#1F7A43' : '#2563eb'}`, borderRadius: 10, padding: '7px 9px', cursor: 'pointer', display: 'block' }}
     >
       <span className="flex items-center gap-1.5">
-        <span style={{ fontSize: 12, fontWeight: 800, color: fatta ? '#1F7A43' : '#1D4ED8' }}>{oraDi(p.data_ritiro_prevista!)}</span>
+        <span style={{ fontSize: 13, fontWeight: 800, color: fatta ? '#1F7A43' : '#1D4ED8' }}>{oraDi(p.data_ritiro_prevista!)}</span>
         {fatta && (
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1F7A43" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><polyline points="20 6 9 17 4 12" /></svg>
         )}
       </span>
-      <span style={{ display: 'block', fontSize: 11.5, fontWeight: 700, color: '#111827', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+      <span style={{ display: 'block', fontSize: 12.5, fontWeight: 700, color: '#111827', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {[p.targa, nomeVeicolo(p)].filter(Boolean).join(' · ')}
       </span>
-      <span style={{ display: 'block', fontSize: 10.5, color: '#6B7280', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+      <span style={{ display: 'block', fontSize: 12, color: '#6B7280', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
         {p.comune_ritiro ? `${p.comune_ritiro}${p.provincia_ritiro ? ` (${p.provincia_ritiro})` : ''}` : ''}
       </span>
       {pillola && (
-        <span style={{ display: 'inline-block', maxWidth: '100%', fontSize: 9, fontWeight: 700, background: pillola.bg, color: pillola.color, borderRadius: 999, padding: '2px 8px', marginTop: 5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+        <span style={{ display: 'inline-block', maxWidth: '100%', fontSize: 11, fontWeight: 700, background: pillola.bg, color: pillola.color, borderRadius: 999, padding: '2px 8px', marginTop: 5, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           {pillola.label}
         </span>
       )}
@@ -522,10 +522,10 @@ function CardImpegno({ i, confermaAperta, onChiediElimina, onAnnulla, onElimina 
   if (confermaAperta) {
     return (
       <div style={{ background: '#fff', border: '1.5px solid #F3C8C8', borderLeft: '3px solid #E15E5E', borderRadius: 10, padding: '7px 9px' }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: '#111827', lineHeight: 1.4 }}>Eliminare questo impegno?</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: '#111827', lineHeight: 1.4 }}>Eliminare questo impegno?</div>
         <div className="flex gap-1.5" style={{ marginTop: 6 }}>
-          <button onClick={onAnnulla} style={{ flex: 1, background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 0', cursor: 'pointer' }}>No</button>
-          <button onClick={onElimina} className="transition-colors hover:!bg-[#D25151]" style={{ flex: 1, background: '#E15E5E', border: 'none', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 0', cursor: 'pointer' }}>Sì, elimina</button>
+          <button onClick={onAnnulla} style={{ flex: 1, background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 0', cursor: 'pointer' }}>No</button>
+          <button onClick={onElimina} className="transition-colors hover:!bg-[#D25151]" style={{ flex: 1, background: '#E15E5E', border: 'none', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 0', cursor: 'pointer' }}>Sì, elimina</button>
         </div>
       </div>
     )
@@ -535,10 +535,10 @@ function CardImpegno({ i, confermaAperta, onChiediElimina, onAnnulla, onElimina 
       className="group relative"
       style={{ background: '#fff', border: '1.5px solid #E5E7EB', borderLeft: '3px solid #8A94A3', borderRadius: 10, padding: '7px 9px' }}
     >
-      <span style={{ position: 'absolute', top: 7, right: 7, fontSize: 7.5, fontWeight: 800, letterSpacing: 0.5, background: '#E8ECF3', color: '#5B6779', borderRadius: 999, padding: '2px 7px' }}>PERSONALE</span>
-      <div style={{ fontSize: 12, fontWeight: 800, color: '#5B6779' }}>{oraDi(i.quando)}</div>
-      <div style={{ fontSize: 11.5, fontWeight: 700, color: '#111827', marginTop: 1, paddingRight: 8, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{i.titolo}</div>
-      {i.luogo && <div style={{ fontSize: 10.5, color: '#6B7280', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.luogo}</div>}
+      <span style={{ position: 'absolute', top: 7, right: 7, fontSize: 11, fontWeight: 800, letterSpacing: 0.5, background: '#E8ECF3', color: '#5B6779', borderRadius: 999, padding: '2px 7px' }}>PERSONALE</span>
+      <div style={{ fontSize: 13, fontWeight: 800, color: '#5B6779' }}>{oraDi(i.quando)}</div>
+      <div style={{ fontSize: 12.5, fontWeight: 700, color: '#111827', marginTop: 1, paddingRight: 8, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>{i.titolo}</div>
+      {i.luogo && <div style={{ fontSize: 12, color: '#6B7280', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{i.luogo}</div>}
       <button
         onClick={onChiediElimina}
         aria-label="Elimina impegno"

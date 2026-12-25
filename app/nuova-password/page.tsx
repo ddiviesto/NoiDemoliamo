@@ -103,7 +103,7 @@ export default function NuovaPassword() {
     <main className="flusso-scena min-h-screen flex justify-center sm:p-7 sm:pt-8 bg-white">
       {/* ⭐ 05/10 (mockup C approvato): su PC la scatola resta piccola e centrata ma sta sul fondo lilla, con l'isola in cima */}
       <div className="w-full sm:max-w-[1000px] flex flex-col items-center">
-      <IsolaSito className="w-full mb-8" destra={<a href="/" style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</a>} />
+      <IsolaSito className="w-full mb-8" destra={<a href="/" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px' }}>Torna al sito</a>} />
       <div className="w-full sm:max-w-md bg-white sm:rounded-3xl sm:shadow-lg overflow-hidden min-h-screen sm:min-h-0" style={{ alignSelf: 'center' }}>
 
         {/* BANNER SOTTILE (pagina di passaggio) */}
@@ -183,7 +183,7 @@ export default function NuovaPassword() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2 mb-5 ml-1 text-[12.5px]" style={{ color: lunghezzaOk ? '#1F7A43' : '#6B7280' }}>
+              <div className="flex items-center gap-2 mb-5 ml-1 text-[13.5px]" style={{ color: lunghezzaOk ? '#1F7A43' : '#6B7280' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={lunghezzaOk ? '#16A34A' : '#9CA3AF'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>

@@ -97,7 +97,7 @@ type TonoPillola = 'verde' | 'rosso'
 function PillolaCondizione({ label, tono }: { label: string; tono: TonoPillola }) {
   const s = tono === 'verde' ? { bg: '#EAF3DE', color: '#27500A' } : { bg: '#FBE2E2', color: '#9B1C1C' }
   return (
-    <span style={{ fontSize: 10.5, fontWeight: 600, padding: '3px 10px', borderRadius: 999, background: s.bg, color: s.color, whiteSpace: 'nowrap' }}>
+    <span style={{ fontSize: 12, fontWeight: 600, padding: '3px 10px', borderRadius: 999, background: s.bg, color: s.color, whiteSpace: 'nowrap' }}>
       {label}
     </span>
   )
@@ -186,7 +186,7 @@ export default function TabStato({ pratica }: Props) {
           </span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#111827', lineHeight: 1.25 }}>Il percorso della tua pratica</span>
-            <span style={{ display: 'block', fontSize: 11, color: '#6B7280', marginTop: 1 }}>
+            <span style={{ display: 'block', fontSize: 12, color: '#6B7280', marginTop: 1 }}>
               Aperta il {new Date(pratica.creato_il).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' })}
             </span>
           </span>
@@ -198,8 +198,8 @@ export default function TabStato({ pratica }: Props) {
               <span style={{ width: 34, height: 34, borderRadius: 999, background: '#F3D9D9', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 8 }}>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A94444" strokeWidth="2.4" strokeLinecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
               </span>
-              <span style={{ fontSize: 12.5, fontWeight: 600, color: '#374151' }}>Pratica annullata</span>
-              <span style={{ fontSize: 10.5, color: '#8B95A5', marginTop: 2 }}>Questa pratica non è più attiva</span>
+              <span style={{ fontSize: 13.5, fontWeight: 600, color: '#374151' }}>Pratica annullata</span>
+              <span style={{ fontSize: 12, color: '#8B95A5', marginTop: 2 }}>Questa pratica non è più attiva</span>
             </div>
           ) : (
             <div>
@@ -217,7 +217,7 @@ export default function TabStato({ pratica }: Props) {
                     )}
                     {/* Cerchio: fatte celesti con spunta blu, attuale blu pieno */}
                     <span style={{
-                      width: 26, height: 26, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: 11, fontWeight: 700, zIndex: 1,
+                      width: 26, height: 26, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: 12, fontWeight: 700, zIndex: 1,
                       background: completato ? '#DBEAFE' : corrente ? '#2563EB' : '#EDF0F5',
                       color: completato ? '#1D4ED8' : corrente ? '#fff' : '#8B95A5',
                     }}>
@@ -232,13 +232,13 @@ export default function TabStato({ pratica }: Props) {
                     {/* Testi: la tappa attuale ha il riquadro azzurro */}
                     {corrente ? (
                       <span style={{ minWidth: 0, background: '#EFF6FF', border: '1px solid #BFDBFE', borderRadius: 10, padding: '7px 11px', marginTop: -3 }}>
-                        <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#1D4ED8', lineHeight: 1.3 }}>{step.label}</span>
-                        <span style={{ display: 'block', fontSize: 10.5, color: '#3B82C4', marginTop: 1, lineHeight: 1.45 }}>{step.descrizione}</span>
+                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: '#1D4ED8', lineHeight: 1.3 }}>{step.label}</span>
+                        <span style={{ display: 'block', fontSize: 12, color: '#3B82C4', marginTop: 1, lineHeight: 1.45 }}>{step.descrizione}</span>
                       </span>
                     ) : (
                       <span style={{ minWidth: 0, paddingTop: 3 }}>
-                        <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: futuro ? '#9AA7B5' : '#111827', lineHeight: 1.3 }}>{step.label}</span>
-                        <span style={{ display: 'block', fontSize: 10.5, color: '#8B95A5', marginTop: 1, lineHeight: 1.45 }}>{step.descrizione}</span>
+                        <span style={{ display: 'block', fontSize: 13.5, fontWeight: 600, color: futuro ? '#9AA7B5' : '#111827', lineHeight: 1.3 }}>{step.label}</span>
+                        <span style={{ display: 'block', fontSize: 12, color: '#8B95A5', marginTop: 1, lineHeight: 1.45 }}>{step.descrizione}</span>
                       </span>
                     )}
                   </div>
@@ -255,7 +255,7 @@ export default function TabStato({ pratica }: Props) {
             "tab Documenti" dove non c'era nulla. */}
         {!isAnnullata && stepIdx >= TIMELINE_STEPS.length - 2 && (
           <div style={{ padding: '0 14px 14px' }}>
-            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', color: '#6B7280', marginBottom: 6 }}>I tuoi certificati</div>
+            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: 0.6, textTransform: 'uppercase', color: '#6B7280', marginBottom: 6 }}>I tuoi certificati</div>
             {[
               { nome: 'Certificato di rottamazione', data: pratica.data_certificato_rottamazione },
               { nome: 'Radiazione al PRA', data: pratica.data_certificato_pra },
@@ -263,11 +263,11 @@ export default function TabStato({ pratica }: Props) {
               <div key={c.nome} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, background: '#F5F7FB', border: '1.5px solid #E5E9F0', borderRadius: 14, padding: '11px 14px', marginTop: 6 }}>
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: 13.5, fontWeight: 700, color: '#111827' }}>{c.nome}</div>
-                  <div style={{ fontSize: 12, color: '#6B7280', marginTop: 1 }}>
+                  <div style={{ fontSize: 13, color: '#6B7280', marginTop: 1 }}>
                     {c.data ? `Emesso il ${new Date(c.data).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}: te lo mandiamo noi` : 'Te lo mandiamo noi appena è pronto'}
                   </div>
                 </div>
-                <span style={{ flexShrink: 0, fontSize: 11, fontWeight: 700, borderRadius: 999, padding: '5px 10px', background: c.data ? '#DCF3E4' : '#E8ECF3', color: c.data ? '#1F7A43' : '#5B6779' }}>{c.data ? 'Emesso' : 'In arrivo'}</span>
+                <span style={{ flexShrink: 0, fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 10px', background: c.data ? '#DCF3E4' : '#E8ECF3', color: c.data ? '#1F7A43' : '#5B6779' }}>{c.data ? 'Emesso' : 'In arrivo'}</span>
               </div>
             ))}
           </div>
@@ -285,11 +285,11 @@ export default function TabStato({ pratica }: Props) {
           </span>
           <span style={{ flex: 1, minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#111827', lineHeight: 1.25 }}>Dati del veicolo</span>
-            <span style={{ display: 'block', fontSize: 11, color: '#6B7280', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <span style={{ display: 'block', fontSize: 12, color: '#6B7280', marginTop: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
               {[pratica.tipo_mezzo && (pratica.tipo_mezzo.charAt(0).toUpperCase() + pratica.tipo_mezzo.slice(1)), [pratica.marca, pratica.modello].filter(Boolean).join(' ')].filter(Boolean).join(' · ') || 'Il tuo mezzo'}
             </span>
           </span>
-          <span style={{ color: '#9AA7B5', fontSize: 13, flexShrink: 0, transform: datiAperti ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
+          <span style={{ color: '#9AA7B5', fontSize: 13.5, flexShrink: 0, transform: datiAperti ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
           </span>
         </button>
@@ -345,7 +345,7 @@ export default function TabStato({ pratica }: Props) {
 
             {pillole.length > 0 && (
               <>
-                <div style={{ fontSize: 9.5, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', margin: '10px 0 7px' }}>Condizioni dichiarate</div>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', margin: '10px 0 7px' }}>Condizioni dichiarate</div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                   {pillole.map((p, i) => (
                     <PillolaCondizione key={i} label={p.label} tono={p.tono} />
@@ -356,8 +356,8 @@ export default function TabStato({ pratica }: Props) {
 
             {pratica.note_veicolo && (
               <div style={{ marginTop: 10, background: '#F8FAFC', border: '1px solid #F1F3F6', borderRadius: 10, padding: '8px 11px' }}>
-                <div style={{ fontSize: 9.5, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 3 }}>Note del cliente</div>
-                <div style={{ fontSize: 11.5, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{pratica.note_veicolo}</div>
+                <div style={{ fontSize: 11.5, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 3 }}>Note del cliente</div>
+                <div style={{ fontSize: 12.5, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{pratica.note_veicolo}</div>
               </div>
             )}
           </div>
@@ -372,7 +372,7 @@ export default function TabStato({ pratica }: Props) {
 // Riga dati in famiglia: etichetta scura in evidenza, valore grigio leggero
 function Riga({ k, v }: { k: string; v: string | number | null }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderBottom: '1px solid #F5F7FA', fontSize: 12 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderBottom: '1px solid #F5F7FA', fontSize: 13 }}>
       <span style={{ fontWeight: 600, color: '#1E293B', flexShrink: 0 }}>{k}</span>
       <span style={{ color: '#6B7280', textAlign: 'right' }}>{v || '—'}</span>
     </div>
@@ -382,12 +382,12 @@ function Riga({ k, v }: { k: string; v: string | number | null }) {
 // ⭐ 28/07 sera (mockup A): riga con il link "Modifica" (stile Impostazioni)
 function RigaModificabile({ k, v, modifica }: { k: string; v: string | number | null; modifica?: () => void }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderBottom: '1px solid #F5F7FA', fontSize: 12 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderBottom: '1px solid #F5F7FA', fontSize: 13 }}>
       <span style={{ fontWeight: 600, color: '#1E293B', flexShrink: 0 }}>{k}</span>
       <span style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
         <span style={{ color: '#6B7280', textAlign: 'right', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{v || '—'}</span>
         {modifica && (
-          <button onClick={modifica} style={{ background: 'none', border: 'none', padding: 0, fontSize: 12, fontWeight: 700, color: '#1D4ED8', textDecoration: 'underline', cursor: 'pointer', flexShrink: 0 }}>Modifica</button>
+          <button onClick={modifica} style={{ background: 'none', border: 'none', padding: 0, fontSize: 13, fontWeight: 700, color: '#1D4ED8', textDecoration: 'underline', cursor: 'pointer', flexShrink: 0 }}>Modifica</button>
         )}
       </span>
     </div>
@@ -412,7 +412,7 @@ function RigaCampo({ k, valore, onChange, placeholder, tel, hint, errore, busy, 
 }) {
   return (
     <div style={{ padding: '9px 0', borderBottom: '1px solid #F5F7FA' }}>
-      <div style={{ fontSize: 12, fontWeight: 600, color: '#1E293B' }}>{k}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{k}</div>
       <input
         autoFocus
         type={tel ? 'tel' : 'text'}
@@ -423,13 +423,13 @@ function RigaCampo({ k, valore, onChange, placeholder, tel, hint, errore, busy, 
         placeholder={placeholder}
         style={{ width: '100%', boxSizing: 'border-box', marginTop: 8, background: '#fff', border: '1.5px solid #2563eb', borderRadius: 999, padding: '10px 16px', fontSize: 16, fontWeight: 500, color: '#111827', outline: 'none', boxShadow: '0 0 0 3px rgba(37,99,235,0.12)' }}
       />
-      {hint && <div style={{ fontSize: 11, color: '#9AA7B5', marginTop: 7, lineHeight: 1.45 }}>{hint}</div>}
+      {hint && <div style={{ fontSize: 12, color: '#9AA7B5', marginTop: 7, lineHeight: 1.45 }}>{hint}</div>}
       <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', alignItems: 'center', marginTop: 10 }}>
-        {errore && <span style={{ flex: 1, fontSize: 10.5, color: '#9B1C1C', lineHeight: 1.4 }}>{errore}</span>}
-        <button onClick={onAnnulla} disabled={busy} className="transition-colors hover:bg-gray-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>
+        {errore && <span style={{ flex: 1, fontSize: 12, color: '#9B1C1C', lineHeight: 1.4 }}>{errore}</span>}
+        <button onClick={onAnnulla} disabled={busy} className="transition-colors hover:bg-gray-50 disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>
           Annulla
         </button>
-        <button onClick={onSalva} disabled={busy} className="transition-all hover:brightness-105 disabled:opacity-50" style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}>
+        <button onClick={onSalva} disabled={busy} className="transition-all hover:brightness-105 disabled:opacity-50" style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}>
           {busy ? 'Salvo…' : 'Salva'}
         </button>
       </div>

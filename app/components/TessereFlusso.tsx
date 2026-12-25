@@ -87,7 +87,7 @@ export function TesseraFase({ nome, valore, attivo, rossa, chiusa, grigia, frecc
     >
       <div className="text-left" style={{ padding: '9px 10px 7px', background: attivo ? '#EFF6FF' : 'transparent', flex: vocine && vocine.length > 0 ? 'none' : 1 }}>
         <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1, color: colNumero }}>{valore}</div>
-        <div style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.2, marginTop: 4, color: rossaViva ? '#A32D2D' : attivo ? '#1D4ED8' : grigia ? '#64748B' : '#1E293B' }}>{nome}</div>
+        <div style={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, marginTop: 4, color: rossaViva ? '#A32D2D' : attivo ? '#1D4ED8' : grigia ? '#64748B' : '#1E293B' }}>{nome}</div>
       </div>
 
       {/* le vocine, subito sotto il nome, con LO STESSO DISEGNO della fase
@@ -107,7 +107,7 @@ export function TesseraFase({ nome, valore, attivo, rossa, chiusa, grigia, frecc
                 style={{ padding: '8px 10px 7px', background: v.attivo ? '#EFF6FF' : 'transparent', border: 'none', borderTop: '1px solid #EEF1F5', cursor: 'pointer' }}
               >
                 <div style={{ fontSize: 20, fontWeight: 700, lineHeight: 1, color: colN }}>{v.valore}</div>
-                <div style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.2, marginTop: 4, color: viva ? '#A32D2D' : v.attivo ? '#1D4ED8' : '#1E293B' }}>{v.nome}</div>
+                <div style={{ fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, marginTop: 4, color: viva ? '#A32D2D' : v.attivo ? '#1D4ED8' : '#1E293B' }}>{v.nome}</div>
               </button>
             )
           })}

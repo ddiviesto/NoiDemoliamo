@@ -125,7 +125,7 @@ export default function ChatDemolitore({ praticaId, bloccata, finestra, titolo, 
             key={id}
             onClick={() => setTab(id)}
             className="transition-all"
-            style={{ border: `1.5px solid ${tab === id ? '#2563EB' : '#E5E7EB'}`, background: tab === id ? '#EFF6FF' : '#fff', color: tab === id ? '#1D4ED8' : '#4B5563', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer' }}
+            style={{ border: `1.5px solid ${tab === id ? '#2563EB' : '#E5E7EB'}`, background: tab === id ? '#EFF6FF' : '#fff', color: tab === id ? '#1D4ED8' : '#4B5563', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', cursor: 'pointer' }}
           >
             {label}
           </button>
@@ -142,13 +142,13 @@ export default function ChatDemolitore({ praticaId, bloccata, finestra, titolo, 
           return (
             <div key={m.id} style={{ display: 'flex', flexDirection: 'column', alignItems: mio ? 'flex-end' : 'flex-start', marginBottom: 6 }}>
               <div style={{
-                maxWidth: '75%', borderRadius: 11, padding: '6px 10px', fontSize: 12, lineHeight: 1.45, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+                maxWidth: '75%', borderRadius: 11, padding: '6px 10px', fontSize: 13, lineHeight: 1.45, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
                 ...(mio ? { background: '#2563eb', color: '#fff', borderBottomRightRadius: 4 }
                   : { background: '#fff', border: '1px solid #E5E7EB', color: '#111827', borderBottomLeftRadius: 4 }),
               }}>
                 {m.testo}
               </div>
-              <div style={{ fontSize: 9, color: '#9AA7B5', marginTop: 2 }}>
+              <div style={{ fontSize: 11, color: '#9AA7B5', marginTop: 2 }}>
                 {mio ? 'Tu' : m.mittente_tipo === 'cliente' ? 'Cliente' : 'NoiDemoliamo'} · {new Date(m.creato_il).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}
               </div>
             </div>
@@ -156,31 +156,31 @@ export default function ChatDemolitore({ praticaId, bloccata, finestra, titolo, 
         })}
       </div>
 
-      {erroreChat && <p className="text-[11px] mt-2 m-0" style={{ color: '#9B1C1C' }}>{erroreChat}</p>}
+      {erroreChat && <p className="text-[12px] mt-2 m-0" style={{ color: '#9B1C1C' }}>{erroreChat}</p>}
       {/* ⭐ 07/08 (richiesta Davide): RAPIDI a chips sul canale Cliente,
           come nella chat del CRM admin — un tocco e la frase è nel campo,
           "Gestisci" per modificarle (sono le SUE frasi, salvate sul server) */}
       {!bloccata && tab === 'cliente' && rapidi && (rapidi.length > 0 || rapidiGestibili) && (
         <div className="flex items-center gap-1.5 flex-wrap" style={{ padding: '7px 0 0' }}>
-          <span style={{ fontSize: 9, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6 }}>RAPIDI</span>
+          <span style={{ fontSize: 11, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.6 }}>RAPIDI</span>
           {rapidi.map(f => (
             <button
               key={f.id}
               onClick={() => setTesto(f.testo)}
               title={f.testo}
               className="transition-colors hover:border-blue-200 hover:text-blue-700 hover:bg-blue-50"
-              style={{ background: '#F3F5F9', border: '1px solid #E5E7EB', color: '#374151', fontSize: 10.5, fontWeight: 600, borderRadius: 999, padding: '3px 10px', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'pointer' }}
+              style={{ background: '#F3F5F9', border: '1px solid #E5E7EB', color: '#374151', fontSize: 12, fontWeight: 600, borderRadius: 999, padding: '3px 10px', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'pointer' }}
             >
               {f.testo}
             </button>
           ))}
           {rapidiGestibili && (
-            <button onClick={() => setGestisci(true)} style={{ background: 'none', border: 'none', color: '#1D4ED8', fontSize: 10.5, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 2, cursor: 'pointer' }}>Gestisci</button>
+            <button onClick={() => setGestisci(true)} style={{ background: 'none', border: 'none', color: '#1D4ED8', fontSize: 12, fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 2, cursor: 'pointer' }}>Gestisci</button>
           )}
         </div>
       )}
       {bloccata ? (
-        <p className="text-[11px] mt-2 m-0 text-center" style={{ color: '#9AA7B5' }}>La chat è chiusa per questa pratica.</p>
+        <p className="text-[12px] mt-2 m-0 text-center" style={{ color: '#9AA7B5' }}>La chat è chiusa per questa pratica.</p>
       ) : (
         <div className="flex gap-1.5 mt-2 items-end">
           <textarea
@@ -189,7 +189,7 @@ export default function ChatDemolitore({ praticaId, bloccata, finestra, titolo, 
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); invia() } }}
             rows={testo.includes('\n') || testo.length > 60 ? 3 : 1}
             placeholder={tab === 'cliente' ? 'Scrivi un messaggio al cliente…' : 'Scrivi a NoiDemoliamo…'}
-            className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3.5 py-[7px] text-base sm:text-[12px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none"
+            className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3.5 py-[7px] text-base sm:text-[13px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none"
             style={{ borderRadius: 17 }}
           />
           <button
@@ -215,8 +215,8 @@ export default function ChatDemolitore({ praticaId, bloccata, finestra, titolo, 
         <style>{'@keyframes chat-scivola{from{transform:translateX(130%)}to{transform:none}}'}</style>
         <div style={{ background: 'linear-gradient(90deg,#1D4ED8,#2563EB)', color: '#fff', padding: '10px 12px', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="text-[12.5px] font-bold truncate">{titolo || 'Chat'}</div>
-            <div className="text-[10px]" style={{ color: '#BFDBFE' }}>chat della pratica</div>
+            <div className="text-[13.5px] font-bold truncate">{titolo || 'Chat'}</div>
+            <div className="text-[11.5px]" style={{ color: '#BFDBFE' }}>chat della pratica</div>
           </div>
           <button onClick={() => setEspansa(e => !e)} aria-label={espansa ? 'Rimpicciolisci' : 'Ingrandisci'} title={espansa ? 'Rimpicciolisci' : 'Ingrandisci'} className="flex-shrink-0 flex items-center justify-center transition-colors hover:bg-white/30" style={{ width: 22, height: 22, borderRadius: 7, background: 'rgba(255,255,255,0.18)', border: 'none', cursor: 'pointer' }}>
             {espansa ? (
@@ -300,17 +300,17 @@ function GestisciRapidi({ frasi, compatta, onChiudi, onAggiornate }: {
         <button onClick={onChiudi} aria-label="Torna alla chat" className="flex items-center justify-center transition-colors hover:bg-blue-50" style={{ width: 24, height: 24, borderRadius: 8, background: 'none', border: '1.5px solid #E5E7EB', color: '#1D4ED8', cursor: 'pointer', flexShrink: 0 }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12.5, fontWeight: 700, color: '#0F1B33' }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13.5, fontWeight: 700, color: '#0F1B33' }}>
           <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
           Messaggi rapidi
         </span>
       </div>
-      <p style={{ fontSize: 10.5, color: '#8B95A5', lineHeight: 1.45, margin: '5px 0 8px' }}>Un tocco in chat le mette nella casella (le puoi ritoccare prima di inviare).</p>
+      <p style={{ fontSize: 12, color: '#8B95A5', lineHeight: 1.45, margin: '5px 0 8px' }}>Un tocco in chat le mette nella casella (le puoi ritoccare prima di inviare).</p>
 
       {/* Elenco frasi: campo slim + Salva quando cambia + cestino discreto */}
       <div className="overflow-y-auto flex flex-col gap-1.5" style={compatta ? { flex: 1, minHeight: 0 } : { maxHeight: 260 }}>
         {frasi.length === 0 && (
-          <p style={{ fontSize: 11, color: '#9AA7B5', padding: '6px 0' }}>Nessuna frase salvata: scrivi la prima qui sotto.</p>
+          <p style={{ fontSize: 12, color: '#9AA7B5', padding: '6px 0' }}>Nessuna frase salvata: scrivi la prima qui sotto.</p>
         )}
         {frasi.map(f => {
           const bozza = bozze[f.id] ?? f.testo
@@ -321,11 +321,11 @@ function GestisciRapidi({ frasi, compatta, onChiudi, onAggiornate }: {
                 value={bozza}
                 onChange={e => setBozze(b => ({ ...b, [f.id]: e.target.value }))}
                 rows={1}
-                className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-base sm:text-[11.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all resize-none"
+                className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-base sm:text-[12.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all resize-none"
                 style={{ borderRadius: 15 }}
               />
               {modificata && (
-                <button onClick={() => salvaModifica(f)} disabled={occupato} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '4px 11px', border: 'none', cursor: 'pointer' }}>
+                <button onClick={() => salvaModifica(f)} disabled={occupato} className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40" style={{ background: '#2563eb', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '4px 11px', border: 'none', cursor: 'pointer' }}>
                   Salva
                 </button>
               )}
@@ -337,7 +337,7 @@ function GestisciRapidi({ frasi, compatta, onChiudi, onAggiornate }: {
         })}
       </div>
 
-      {erroreGestione && <p style={{ fontSize: 10.5, color: '#9B1C1C', margin: '6px 0 0' }}>{erroreGestione}</p>}
+      {erroreGestione && <p style={{ fontSize: 12, color: '#9B1C1C', margin: '6px 0 0' }}>{erroreGestione}</p>}
 
       {/* Nuova frase: campo a pillola + Aggiungi blu, come la chat */}
       <div className="flex gap-1.5 items-center" style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid #F1F4F8' }}>
@@ -347,14 +347,14 @@ function GestisciRapidi({ frasi, compatta, onChiudi, onAggiornate }: {
           onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); aggiungi() } }}
           rows={1}
           placeholder="Nuova frase rapida…"
-          className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-base sm:text-[11.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none"
+          className="flex-1 min-w-0 border-[1.5px] border-gray-200 px-3 py-[6px] text-base sm:text-[12.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400 resize-none"
           style={{ borderRadius: 15 }}
         />
         <button
           onClick={aggiungi}
           disabled={occupato || !nuovo.trim()}
           className="flex-shrink-0 transition-colors hover:bg-blue-700 disabled:opacity-40"
-          style={{ background: '#2563eb', color: '#fff', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '5px 12px', border: 'none', cursor: 'pointer' }}
+          style={{ background: '#2563eb', color: '#fff', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '5px 12px', border: 'none', cursor: 'pointer' }}
         >
           Aggiungi
         </button>

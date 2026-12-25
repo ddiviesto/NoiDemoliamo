@@ -62,7 +62,7 @@ Tempi obiettivo:
 ## 2.1 Stack
 
 - **Frontend**: Next.js 16.2.6 (Turbopack) + React + TypeScript
-- **Styling**: Tailwind CSS + style inline nei componenti più recenti (no font custom)
+- **Styling**: Tailwind CSS + style inline nei componenti più recenti; caratteri caricati in `app/layout.tsx` (vedi 6.1)
 - **Backend**: Supabase (database PostgreSQL + Auth + Storage)
 - **Hosting**: Vercel (produzione)
 - **Repository**: GitHub `ddiviesto/NoiDemoliamo`
@@ -759,7 +759,9 @@ La vecchia cardina bianca centrata **non esiste più**: `/` è il sito vetrina. 
 
 ## 6.1 Tipografia — REGOLA FISSA
 
-- **Font dei TESTI: quello di sistema** (Tailwind sans), su TUTTE le pagine. **NESSUN font custom nei testi.** Inter è stato provato e bocciato: pagine con font diversi tra loro non piacciono.
+- ⭐ **Font dei TESTI: Radio Canada Big** (25/12, scelto da Davide sul mockup `carattere-del-sito`), **uno solo per TUTTE le pagine**: sito, moduli, area cliente, admin e demolitore. Si carica in `layout.tsx` (`--font-testi`) e si applica da `globals.css`: nelle pagine non si scrive mai un `fontFamily`. Pagine con font diversi tra loro non piacciono; Inter è bocciato. Le email restano in Arial (i programmi di posta non caricano i caratteri).
+- ⭐ **Testi piccoli leggibili** (25/12, Davide): **mai sotto gli 11px**, e 11 solo per contatori e scritte minime; micro 11,5-12, righe secondarie 12,5-13,5. Non si torna alle misure di prima (8-10,5).
+- **Titoli grandi**: lettere quasi per niente avvicinate (`letterSpacing` da -0.1 a -0.4px). Le strette forti di prima erano fatte per Arial e con questo carattere schiacciano le parole.
 - ⭐ **UNICA ECCEZIONE, IL MARCHIO (25/08, scelto da Davide sul mockup)**: la scritta **NoiDemoliamo** ha un carattere suo, **Outfit**, con **"Noi" leggero (500)** e **"Demoliamo" pieno (800)**. Prima era scritta col carattere di sistema e non sembrava un marchio, sembrava una parola qualsiasi. Sta in **un componente solo**, `app/components/Marchio.tsx` (`<Marchio misura chiaro occhiello />`), veste in `globals.css` (`.marchio`), carattere caricato in `layout.tsx`. Si usa **solo dove il nome è marchio**: barra del sito, piede, isola del flusso, testate blu, sidebar. ⚠️ Quando "NoiDemoliamo" compare **dentro una frase** o come **firma di un messaggio** in chat resta testo normale.
 
 ## 6.1b IL MARCHIO — la scritta e la fogliolina
@@ -776,8 +778,8 @@ La vecchia cardina bianca centrata **non esiste più**: `/` è il sito vetrina. 
 - **Misure in uso** (27/08, alzate da Davide perché il nome si leggeva poco): barra del sito **21**, isola del flusso **20**, sidebar admin **17**, piede **34** e riga finale **15**.
 - 📁 **I mockup per rimetterci mano stanno in `docs/mockup/`** (con il loro LEGGIMI): quello della scritta stampa i quattro numeri della fogliolina, quello dell'icona la ridisegna e la scarica in tutte le misure. In `public/` gli stessi file sono in .gitignore e possono sparire con una pulizia: le copie buone sono quelle in `docs/`.
 - **Titoli pagina**: `text-xl font-semibold text-gray-900` / `text-lg font-bold` (dashboard)
-- **Body** `text-sm text-gray-700` · **Caption** `text-xs text-gray-500` · **Micro** `text-[10px]`/`text-[11px]`
-- ⭐ **Grassetti: massimo 700.** I pesi 800 "urlano" e sono bocciati. I titoli delle card sono 14/700, i sottotitoli 11 grigi, i testi secondari 600.
+- **Body** `text-sm text-gray-700` · **Caption** `text-xs` (13px) `text-gray-500` · **Micro** `text-[11.5px]`/`text-[12px]`
+- ⭐ **Grassetti: massimo 700.** I pesi 800 "urlano" e sono bocciati. I titoli delle card sono 14/700, i sottotitoli 12 grigi, i testi secondari 600.
 - ⚠️ **REGOLA MOBILE CRITICA**: ogni input e textarea deve essere `text-base` (**16px**) + `text-gray-900` + `placeholder:text-gray-400`. Sotto i 16px Safari zooma al tocco. Vale ANCHE nei campi piccoli e nelle chat (su PC si può scendere a 13,5px, su telefono mai).
 
 ## 6.2 Colori — AREA CLIENTE
@@ -802,8 +804,8 @@ La vecchia cardina bianca centrata **non esiste più**: `/` è il sito vetrina. 
 - ⭐ **AREE DI LAVORO AD ALTEZZA SCHERMO** (06/08, admin e demolitore): la finestra del browser non scorre MAI, scorre solo la colonna dei contenuti sotto la barra azzurra (che arriva intera fino al bordo). La riserva globale dello spazio-barra si spegne lì (classe `area-lavoro` accesa dalle sidebar + foglietto di stile iniettato dai layout `app/admin/layout.tsx` e `app/demolitore/layout.tsx` all'istante zero, per non far lampeggiare la striscia al refresh). Gli scorrimenti interni (liste, chat, pannelli) usano il **bastoncino sottile e stondato** (`#C2CAD6`, hover `#A8B2C1`, regole in globals.css). Ogni NUOVA pagina delle due aree deve seguire questo schema: `h-screen overflow-hidden` sul main e `overflow-auto flex-1 min-h-0` sulla colonna dei contenuti
 
 ### Tipografia dei dati nell'admin (bilanciamento approvato)
-- **Titoli sezione**: `#1E293B` bold uppercase 12px, con iconcina 28px `#DBEAFE`
-- **Etichette dato**: `#5B6779` bold uppercase 10.5px
+- **Titoli sezione**: `#1E293B` bold uppercase 13px, con iconcina 28px `#DBEAFE`
+- **Etichette dato**: `#5B6779` bold uppercase 12px
 - **Valori**: `#3E4C63` semibold — **MAI nero pieno** (il nero "spara")
 - **Dato in lettura**: riquadro `#F6F8FB`, bordo `#E5E9F0`, radius 10
 - **Righe delle card lista**: titolo `#111827` bold 15px, sottotitolo `#4B5563`
@@ -849,7 +851,7 @@ Una sola famiglia di card ovunque:
 - **Testata**: quadratino icona azzurro `#DBEAFE` 38-46px con icona SVG blu `#2563eb` + titolo 14/700 + sottotitolo 11 grigio
 - **Contatori**: pillolina azzurra
 - **Righe dati**: **etichetta scura in evidenza a sinistra, valore grigio leggero a destra** (componente `Riga`). I valori non sono mai in nero pieno (`#3E4C63` semibold): il nero "spara"
-- **Campi in stile /inizia**: sfondo `#F9FAFB`, bordo `1.5px #E5E7EB`, radius 14, padding 14, quadratino icona 40px a sinistra, titolo `600` `#111827` protagonista, sottotitolo `12px #6B7280`
+- **Campi in stile /inizia**: sfondo `#F9FAFB`, bordo `1.5px #E5E7EB`, radius 14, padding 14, quadratino icona 40px a sinistra, titolo `600` `#111827` protagonista, sottotitolo `13px #6B7280`
 - **Variante errore/rifiutato**: sfondo `#FEF6F6`, bordo `#F3C8C8`, tile `#FBDADA`, testo `#C0392B`
 - **Liste = CARD, non tabelle** (pratiche e demolitori): quadratino icona 46px, titolo bold 15px protagonista, divisori verticali `#EEF1F5`, riquadro metrica a destra
 - **Titoli card admin**: barretta blu verticale a sinistra + testo bold `#0F1B33` (componente `TitoloCard`)
@@ -861,7 +863,7 @@ Una sola famiglia di card ovunque:
 
 ⭐ **REGOLA (24/08, mockup B approvato):** nei due flussi (`/inizia` e `/vendi-auto`), su PC e su telefono:
 
-- **Ogni casella in cui si scrive è una pillola bianca** (`.campo-pillola`), con l'**etichetta piccola fuori e sopra** (`.campo-etichetta`) ed eventuale riga di aiuto sotto (`.campo-aiuto`). ⭐ **Grigi leggibili anche al sole** (25/12, Davide): esempi nei campi `#6B7280`, righe di aiuto `#55637A` (12,5px sul telefono, 13px su PC); non si torna a grigi più chiari. Niente riquadri grigi con l'etichetta dentro, niente iconcine dentro le etichette
+- **Ogni casella in cui si scrive è una pillola bianca** (`.campo-pillola`), con l'**etichetta piccola fuori e sopra** (`.campo-etichetta`) ed eventuale riga di aiuto sotto (`.campo-aiuto`). ⭐ **Grigi leggibili anche al sole** (25/12, Davide): esempi nei campi `#6B7280`, righe di aiuto `#55637A` (13,5px sul telefono, 14px su PC); non si torna a grigi più chiari. Niente riquadri grigi con l'etichetta dentro, niente iconcine dentro le etichette
 - **Targa e codice fiscale**: stessa pillola in versione `--grande` (19px, centrata, spaziata), si leggono come su una targa vera. Dal 25/12 la targa è a tutta larghezza come gli altri campi. La domanda **"Le targhe sono sul mezzo?" è un campo come gli altri**: etichetta sopra, due pillole uguali (`.scelte-griglia--due`), niente riquadro azzurro intorno. Se "smarrite", sotto compare la nota azzurra (`InfoBadge`): in demolizione "denuncia di smarrimento in originale, da consegnare al ritiro"; in valutazione **senza nominare la demolizione**: "Nessun problema: servirà solo una denuncia di smarrimento. Con la burocrazia ti aiutiamo noi."
 - **Testo lungo** (note, annotazioni): stessa veste bianca ma rettangolo ad angoli tondi (`.campo-lungo`), perché una pillola alta tre righe viene storta
 - ⭐ **L'indirizzo confermato resta il suo campo** (13/10, mockup A): dopo "Continua" l'indirizzo si mostra nella **stessa pillola bianca in lettura**, con lo spillo blu a sinistra e la pillolina azzurra "Cambia" dentro a destra. Via il riquadro verde con la spunta: il verde è dei traguardi, non di un campo pieno. Il placeholder delle note sul carro attrezzi inizia con "auto in garage", così il cliente capisce che è la cosa da dire. **Quando i suggerimenti di Google non arrivano**, sotto il campo compare solo una riga d'aiuto neutra ("Scrivi via, numero civico, città e provincia, poi premi Continua"): mai dire al cliente che "i suggerimenti non sono disponibili", è un dettaglio nostro (13/10, Davide)

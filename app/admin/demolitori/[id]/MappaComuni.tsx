@@ -986,7 +986,7 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
   }
   function BadgeParziale() {
     return (
-      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#FEF3C7', color: '#854F0B' }}>
+      <span className="text-[11.5px] font-semibold px-2 py-0.5 rounded-full flex-shrink-0" style={{ background: '#FEF3C7', color: '#854F0B' }}>
         parziale
       </span>
     )
@@ -997,8 +997,8 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
       <div style={{ width: '240px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div className="flex-1 overflow-y-auto p-3.5" style={{ background: '#F9FAFB', border: '1.5px solid #E5E7EB', borderRadius: 14 }}>
           <div className="flex items-center justify-between mb-2.5">
-            <p className="text-[10.5px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.5 }}>Vista attuale</p>
-            <span className="text-[10.5px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#DBEAFE', color: '#1E4E8C' }}>{labelLayer}</span>
+            <p className="text-[12px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.5 }}>Vista attuale</p>
+            <span className="text-[12px] font-bold px-2.5 py-1 rounded-full" style={{ background: '#DBEAFE', color: '#1E4E8C' }}>{labelLayer}</span>
           </div>
 
           {regioniSelezionate.size === 0 && provinceSelezionate.size === 0 && comuniInclusi.size === 0 ? (
@@ -1009,13 +1009,13 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
                 </span>
               </div>
               <p className="text-xs font-semibold text-gray-700">Nessuna zona selezionata</p>
-              <p className="text-[11px] mt-1" style={{ color: '#94A3B8', lineHeight: 1.5 }}>Clicca sulla mappa per aggiungere le zone coperte</p>
+              <p className="text-[12px] mt-1" style={{ color: '#94A3B8', lineHeight: 1.5 }}>Clicca sulla mappa per aggiungere le zone coperte</p>
             </div>
           ) : (
             <div className="flex flex-col gap-1.5 mt-1">
               {regioniSelezionate.size > 0 && (
                 <>
-                  <p className="text-[10px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Regioni</p>
+                  <p className="text-[11.5px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Regioni</p>
                   {Array.from(regioniSelezionate).sort().map(r => (
                     <div key={r} className="flex items-center gap-2 rounded-full px-3 py-1.5" style={{ background: '#E0EDFB' }}>
                       <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#2563eb', flexShrink: 0 }} />
@@ -1027,7 +1027,7 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
               )}
               {provinceSelezionate.size > 0 && (
                 <>
-                  <p className="text-[10px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Province</p>
+                  <p className="text-[11.5px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Province</p>
                   {Array.from(provinceSelezionate).sort().map(p => (
                     <div key={p} className="flex items-center gap-2 rounded-full px-3 py-1.5" style={{ background: '#E0EDFB' }}>
                       <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#2563eb', flexShrink: 0 }} />
@@ -1039,7 +1039,7 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
               )}
               {comuniInclusi.size > 0 && (
                 <>
-                  <p className="text-[10px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Comuni inclusi</p>
+                  <p className="text-[11.5px] font-bold uppercase mt-1" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Comuni inclusi</p>
                   {Array.from(comuniInclusi).sort().map(c => (
                     <div key={c} className="flex items-center gap-2 rounded-full px-3 py-1.5" style={{ background: '#E0EDFB' }}>
                       <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#2563eb', flexShrink: 0 }} />
@@ -1099,7 +1099,7 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
               color: 'white',
               padding: '5px 10px',
               borderRadius: '6px',
-              fontSize: '12px',
+              fontSize: '13px',
               fontWeight: 500,
               whiteSpace: 'nowrap',
               zIndex: 20,
@@ -1108,7 +1108,7 @@ export default function MappaComuni({ coperturaIniziale, onSalva, onModificata, 
           >
             {tooltip.name}
             {tooltip.sub && (
-              <div style={{ fontSize: '10.5px', fontWeight: 400, color: '#CBD5E1', marginTop: 1 }}>
+              <div style={{ fontSize: '12px', fontWeight: 400, color: '#CBD5E1', marginTop: 1 }}>
                 {tooltip.sub}
               </div>
             )}

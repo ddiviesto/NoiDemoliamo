@@ -36,12 +36,12 @@ export function VoceCronologia({ quando, pillola, icona, pallino, evidenza, ulti
     <div style={evidenza
       ? { display: 'flex', gap: 10, padding: '9px 10px', background: '#F7FAFF', border: '1px solid #DBEAFE', borderRadius: 10, marginBottom: 4 }
       : { display: 'flex', gap: 10, padding: '9px 0', borderBottom: ultima ? undefined : '1px solid #F1F4F8' }}>
-      <div style={{ flexShrink: 0, width: 66, fontSize: 10, fontWeight: 700, color: '#94A3B8', lineHeight: 1.4, textTransform: 'uppercase', letterSpacing: 0.3 }}>
+      <div style={{ flexShrink: 0, width: 66, fontSize: 11.5, fontWeight: 700, color: '#94A3B8', lineHeight: 1.4, textTransform: 'uppercase', letterSpacing: 0.3 }}>
         {quando ? <>{fmtGiorno(quando)}<br />{fmtOra(quando)}</> : null}
       </div>
-      <div style={{ flex: 1, fontSize: 12.5, color: spenta ? '#94A3B8' : '#3E4C63', lineHeight: 1.5, minWidth: 0 }}>
+      <div style={{ flex: 1, fontSize: 13.5, color: spenta ? '#94A3B8' : '#3E4C63', lineHeight: 1.5, minWidth: 0 }}>
         {pillola && (
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: pillola.bg, color: pillola.col, fontSize: 10.5, fontWeight: 700, borderRadius: 20, padding: '2px 9px', marginRight: 6, verticalAlign: 'middle' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: pillola.bg, color: pillola.col, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: '2px 9px', marginRight: 6, verticalAlign: 'middle' }}>
             {icona}
             {pillola.label}
           </span>
@@ -80,7 +80,7 @@ export function CampoNota({ valore, onValore, onInvia, occupato, placeholder }: 
         onChange={e => onValore(e.target.value)}
         onKeyDown={e => { if (e.key === 'Enter') onInvia() }}
         placeholder={placeholder}
-        className="flex-1 min-w-0 border-[1.5px] border-gray-200 rounded-full px-3.5 py-[7px] text-[12.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400"
+        className="flex-1 min-w-0 border-[1.5px] border-gray-200 rounded-full px-3.5 py-[7px] text-[13.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400"
       />
       <button
         onClick={onInvia}

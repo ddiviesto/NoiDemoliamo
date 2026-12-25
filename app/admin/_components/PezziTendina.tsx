@@ -51,7 +51,7 @@ export function indirizzoRitiroCompleto(p: { indirizzo_ritiro: string | null; co
 
 export function PillCond({ buono, children }: { buono: boolean; children: React.ReactNode }) {
   return (
-    <span style={{ display: 'inline-block', background: buono ? '#EAF3DE' : '#FBE2E2', color: buono ? '#27500A' : '#9B1C1C', fontSize: 9.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px', margin: '3px 3px 0 0' }}>{children}</span>
+    <span style={{ display: 'inline-block', background: buono ? '#EAF3DE' : '#FBE2E2', color: buono ? '#27500A' : '#9B1C1C', fontSize: 11.5, fontWeight: 600, borderRadius: 20, padding: '2px 8px', margin: '3px 3px 0 0' }}>{children}</span>
   )
 }
 
@@ -73,8 +73,8 @@ export function NotaClienteVeicolo({ testo }: { testo: string | null | undefined
   if (!testo) return null
   return (
     <div style={{ marginTop: 10, background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 10, padding: '8px 10px' }}>
-      <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 0.5, color: '#1D4ED8', textTransform: 'uppercase', marginBottom: 3 }}>Nota cliente sul veicolo</div>
-      <div style={{ fontSize: 11.5, color: '#1E3A5F', lineHeight: 1.5 }}>{testo}</div>
+      <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 0.5, color: '#1D4ED8', textTransform: 'uppercase', marginBottom: 3 }}>Nota cliente sul veicolo</div>
+      <div style={{ fontSize: 12.5, color: '#1E3A5F', lineHeight: 1.5 }}>{testo}</div>
     </div>
   )
 }
@@ -85,9 +85,9 @@ export function NotaClienteVeicolo({ testo }: { testo: string | null | undefined
  *  una pillola o un campo. */
 export function RigaScheda({ k, children, alta, forte, titolo }: { k: React.ReactNode; children: React.ReactNode; alta?: boolean; forte?: boolean; titolo?: string }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: alta ? 35 : 27, borderBottom: '1px solid #F5F7FA', fontSize: 11.5, flexShrink: 0 }}>
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: alta ? 35 : 27, borderBottom: '1px solid #F5F7FA', fontSize: 12.5, flexShrink: 0 }}>
       <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{k}</span>
-      <span title={titolo} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6, minWidth: 0, color: forte ? '#111827' : '#6B7280', fontWeight: forte ? 700 : 400, fontSize: forte ? 12.5 : 11.5, fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>{children}</span>
+      <span title={titolo} style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 6, minWidth: 0, color: forte ? '#111827' : '#6B7280', fontWeight: forte ? 700 : 400, fontSize: forte ? 13.5 : 12.5, fontVariantNumeric: 'tabular-nums', textAlign: 'right' }}>{children}</span>
     </div>
   )
 }
@@ -123,7 +123,7 @@ export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore
   return (
     <div style={{ flex: 1, minWidth: 215, background: '#fff', border: `1.5px solid ${inEdit ? '#93C5FD' : '#E5E7EB'}`, borderRadius: 12, padding: '11px 13px', transition: 'border-color .2s' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7 }}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 12, fontWeight: 700, color: '#0F1B33', flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, fontWeight: 700, color: '#0F1B33', flex: 1, minWidth: 0 }}>
           <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
           {titolo}
         </span>
@@ -136,8 +136,8 @@ export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore
             </button>
           </span>
           <span style={{ position: 'absolute', inset: 0, display: 'flex', gap: 4, justifyContent: 'flex-end', alignItems: 'center', ...fade(inEdit) }}>
-            <button onClick={onAnnulla} disabled={salvando} className="disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 10, fontWeight: 700, borderRadius: 999, padding: '3px 10px', cursor: 'pointer' }}>Annulla</button>
-            <button onClick={onSalva} disabled={salvando} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 10, fontWeight: 700, borderRadius: 999, padding: '3px 11px', cursor: 'pointer' }}>{salvando ? '…' : 'Salva'}</button>
+            <button onClick={onAnnulla} disabled={salvando} className="disabled:opacity-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 10px', cursor: 'pointer' }}>Annulla</button>
+            <button onClick={onSalva} disabled={salvando} className="transition-colors hover:bg-blue-700 disabled:opacity-50" style={{ background: '#2563EB', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 11px', cursor: 'pointer' }}>{salvando ? '…' : 'Salva'}</button>
           </span>
         </span>
         )}
@@ -150,7 +150,7 @@ export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore
         // Etichetta a sinistra e valore a destra IN PARALLELO come le altre
         // righe: solo che qui il valore sta su due righe (via+civico, poi
         // CAP e comune) e la riga si alza di conseguenza
-        <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, minHeight: 27, padding: '5px 0', borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 11.5 }}>
+        <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, minHeight: 27, padding: '5px 0', borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 12.5 }}>
           <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{r.k}</span>
           {inEdit && r.campo ? (
             <span style={{ flex: 1, minWidth: 0 }}>{r.campo}</span>
@@ -159,12 +159,12 @@ export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore
           )}
         </div>
       ) : (
-        <div key={r.k} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 27, borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 11.5 }}>
+        <div key={r.k} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 27, borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 12.5 }}>
           <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{r.k}</span>
           <span style={{ position: 'relative', flex: 1, minWidth: 0, height: 22 }}>
             <span style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', ...fade(!inEdit || !r.campo) }} title={r.vista}>
               {r.pillola && r.vista !== '—' && r.vista !== '…' ? (
-                <span style={{ background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', fontWeight: 600, fontSize: 10.5, borderRadius: 999, padding: '2px 9px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.vista}</span>
+                <span style={{ background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', fontWeight: 600, fontSize: 12, borderRadius: 999, padding: '2px 9px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.vista}</span>
               ) : r.vista}
             </span>
             {r.campo && (
@@ -173,7 +173,7 @@ export function SezTendinaMod({ titolo, inEdit = false, salvando = false, errore
           </span>
         </div>
       ))}
-      {inEdit && errore && <div style={{ fontSize: 10.5, color: '#DC2626', marginTop: 6 }}>{errore}</div>}
+      {inEdit && errore && <div style={{ fontSize: 12, color: '#DC2626', marginTop: 6 }}>{errore}</div>}
       {extra}
     </div>
   )

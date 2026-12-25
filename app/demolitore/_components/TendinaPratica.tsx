@@ -63,7 +63,7 @@ interface Dettaglio {
 // dal pannello Fissa il ritiro); nomi già col ruolo casistica dal padre
 export function VoceOriginale({ doc }: { doc: { nome: string; consegna: boolean; caricato: boolean } }) {
   return (
-    <span style={{ display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 11.5, color: '#374151', lineHeight: 1.35, opacity: doc.consegna ? 1 : 0.85 }}>
+    <span style={{ display: 'flex', alignItems: 'flex-start', gap: 7, fontSize: 12.5, color: '#374151', lineHeight: 1.35, opacity: doc.consegna ? 1 : 0.85 }}>
       {doc.consegna ? (
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#2563EB" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><polyline points="20 6 9 17 4 12" /></svg>
       ) : (
@@ -71,7 +71,7 @@ export function VoceOriginale({ doc }: { doc: { nome: string; consegna: boolean;
       )}
       <span>
         {doc.nome}
-        {doc.caricato && <span style={{ marginLeft: 5, fontSize: 9, fontWeight: 700, background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '1px 7px', whiteSpace: 'nowrap' }}>Caricato online</span>}
+        {doc.caricato && <span style={{ marginLeft: 5, fontSize: 11, fontWeight: 700, background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '1px 7px', whiteSpace: 'nowrap' }}>Caricato online</span>}
       </span>
     </span>
   )
@@ -260,7 +260,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
   // ⭐ 08/08 (concept approvato): la card "UTILE MENTRE SEI AL TELEFONO"
   // del pannello Fissa/Sposta — il pannello copre le schede, quindi porta
   // dentro tutto ciò che serve mentre ci si accorda col cliente
-  const rigaUtile: React.CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 26, borderBottom: '1px solid #EAEFF5', fontSize: 11 }
+  const rigaUtile: React.CSSProperties = { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 26, borderBottom: '1px solid #EAEFF5', fontSize: 12 }
   const cardUtile = d ? (
     <div style={{ background: '#fff', border: '1.5px solid #E5E9F0', borderRadius: 13, overflow: 'hidden' }}>
       {/* ⭐ 08/08 (richiesta Davide): si chiama "Informazioni per il ritiro" */}
@@ -268,13 +268,13 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
         <span style={{ color: '#2563eb', display: 'flex', flexShrink: 0 }}>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
         </span>
-        <b style={{ fontSize: 11.5, fontWeight: 700, color: '#0F1B33' }}>Informazioni per il ritiro</b>
+        <b style={{ fontSize: 12.5, fontWeight: 700, color: '#0F1B33' }}>Informazioni per il ritiro</b>
       </div>
       <div style={{ padding: '8px 12px' }}>
         <div style={rigaUtile}>
           <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap' }}>Chiama</span>
           {telefonoDaChiamare ? (
-            <a href={`tel:${telefonoDaChiamare}`} className="inline-flex items-center transition-colors hover:bg-blue-50" style={{ gap: 5, background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 10, fontWeight: 700, borderRadius: 999, padding: '3px 10px', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <a href={`tel:${telefonoDaChiamare}`} className="inline-flex items-center transition-colors hover:bg-blue-50" style={{ gap: 5, background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '3px 10px', textDecoration: 'none', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
               {nomeDaChiamare} · {telefonoDaChiamare}
             </a>
@@ -285,7 +285,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
             <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap' }}>Condizioni</span>
             <span className="flex flex-wrap justify-end" style={{ gap: 4 }}>
               {condizioni.map(c => (
-                <span key={c.label} style={{ fontSize: 9.5, fontWeight: 700, borderRadius: 999, padding: '2px 8px', background: c.buona ? '#EAF3DE' : '#FBDADA', color: c.buona ? '#27500A' : '#9B1C1C', whiteSpace: 'nowrap' }}>{c.label}</span>
+                <span key={c.label} style={{ fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '2px 8px', background: c.buona ? '#EAF3DE' : '#FBDADA', color: c.buona ? '#27500A' : '#9B1C1C', whiteSpace: 'nowrap' }}>{c.label}</span>
               ))}
             </span>
           </div>
@@ -293,7 +293,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
         {d.spazio_carro_attrezzi && (
           <div style={rigaUtile}>
             <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap' }}>Spazio carro</span>
-            <span style={{ fontSize: 9.5, fontWeight: 700, borderRadius: 999, padding: '2px 8px', background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', whiteSpace: 'nowrap' }}>{SPAZIO_LABEL[d.spazio_carro_attrezzi] || d.spazio_carro_attrezzi}</span>
+            <span style={{ fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '2px 8px', background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', whiteSpace: 'nowrap' }}>{SPAZIO_LABEL[d.spazio_carro_attrezzi] || d.spazio_carro_attrezzi}</span>
           </div>
         )}
         {d.casistica && (
@@ -304,11 +304,11 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
         )}
         {listaRitiro.length > 0 && (
           <>
-            <div style={{ fontWeight: 600, color: '#1E293B', fontSize: 11, padding: '6px 0 4px' }}>Originali da consegnare al ritiro</div>
+            <div style={{ fontWeight: 600, color: '#1E293B', fontSize: 12, padding: '6px 0 4px' }}>Originali da consegnare al ritiro</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {listaRitiro.map((doc, i) => <VoceOriginale key={i} doc={doc} />)}
             </div>
-            <p style={{ fontSize: 9, color: '#9AA7B5', lineHeight: 1.5, marginTop: 6, paddingTop: 6, borderTop: '1px solid #EAEFF5' }}>Spunta blu = fatti consegnare l&apos;originale · &quot;Caricato online&quot; = ce l&apos;hai in Documenti e Foto</p>
+            <p style={{ fontSize: 11, color: '#9AA7B5', lineHeight: 1.5, marginTop: 6, paddingTop: 6, borderTop: '1px solid #EAEFF5' }}>Spunta blu = fatti consegnare l&apos;originale · &quot;Caricato online&quot; = ce l&apos;hai in Documenti e Foto</p>
           </>
         )}
       </div>
@@ -326,7 +326,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
           <PillolaAzione attiva={docAperti} onClick={() => { if (dett) setTriggerDoc(t => t + 1) }}
             icona={<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>}>
             Documenti e Foto
-            <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 10, padding: '1px 7px' }}>{dett ? numDocumenti : '…'}</span>
+            <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 11.5, padding: '1px 7px' }}>{dett ? numDocumenti : '…'}</span>
           </PillolaAzione>
 
           <PillolaAzione attiva={chatAperta} spia={(p.non_letti || 0) > 0} onClick={() => setChatAperta(x => !x)}
@@ -375,13 +375,13 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
               demolitore vede la pillola con la cifra */}
           {/* ⭐ 12/08 (richiesta Davide): niente simbolo, solo testo e importo */}
           {d?.fee_concordata != null && (
-            <span style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}>
+            <span style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap' }}>
               Trattativa · {d.fee_concordata}€
             </span>
           )}
 
           {errore && !nuvola && (
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold rounded-full px-3 py-1.5 bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>{errore}</span>
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold rounded-full px-3 py-1.5 bg-white" style={{ border: '1.5px solid #F3C8C8', color: '#9B1C1C' }}>{errore}</span>
           )}
         </div>
 
@@ -412,14 +412,14 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                   </span>
                   <span style={{ minWidth: 0 }}>
                     <b style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#1D4ED8', lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{nuvola === 'fissa' ? 'Fissa il ritiro' : 'Sposta il ritiro'}</b>
-                    <span style={{ display: 'block', fontSize: 11.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <span style={{ display: 'block', fontSize: 12.5, color: '#4B5563', marginTop: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {[p.targa, [p.marca, p.modello].filter(Boolean).join(' '), p.indirizzo_ritiro || p.comune_ritiro].filter(Boolean).join(' · ')}
                     </span>
                   </span>
                   <span style={{ flex: 1 }} />
                   {/* ⭐ 08/08 (richiesta Davide): solo testo, niente icona */}
                   {dett?.viaggio && (
-                    <span className="flex-shrink-0" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 14px', whiteSpace: 'nowrap' }}>
+                    <span className="flex-shrink-0" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 14px', whiteSpace: 'nowrap' }}>
                       {dett.viaggio.km} km · circa {dett.viaggio.minuti} min
                     </span>
                   )}
@@ -445,11 +445,11 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                     <div style={{ marginTop: 13 }}>
                       <SezTesta label="Motivo dello spostamento" icona={<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>} />
                       <textarea value={motivo} onChange={e => setMotivo(e.target.value)} placeholder="Scrivi il motivo (obbligatorio): resta nella cronologia che vede NoiDemoliamo"
-                        rows={2} className="w-full text-base sm:text-[12.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors" style={{ background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 10, padding: '8px 10px', resize: 'none' }} />
+                        rows={2} className="w-full text-base sm:text-[13.5px] text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-300 transition-colors" style={{ background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 10, padding: '8px 10px', resize: 'none' }} />
                     </div>
                   )}
                   {errore && (
-                    <div className="text-[11.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{errore}</div>
+                    <div className="text-[12.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{errore}</div>
                   )}
                 </div>
 
@@ -457,15 +457,15 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                     completa) a sinistra, Annulla e Conferma a destra */}
                 <div className="flex items-center flex-shrink-0" style={{ gap: 10, padding: '11px 16px', borderTop: '1px solid #EEF1F5', background: '#FCFDFE' }}>
                   {quando ? (
-                    <span className="flex items-center" style={{ gap: 7, fontSize: 12, fontWeight: 700, color: '#1D4ED8', minWidth: 0 }}>
+                    <span className="flex items-center" style={{ gap: 7, fontSize: 13, fontWeight: 700, color: '#1D4ED8', minWidth: 0 }}>
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
                       <span className="truncate">Ritiro {fraseQuando(quando)}</span>
                     </span>
                   ) : (
                     /* ⭐ 08/08 (richiesta Davide): via il "la data vale subito" */
-                    <span style={{ fontSize: 10, color: '#9AA7B5', lineHeight: 1.4, minWidth: 0 }}>Chiama prima il cliente per accordarvi:<br />vedrà la data nella sua area.</span>
+                    <span style={{ fontSize: 11.5, color: '#9AA7B5', lineHeight: 1.4, minWidth: 0 }}>Chiama prima il cliente per accordarvi:<br />vedrà la data nella sua area.</span>
                   )}
-                  <button onClick={chiudiPannello} disabled={busy} className="ml-auto flex-shrink-0 transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>Annulla</button>
+                  <button onClick={chiudiPannello} disabled={busy} className="ml-auto flex-shrink-0 transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>Annulla</button>
                   <button
                     disabled={busy || !quando || (nuvola === 'sposta' && !motivo.trim())}
                     onClick={() => {
@@ -473,7 +473,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                       else azione('fissa_ritiro', { quando, motivo })
                     }}
                     className="flex-shrink-0 transition-all hover:brightness-105 disabled:opacity-60"
-                    style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '7px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
+                    style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '7px 16px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
                   >
                     {busy ? 'Un attimo…' : 'Conferma'}
                   </button>
@@ -484,23 +484,23 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                    alla fila delle pillole come sempre */
                 <div className="bg-white" style={{ position: 'fixed', top: posNuvola.top, left: posNuvola.left, width: 320, maxWidth: 'calc(100vw - 16px)', maxHeight: `calc(100vh - ${posNuvola.top + 12}px)`, overflowY: 'auto', overscrollBehavior: 'contain', border: '1.5px solid #DBEAFE', borderRadius: 16, boxShadow: '0 18px 44px rgba(15,23,42,0.20)', padding: 14, zIndex: 56 }}>
                   {nuvola === 'ritirata' && (
-                    <div className="text-[13px] text-gray-900" style={{ lineHeight: 1.5 }}>
+                    <div className="text-[13.5px] text-gray-900" style={{ lineHeight: 1.5 }}>
                       Confermi di aver <b>ritirato il veicolo</b> e gli originali del cliente?
                     </div>
                   )}
 
                   {nuvola === 'amano' && (
-                    <div className="text-[13px] text-gray-900" style={{ lineHeight: 1.5 }}>
+                    <div className="text-[13.5px] text-gray-900" style={{ lineHeight: 1.5 }}>
                       Confermi di aver <b>consegnato a mano</b> il certificato di rottamazione al ritiro? La pratica passa all&apos;attesa della cancellazione targhe.
                     </div>
                   )}
 
                   {errore && (
-                    <div className="text-[11.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{errore}</div>
+                    <div className="text-[12.5px] font-semibold mt-2" style={{ color: '#9B1C1C' }}>{errore}</div>
                   )}
 
                   <div className="flex gap-2 justify-end mt-3">
-                    <button onClick={() => { setNuvola(null); setErrore('') }} disabled={busy} className="transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>Annulla</button>
+                    <button onClick={() => { setNuvola(null); setErrore('') }} disabled={busy} className="transition-colors hover:bg-gray-50" style={{ background: '#fff', border: '1.5px solid #E5E7EB', color: '#4B5563', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 13px', cursor: 'pointer' }}>Annulla</button>
                     <button
                       disabled={busy}
                       onClick={() => {
@@ -508,7 +508,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
                         else if (nuvola === 'amano') azione('rottamazione_a_mano')
                       }}
                       className="transition-all hover:brightness-105 disabled:opacity-60"
-                      style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
+                      style={{ background: 'linear-gradient(90deg, #1d4ed8, #2563eb)', border: 'none', color: '#fff', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 15px', cursor: 'pointer', boxShadow: '0 3px 9px rgba(37,99,235,0.3)' }}
                     >
                       {busy ? 'Un attimo…' : 'Conferma'}
                     </button>
@@ -533,7 +533,7 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
         <div style={{ flex: 1.25, minWidth: 250, height: 300, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px', display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
             <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
-            <span style={{ fontSize: 12, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
           </div>
           <NoteDemolitore praticaId={p.id} bloccata={chiusa} />
         </div>
@@ -550,10 +550,10 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
           ]}
           extra={telefonoDaChiamare && !chiusa ? (
             <div className="flex items-center justify-between gap-2" style={{ paddingTop: 8 }}>
-              <span className="text-[10px]" style={{ color: '#8B95A5', lineHeight: 1.4 }}>
+              <span className="text-[11.5px]" style={{ color: '#8B95A5', lineHeight: 1.4 }}>
                 {d?.delegato_nome ? 'C’è un delegato: fai riferimento a LUI.' : 'Per accordarti sul ritiro.'}
               </span>
-              <a href={`tel:${telefonoDaChiamare.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 flex-shrink-0 transition-colors hover:bg-blue-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 10.5, fontWeight: 700, borderRadius: 999, padding: '3px 10px', textDecoration: 'none' }}>
+              <a href={`tel:${telefonoDaChiamare.replace(/\s/g, '')}`} className="inline-flex items-center gap-1.5 flex-shrink-0 transition-colors hover:bg-blue-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 999, padding: '3px 10px', textDecoration: 'none' }}>
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
                 Chiama
               </a>
@@ -588,14 +588,14 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
               {condizioni.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {condizioni.map((c, i) => (
-                    <span key={i} style={{ fontSize: 9.5, fontWeight: 600, padding: '2.5px 9px', borderRadius: 999, background: c.buona ? '#EAF3DE' : '#FBE2E2', color: c.buona ? '#27500A' : '#9B1C1C', whiteSpace: 'nowrap' }}>{c.label}</span>
+                    <span key={i} style={{ fontSize: 11.5, fontWeight: 600, padding: '2.5px 9px', borderRadius: 999, background: c.buona ? '#EAF3DE' : '#FBE2E2', color: c.buona ? '#27500A' : '#9B1C1C', whiteSpace: 'nowrap' }}>{c.label}</span>
                   ))}
                 </div>
               )}
               {d?.note_veicolo && (
                 <div style={{ marginTop: 8, background: '#F8FAFC', border: '1px solid #F1F3F6', borderRadius: 10, padding: '7px 10px' }}>
-                  <div style={{ fontSize: 9, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 2 }}>Note del cliente</div>
-                  <div style={{ fontSize: 11, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{d.note_veicolo}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 2 }}>Note del cliente</div>
+                  <div style={{ fontSize: 12, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{d.note_veicolo}</div>
                 </div>
               )}
             </div>
@@ -613,13 +613,13 @@ export default function TendinaPratica({ p, agenda = [], onCambiata }: {
             <>
               {d?.spazio_carro_attrezzi_note && (
                 <div style={{ marginTop: 8, background: '#F8FAFC', border: '1px solid #F1F3F6', borderRadius: 10, padding: '7px 10px' }}>
-                  <div style={{ fontSize: 9, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 2 }}>Nota sullo spazio</div>
-                  <div style={{ fontSize: 11, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{d.spazio_carro_attrezzi_note}</div>
+                  <div style={{ fontSize: 11, fontWeight: 700, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 2 }}>Nota sullo spazio</div>
+                  <div style={{ fontSize: 12, color: '#4B5563', fontStyle: 'italic', lineHeight: 1.5 }}>{d.spazio_carro_attrezzi_note}</div>
                 </div>
               )}
               {listaRitiro.length > 0 && (
                 <div style={{ paddingTop: 8 }}>
-                  <div style={{ fontSize: 9.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>Originali da consegnare al ritiro</div>
+                  <div style={{ fontSize: 11.5, fontWeight: 800, color: '#9AA7B5', letterSpacing: 0.5, textTransform: 'uppercase', marginBottom: 6 }}>Originali da consegnare al ritiro</div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                     {listaRitiro.map((doc, i) => <VoceOriginale key={i} doc={doc} />)}
                   </div>
@@ -705,7 +705,7 @@ export function SezTesta({ icona, label }: { icona: React.ReactNode; label: stri
   return (
     <div className="flex items-center" style={{ gap: 7, marginBottom: 7 }}>
       <span style={{ color: '#2563eb', display: 'flex', flexShrink: 0 }}>{icona}</span>
-      <b style={{ fontSize: 10, fontWeight: 800, letterSpacing: 0.7, color: '#5B6779', textTransform: 'uppercase' }}>{label}</b>
+      <b style={{ fontSize: 11.5, fontWeight: 800, letterSpacing: 0.7, color: '#5B6779', textTransform: 'uppercase' }}>{label}</b>
       <span style={{ flex: 1, height: 1, background: '#EEF1F5' }} />
     </div>
   )
@@ -789,7 +789,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
     background: sel ? '#2563eb' : '#fff',
     border: `1.5px ${spenta ? 'dashed' : 'solid'} ${sel ? '#2563eb' : '#E5E7EB'}`,
     color: sel ? '#fff' : spenta ? '#C2CAD6' : '#374151',
-    fontSize: 11.5, fontWeight: 600, borderRadius: 11, padding: '6px 10px',
+    fontSize: 12.5, fontWeight: 600, borderRadius: 11, padding: '6px 10px',
     cursor: spenta ? 'default' : 'pointer', transition: 'all .15s',
     boxShadow: sel ? '0 3px 8px rgba(37,99,235,0.25)' : 'none',
   })
@@ -797,7 +797,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
   // Un gruppetto di ore con l'etichetta laterale (MATT. / POM.)
   const gruppoOre = (etichetta: string, ore: string[]) => (
     <div className="flex items-start" style={{ gap: 9, marginBottom: 6 }}>
-      <span style={{ fontSize: 8.5, fontWeight: 800, letterSpacing: 0.5, color: '#9AA7B5', textTransform: 'uppercase', width: 34, flexShrink: 0, paddingTop: 8, textAlign: 'right' }}>{etichetta}</span>
+      <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, color: '#9AA7B5', textTransform: 'uppercase', width: 34, flexShrink: 0, paddingTop: 8, textAlign: 'right' }}>{etichetta}</span>
       <div className="flex flex-wrap" style={{ gap: 6 }}>
         {ore.map(o => {
           const spentaPerche = oraSpenta(o)
@@ -824,7 +824,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
   // "il tuo nuovo ritiro" — l'agenda della giornata è dentro la scelta
   const slotOre = (etichetta: string, ore: string[]) => (
     <div style={{ flex: 1, minWidth: 0 }}>
-      <div style={{ fontSize: 8.5, fontWeight: 800, letterSpacing: 0.5, color: '#9AA7B5', textTransform: 'uppercase', marginBottom: 5 }}>{etichetta}</div>
+      <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 0.5, color: '#9AA7B5', textTransform: 'uppercase', marginBottom: 5 }}>{etichetta}</div>
       {ore.map(o => {
         const occupatoDa = giorno ? delGiorno(giorno).find(v => oraLocale(v.quando) === o) : undefined
         const spentaPerche = oraSpenta(o)
@@ -847,8 +847,8 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
               boxShadow: sel ? '0 3px 8px rgba(37,99,235,0.25)' : 'none', transition: 'all .13s',
             }}
           >
-            <span style={{ fontSize: 11.5, fontWeight: 700, color: sel ? '#fff' : spentaPerche ? '#C2CAD6' : '#1E293B', fontVariantNumeric: 'tabular-nums', width: 38, flexShrink: 0, lineHeight: 1.6, textDecoration: occupatoDa ? 'line-through' : 'none', textDecorationColor: '#D8DEE7' }}>{o}</span>
-            <span style={{ marginLeft: 'auto', fontSize: 9.5, fontWeight: occupatoDa ? 600 : 400, color: sel ? 'rgba(255,255,255,0.85)' : occupatoDa ? '#8A94A3' : '#C6CDD8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: sel ? '#fff' : spentaPerche ? '#C2CAD6' : '#1E293B', fontVariantNumeric: 'tabular-nums', width: 38, flexShrink: 0, lineHeight: 1.6, textDecoration: occupatoDa ? 'line-through' : 'none', textDecorationColor: '#D8DEE7' }}>{o}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 11.5, fontWeight: occupatoDa ? 600 : 400, color: sel ? 'rgba(255,255,255,0.85)' : occupatoDa ? '#8A94A3' : '#C6CDD8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {occupatoDa
                 ? [occupatoDa.targa || occupatoDa.veicolo, occupatoDa.comune].filter(Boolean).join(' · ')
                 : sel ? 'il tuo nuovo ritiro' : spentaPerche === 'Ora già passata' ? 'passata' : ''}
@@ -882,9 +882,9 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                 style={{ ...stileChip(sel), ...(eOggi && !sel ? { background: '#EFF6FF', border: '1.5px solid #BFDBFE', color: '#1D4ED8' } : {}), textAlign: 'center', minWidth: 54, padding: '6px 9px' }}
               >
                 {etichettaGiorno(d)}
-                <span style={{ display: 'block', fontSize: 8.5, fontWeight: 700, opacity: 0.6, textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 1 }}>{d.getDate()} {MESI_LUNGHI[d.getMonth()].slice(0, 3)}</span>
+                <span style={{ display: 'block', fontSize: 11, fontWeight: 700, opacity: 0.6, textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 1 }}>{d.getDate()} {MESI_LUNGHI[d.getMonth()].slice(0, 3)}</span>
                 {n > 0 && (
-                  <span style={{ position: 'absolute', top: -5, right: -4, background: sel ? '#fff' : '#1D4ED8', color: sel ? '#1D4ED8' : '#fff', fontSize: 8.5, fontWeight: 800, minWidth: 14, height: 14, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1.5px solid ${sel ? '#2563eb' : '#fff'}`, padding: '0 3px' }}>{n}</span>
+                  <span style={{ position: 'absolute', top: -5, right: -4, background: sel ? '#fff' : '#1D4ED8', color: sel ? '#1D4ED8' : '#fff', fontSize: 11, fontWeight: 800, minWidth: 14, height: 14, borderRadius: 999, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1.5px solid ${sel ? '#2563eb' : '#fff'}`, padding: '0 3px' }}>{n}</span>
                 )}
               </button>
             )
@@ -897,7 +897,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
             style={{ ...stileChip(!!giornoLontano), borderStyle: giornoLontano ? 'solid' : 'dashed', color: giornoLontano ? '#fff' : '#1D4ED8', textAlign: 'center', minWidth: 54, padding: '6px 9px' }}
           >
             {giornoLontano ? `${GIORNI_BREVI[giornoLontano.getDay()]} ${giornoLontano.getDate()}` : 'Altro giorno…'}
-            <span style={{ display: 'block', fontSize: 8.5, fontWeight: 700, opacity: 0.6, textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 1 }}>
+            <span style={{ display: 'block', fontSize: 11, fontWeight: 700, opacity: 0.6, textTransform: 'uppercase', letterSpacing: 0.4, marginTop: 1 }}>
               {giornoLontano ? `${giornoLontano.getDate()} ${MESI_LUNGHI[giornoLontano.getMonth()].slice(0, 3)}` : 'calendario'}
             </span>
           </button>
@@ -921,7 +921,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                 >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
                 </button>
-                <b style={{ fontSize: 12.5, color: '#0F1B33', textTransform: 'capitalize' }}>{MESI_LUNGHI[meseVista.getMonth()]} {meseVista.getFullYear()}</b>
+                <b style={{ fontSize: 13.5, color: '#0F1B33', textTransform: 'capitalize' }}>{MESI_LUNGHI[meseVista.getMonth()]} {meseVista.getFullYear()}</b>
                 <button
                   type="button"
                   onClick={() => setMeseVista(m => new Date(m.getFullYear(), m.getMonth() + 1, 1))}
@@ -933,7 +933,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 3 }}>
                 {['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'].map(g => (
-                  <div key={g} style={{ fontSize: 9, fontWeight: 800, color: '#9AA7B5', textAlign: 'center', padding: '3px 0 6px', textTransform: 'uppercase' }}>{g}</div>
+                  <div key={g} style={{ fontSize: 11, fontWeight: 800, color: '#9AA7B5', textAlign: 'center', padding: '3px 0 6px', textTransform: 'uppercase' }}>{g}</div>
                 ))}
                 {Array.from({ length: vuoteCal }, (_, i) => <div key={`v${i}`} />)}
                 {Array.from({ length: giorniNelMese }, (_, i) => {
@@ -954,7 +954,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                       className={passato || sel || tinta ? '' : 'hover:!bg-[#EFF6FF] hover:!text-blue-700'}
                       style={{
                         position: 'relative', border: 'none', borderRadius: 10, padding: '6px 0 15px',
-                        fontSize: 11.5, fontWeight: sel || n >= 7 ? 700 : 600, fontVariantNumeric: 'tabular-nums',
+                        fontSize: 12.5, fontWeight: sel || n >= 7 ? 700 : 600, fontVariantNumeric: 'tabular-nums',
                         background: sel ? '#2563eb' : tinta ? tinta.bg : 'none',
                         color: sel ? '#fff' : passato ? '#C7CCD4' : tinta ? tinta.testo : '#374151',
                         boxShadow: sel ? '0 3px 8px rgba(37,99,235,0.25)' : chiaveGiorno(d) === chiaveGiorno(oggi) ? 'inset 0 0 0 1.5px #93B8F5' : 'none',
@@ -964,7 +964,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                       {i + 1}
                       {n > 0 && (
                         <span style={{ position: 'absolute', left: 0, right: 0, bottom: 4, display: 'flex', justifyContent: 'center' }}>
-                          <span style={{ fontSize: 8, fontWeight: 800, color: '#1D4ED8', background: 'rgba(255,255,255,0.8)', borderRadius: 999, padding: '0.5px 5px', lineHeight: 1.3 }}>{n}</span>
+                          <span style={{ fontSize: 11, fontWeight: 800, color: '#1D4ED8', background: 'rgba(255,255,255,0.8)', borderRadius: 999, padding: '0.5px 5px', lineHeight: 1.3 }}>{n}</span>
                         </span>
                       )}
                     </button>
@@ -973,18 +973,18 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                 {/* Celle di coda invisibili: completano le 6 righe fisse
                     (stesse misure delle celle vere, così la riga ha altezza) */}
                 {Array.from({ length: codaCal }, (_, i) => (
-                  <div key={`c${i}`} style={{ padding: '6px 0 15px', fontSize: 11.5, fontWeight: 600, visibility: 'hidden' }}>0</div>
+                  <div key={`c${i}`} style={{ padding: '6px 0 15px', fontSize: 12.5, fontWeight: 600, visibility: 'hidden' }}>0</div>
                 ))}
               </div>
               {/* Legendina del carico: chiaro = leggero, scuro = pieno */}
               <div className="flex items-center flex-wrap" style={{ gap: 10, marginTop: 8, paddingTop: 8, borderTop: '1px solid #E9EEF4' }}>
-                <span style={{ fontSize: 9, fontWeight: 700, color: '#9AA7B5' }}>più chiaro = giornata leggera</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#9AA7B5' }}>più chiaro = giornata leggera</span>
                 <span className="flex" style={{ gap: 2 }}>
                   <i style={{ width: 10, height: 10, borderRadius: 3, background: '#F3F8FF', border: '1px solid #E1EAF6' }} />
                   <i style={{ width: 10, height: 10, borderRadius: 3, background: '#D4E5FB' }} />
                   <i style={{ width: 10, height: 10, borderRadius: 3, background: '#A5C8F5' }} />
                 </span>
-                <span style={{ fontSize: 9, fontWeight: 700, color: '#9AA7B5' }}>più scuro = piena</span>
+                <span style={{ fontSize: 11, fontWeight: 700, color: '#9AA7B5' }}>più scuro = piena</span>
               </div>
             </div>
           </div>
@@ -999,7 +999,7 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                 {slotOre('Pomeriggio', ORE_POMERIGGIO)}
               </div>
             ) : (
-              <p style={{ fontSize: 11, color: '#9AA7B5', padding: '2px 0' }}>Scegli un giorno dal calendario: qui compaiono gli slot con la tua agenda.</p>
+              <p style={{ fontSize: 12, color: '#9AA7B5', padding: '2px 0' }}>Scegli un giorno dal calendario: qui compaiono gli slot con la tua agenda.</p>
             )
           ) : (
             <>
@@ -1019,11 +1019,11 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
           <span style={{ color: '#2563eb', display: 'flex', flexShrink: 0 }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
           </span>
-          <b style={{ fontSize: 11.5, fontWeight: 700, color: '#0F1B33' }}>
+          <b style={{ fontSize: 12.5, fontWeight: 700, color: '#0F1B33' }}>
             {giorno ? `${etichettaGiorno(giorno)}, ${giorno.getDate()} ${MESI_LUNGHI[giorno.getMonth()]}` : 'La tua giornata'}
           </b>
           {giorno && vociGiornata.length > 0 && (
-            <span style={{ marginLeft: 'auto', fontSize: 9, fontWeight: 800, background: '#DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '2px 8px' }}>{vociGiornata.length}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 11, fontWeight: 800, background: '#DBEAFE', color: '#1D4ED8', borderRadius: 999, padding: '2px 8px' }}>{vociGiornata.length}</span>
           )}
         </div>
         <div style={{ flex: 1, padding: '8px 12px' }}>
@@ -1032,16 +1032,16 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
             <span style={{ width: 44, height: 44, borderRadius: 999, background: '#EDF2F9', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#A9B6C8', marginBottom: 4 }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
             </span>
-            <b style={{ fontSize: 11, color: '#7C8798', fontWeight: 700 }}>Scegli un giorno</b>
-            <span style={{ fontSize: 10, color: '#A9B6C8', lineHeight: 1.5 }}>Qui vedrai i ritiri già in agenda,<br />per incastrare bene il nuovo.</span>
+            <b style={{ fontSize: 12, color: '#7C8798', fontWeight: 700 }}>Scegli un giorno</b>
+            <span style={{ fontSize: 11.5, color: '#A9B6C8', lineHeight: 1.5 }}>Qui vedrai i ritiri già in agenda,<br />per incastrare bene il nuovo.</span>
           </div>
         ) : vociGiornata.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center" style={{ gap: 4, padding: '16px 10px' }}>
             <span style={{ width: 44, height: 44, borderRadius: 999, background: '#EAF3DE', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#5B8A3C', marginBottom: 4 }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
             </span>
-            <b style={{ fontSize: 11, color: '#7C8798', fontWeight: 700 }}>Giornata libera</b>
-            <span style={{ fontSize: 10, color: '#A9B6C8', lineHeight: 1.5 }}>Nessun ritiro fissato:<br />scegli l&apos;ora che preferisci.</span>
+            <b style={{ fontSize: 12, color: '#7C8798', fontWeight: 700 }}>Giornata libera</b>
+            <span style={{ fontSize: 11.5, color: '#A9B6C8', lineHeight: 1.5 }}>Nessun ritiro fissato:<br />scegli l&apos;ora che preferisci.</span>
           </div>
         ) : (
           vociGiornata.map((v, i) => (
@@ -1052,18 +1052,18 @@ export function PickerRitiro({ agenda, nuovoTarga = null, nuovoNome = null, nuov
                 ? { gap: 8, background: '#EFF6FF', border: '1px dashed #93B8F5', borderRadius: 10, padding: '7px 9px', marginTop: 5 }
                 : { gap: 8, padding: '7px 0', borderBottom: '1px solid #EAEFF5' }}
             >
-              <span style={{ fontSize: 11.5, fontWeight: 800, color: v.personale ? '#5B6779' : '#1D4ED8', width: 40, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{v.ora}</span>
+              <span style={{ fontSize: 12.5, fontWeight: 800, color: v.personale ? '#5B6779' : '#1D4ED8', width: 40, flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>{v.ora}</span>
               <span style={{ minWidth: 0, flex: 1 }}>
-                <b style={{ display: 'block', fontSize: 11, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <b style={{ display: 'block', fontSize: 12, color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {[v.targa, v.nuovo ? v.nome : v.veicolo].filter(Boolean).join(' · ') || v.nome || 'Ritiro'}
                 </b>
-                <span style={{ display: 'block', fontSize: 9.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v.comune || ''}</span>
+                <span style={{ display: 'block', fontSize: 11.5, color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{v.comune || ''}</span>
               </span>
               {v.nuovo && (
-                <span style={{ marginLeft: 'auto', background: '#2563eb', color: '#fff', fontSize: 8, fontWeight: 800, letterSpacing: 0.5, borderRadius: 999, padding: '2px 7px', flexShrink: 0 }}>NUOVO</span>
+                <span style={{ marginLeft: 'auto', background: '#2563eb', color: '#fff', fontSize: 11, fontWeight: 800, letterSpacing: 0.5, borderRadius: 999, padding: '2px 7px', flexShrink: 0 }}>NUOVO</span>
               )}
               {v.personale && (
-                <span style={{ marginLeft: 'auto', background: '#E8ECF3', color: '#5B6779', fontSize: 7.5, fontWeight: 800, letterSpacing: 0.5, borderRadius: 999, padding: '2px 7px', flexShrink: 0 }}>PERSONALE</span>
+                <span style={{ marginLeft: 'auto', background: '#E8ECF3', color: '#5B6779', fontSize: 11, fontWeight: 800, letterSpacing: 0.5, borderRadius: 999, padding: '2px 7px', flexShrink: 0 }}>PERSONALE</span>
               )}
             </div>
           ))
@@ -1095,7 +1095,7 @@ function PillolaAzione({ children, icona, onClick, attiva, grassetto, spia }: {
     <button
       onClick={onClick}
       className="flex items-center gap-1.5 transition-all hover:bg-blue-100"
-      style={{ position: 'relative', background: attiva ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: grassetto ? 700 : 600, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap', cursor: 'pointer' }}
+      style={{ position: 'relative', background: attiva ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: grassetto ? 700 : 600, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap', cursor: 'pointer' }}
     >
       {icona}
       {children}
@@ -1116,19 +1116,19 @@ function SchedaSolaLettura({ titolo, righe, extra }: {
     <div style={{ flex: 1, minWidth: 215, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 7, height: 22 }}>
         <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
-        <span style={{ fontSize: 12, fontWeight: 700, color: '#0F1B33' }}>{titolo}</span>
+        <span style={{ fontSize: 13, fontWeight: 700, color: '#0F1B33' }}>{titolo}</span>
       </div>
       {righe.map((r, i) => r.multiriga ? (
-        <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, minHeight: 27, padding: '5px 0', borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 11.5 }}>
+        <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, minHeight: 27, padding: '5px 0', borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 12.5 }}>
           <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{r.k}</span>
           <span style={{ flex: 1, minWidth: 0, color: '#6B7280', lineHeight: 1.5, whiteSpace: 'pre-line', textAlign: 'right' }}>{r.vista}</span>
         </div>
       ) : (
-        <div key={r.k} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 27, borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 11.5 }}>
+        <div key={r.k} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, height: 27, borderBottom: i === righe.length - 1 && !extra ? 'none' : '1px solid #F5F7FA', fontSize: 12.5 }}>
           <span style={{ fontWeight: 600, color: '#1E293B', whiteSpace: 'nowrap', flexShrink: 0 }}>{r.k}</span>
           <span style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', color: '#6B7280', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={r.vista}>
             {r.pillola && r.vista !== '—' && r.vista !== '…' ? (
-              <span style={{ background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', fontWeight: 600, fontSize: 10.5, borderRadius: 999, padding: '2px 9px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.vista}</span>
+              <span style={{ background: '#EFF6FF', border: '1px solid #DBEAFE', color: '#1D4ED8', fontWeight: 600, fontSize: 12, borderRadius: 999, padding: '2px 9px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{r.vista}</span>
             ) : r.vista}
           </span>
         </div>

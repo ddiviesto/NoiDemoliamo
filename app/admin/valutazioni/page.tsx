@@ -179,7 +179,7 @@ export default function Valutazioni() {
           {/* FLUSSO: le stesse tessere del flusso pratiche (⭐ 07/11, Davide:
               "come in demolizione"): tre fasi in fila con le frecce, poi
               Rifiutata e Chiusa senza freccia. Parole e ordine invariati. */}
-          <div className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso valutazioni</div>
+          <div className="text-[12px] font-bold text-gray-500 uppercase tracking-wider mb-2">Flusso valutazioni</div>
           <TessereFlusso colonne={5} filtroAttivo={filtro !== 'tutte'}>
             {STATI_VALUTAZIONE.map((s, i, tutti) => (
               <TesseraFase
@@ -233,7 +233,7 @@ export default function Valutazioni() {
                           <div className="text-[15px] font-bold truncate" style={{ color: '#111827' }}>
                             {r.targa || 'Targa mancante'}{r.marca && ` · ${r.marca} ${r.modello || ''}`}{r.anno ? ` · ${r.anno}` : ''}{r.km != null ? ` · ${Number(r.km).toLocaleString('it-IT')} km` : ''}
                           </div>
-                          <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
+                          <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
                             {/* ⭐ 19/11 (Davide): come nelle pratiche, il comune; se manca, il tipo di mezzo */}
                             {r.comune ? `${r.comune}${r.provincia ? ` (${r.provincia})` : ''}` : (r.tipo_mezzo_altro || r.tipo_mezzo || '—')}
                           </div>
@@ -242,7 +242,7 @@ export default function Valutazioni() {
                         {/* Cliente: sotto il nome la casistica, come nelle pratiche (targhe e fermo stanno nella scheda Casistiche) */}
                         <div style={{ flex: 1.3, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
                           <div className="text-[13.5px] font-semibold text-gray-900 truncate">{r.nome_richiedente || '—'}</div>
-                          <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
+                          <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>
                             {r.casistica ? (NOMI_CASISTICHE[r.casistica] || r.casistica) : (r.tipo_mezzo || '—')}
                           </div>
                         </div>
@@ -251,7 +251,7 @@ export default function Valutazioni() {
                             e "Apri la pratica", così spazi e misure sono quelli della lista pratiche).
                             Quello che è successo si legge nella Cronologia. */}
                         <div style={{ flex: 1.4, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
-                          <span className="inline-block text-[11.5px] font-bold rounded-full transition-colors" style={{ background: evidenzia && m.chiave !== 'rifiutata' ? '#fff' : m.bg, color: m.text, border: `1px solid ${evidenzia && m.chiave !== 'rifiutata' ? `${m.text}55` : 'transparent'}`, padding: '3px 11px' }}>{m.label}</span>
+                          <span className="inline-block text-[12.5px] font-bold rounded-full transition-colors" style={{ background: evidenzia && m.chiave !== 'rifiutata' ? '#fff' : m.bg, color: m.text, border: `1px solid ${evidenzia && m.chiave !== 'rifiutata' ? `${m.text}55` : 'transparent'}`, padding: '3px 11px' }}>{m.label}</span>
                         </div>
 
                         {/* ⭐ 19/11 (Davide): la pillola dello stato sta a destra come nelle pratiche;
@@ -302,7 +302,7 @@ function MetricaValutazione({ r }: { r: Richiesta }) {
     return (
       <div style={{ flexShrink: 0, textAlign: 'center', background: tardi ? '#FCEBEB' : '#F3F5F9', borderRadius: 10, padding: '6px 8px', width: 96, boxSizing: 'border-box' }}>
         <div className="text-[14px] font-bold" style={{ color: tardi ? '#A32D2D' : '#374151' }}>{giorni}g</div>
-        <div className="text-[10px] font-semibold uppercase" style={{ color: tardi ? '#A32D2D' : '#6B7280' }}>da valutare</div>
+        <div className="text-[11.5px] font-semibold uppercase" style={{ color: tardi ? '#A32D2D' : '#6B7280' }}>da valutare</div>
       </div>
     )
   }
@@ -318,12 +318,12 @@ function MetricaValutazione({ r }: { r: Richiesta }) {
         {conCifra ? (
           <>
             <div className="text-[14px] font-bold" style={{ color: '#1D4ED8' }}>{euro(r.offerta_importo)}</div>
-            <div className="text-[10px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>proposta</div>
+            <div className="text-[11.5px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>proposta</div>
           </>
         ) : (
           <>
-            <div className="text-[10px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>demolizione</div>
-            <div className="text-[12.5px] font-semibold" style={{ color: '#1D4ED8' }}>Gratuita</div>
+            <div className="text-[11.5px] font-semibold uppercase" style={{ color: '#1D4ED8' }}>demolizione</div>
+            <div className="text-[13.5px] font-semibold" style={{ color: '#1D4ED8' }}>Gratuita</div>
           </>
         )}
       </div>
@@ -352,11 +352,11 @@ function Tendina({ r, chiama, ricarica, testiSalvati }: { r: Richiesta; chiama: 
         disabled={nFoto === 0}
         title={nFoto === 0 ? 'Il cliente non ha caricato foto' : undefined}
         className={`flex items-center gap-1.5 transition-all ${nFoto > 0 ? 'hover:bg-blue-100' : ''}`}
-        style={{ position: 'relative', background: docAperti ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap', cursor: nFoto > 0 ? 'pointer' : 'default', opacity: nFoto > 0 ? 1 : 0.6 }}
+        style={{ position: 'relative', background: docAperti ? '#DBEAFE' : '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: '6px 12px', whiteSpace: 'nowrap', cursor: nFoto > 0 ? 'pointer' : 'default', opacity: nFoto > 0 ? 1 : 0.6 }}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg>
         Documenti e Foto
-        <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 10, padding: '1px 7px' }}>{nFoto}</span>
+        <span style={{ background: '#EFF6FF', borderRadius: 999, fontSize: 11.5, padding: '1px 7px' }}>{nFoto}</span>
       </button>
     </div>
     <VisoreDocumenti
@@ -496,7 +496,7 @@ function SchedaNote({ r }: { r: Richiesta }) {
     <div style={{ flex: 1.25, minWidth: 250, background: '#fff', border: '1.5px solid #E5E7EB', borderRadius: 12, padding: '11px 13px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 4 }}>
         <span style={{ width: 3, height: 13, background: '#2563eb', borderRadius: 2, flexShrink: 0 }} />
-        <span style={{ fontSize: 12, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
+        <span style={{ fontSize: 13, fontWeight: 700, color: '#0F1B33' }}>Cronologia e Note</span>
       </div>
       <div className="mt-2">
         <div ref={fondoRef} className="overflow-y-auto" style={{ maxHeight: 150, overscrollBehavior: 'contain' }}>
@@ -515,7 +515,7 @@ function SchedaNote({ r }: { r: Richiesta }) {
         ) : (
           <CampoNota valore={nuova} onValore={setNuova} onInvia={aggiungi} occupato={salvando} placeholder="Scrivi una nota privata…" />
         )}
-        {errore && <p className="text-[11.5px] mt-1.5" style={{ color: '#A32D2D' }}>{errore}</p>}
+        {errore && <p className="text-[12.5px] mt-1.5" style={{ color: '#A32D2D' }}>{errore}</p>}
       </div>
     </div>
   )

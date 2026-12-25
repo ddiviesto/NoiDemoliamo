@@ -363,11 +363,11 @@ export default function AutocompleteIndirizzo({
                   </svg>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className={`${compatto ? 'text-[12.5px]' : 'text-sm'} font-medium text-gray-900 truncate`}>
+                  <div className={`${compatto ? 'text-[13.5px]' : 'text-sm'} font-medium text-gray-900 truncate`}>
                     {highlight(main, query)}
                   </div>
                   {secondary && (
-                    <div className={`${compatto ? 'text-[11px]' : 'text-xs'} text-gray-500 truncate`}>{secondary}</div>
+                    <div className={`${compatto ? 'text-[12px]' : 'text-xs'} text-gray-500 truncate`}>{secondary}</div>
                   )}
                 </div>
               </button>
@@ -378,7 +378,7 @@ export default function AutocompleteIndirizzo({
 
       {ready && open && !loading && !aMano && suggestions.length === 0 && query.trim().length >= 2 && (
         <div className={compatto
-          ? 'absolute left-0 right-0 top-full mt-1.5 z-50 bg-white border border-gray-200 rounded-xl shadow-xl p-3 text-center text-[12.5px] text-gray-400'
+          ? 'absolute left-0 right-0 top-full mt-1.5 z-50 bg-white border border-gray-200 rounded-xl shadow-xl p-3 text-center text-[13.5px] text-gray-400'
           : 'mt-2 bg-white border border-gray-200 rounded-2xl shadow-lg p-4 text-center text-sm text-gray-400'}>
           Nessun risultato
         </div>
@@ -414,7 +414,7 @@ function RipiegoAMano({ query, onConferma, compatto }: { query: string; onConfer
   }
   return (
     <div className="mt-2">
-      <p className="text-[11.5px] text-gray-500 leading-relaxed">
+      <p className="text-[12.5px] text-gray-500 leading-relaxed">
         Scrivi via, numero civico, città e provincia, poi conferma.
       </p>
       <button

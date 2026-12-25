@@ -198,7 +198,7 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
                   </div>
                 )}
                 <Icona />
-                <span className={`text-[10px] font-medium leading-tight ${isSelected ? 'text-blue-700 font-semibold' : ''}`}>
+                <span className={`text-[11.5px] font-medium leading-tight ${isSelected ? 'text-blue-700 font-semibold' : ''}`}>
                   {t.label}
                 </span>
               </button>
@@ -228,7 +228,7 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
               <line x1="6" y1="12" x2="18" y2="12" />
               <line x1="12" y1="6" x2="12" y2="18" />
             </svg>
-            <span className={`text-[10px] font-medium leading-tight ${isAltroSelezionato || altroAperto ? 'font-semibold' : ''}`}>
+            <span className={`text-[11.5px] font-medium leading-tight ${isAltroSelezionato || altroAperto ? 'font-semibold' : ''}`}>
               Altro
             </span>
           </button>
@@ -240,7 +240,7 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
         className={`overflow-hidden transition-all duration-300 ease-out ${altroAperto ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
       >
         <div className="bg-blue-50/40 border border-blue-100 rounded-xl p-3">
-          <p className="text-[11px] font-medium text-blue-700 mb-2 px-1">Altri tipi di mezzo:</p>
+          <p className="text-[12px] font-medium text-blue-700 mb-2 px-1">Altri tipi di mezzo:</p>
           <div className="grid grid-cols-3 gap-2">
             {TIPI_MEZZO_ALTRO.map(t => {
               const Icona = t.icon
@@ -263,7 +263,7 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
                     </div>
                   )}
                   <Icona />
-                  <span className={`text-[10px] font-medium leading-tight ${isSelected ? 'text-blue-700 font-semibold' : ''}`}>
+                  <span className={`text-[11.5px] font-medium leading-tight ${isSelected ? 'text-blue-700 font-semibold' : ''}`}>
                     {t.label}
                   </span>
                 </button>

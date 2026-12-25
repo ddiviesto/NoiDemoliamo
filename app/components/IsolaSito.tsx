@@ -27,7 +27,7 @@ export default function IsolaSito({ destra, className = '' }: { destra?: React.R
 /** Il bottoncino a pillola azzurra dell'isola ("Esci", "Le tue pratiche"…) */
 export function PillolaIsola({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="transition-colors hover:bg-blue-100" style={{ fontSize: 12.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}>
+    <button onClick={onClick} className="transition-colors hover:bg-blue-100" style={{ fontSize: 13.5, fontWeight: 700, color: '#1D4ED8', background: '#EFF6FF', border: '1px solid #DBEAFE', borderRadius: 999, padding: '8px 14px', cursor: 'pointer' }}>
       {children}
     </button>
   )

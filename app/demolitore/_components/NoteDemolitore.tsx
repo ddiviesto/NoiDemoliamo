@@ -106,7 +106,7 @@ export default function NoteDemolitore({ praticaId, bloccata }: { praticaId: str
     <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       <div ref={fondoRef} className="overflow-y-auto" style={{ flex: 1, minHeight: 60, maxHeight: 280, overscrollBehavior: 'contain' }}>
         {caricate && voci.length === 0 && (
-          <p style={{ fontSize: 11.5, color: '#9AA7B5', padding: '10px 0' }}>Nessuna voce per ora.</p>
+          <p style={{ fontSize: 12.5, color: '#9AA7B5', padding: '10px 0' }}>Nessuna voce per ora.</p>
         )}
         {inOrdine.map((n, i) => {
           const meta = n.evento ? (EVENTI_META[n.evento] || { label: n.evento, bg: '#F1F4F8', col: '#64748B' }) : null
@@ -123,20 +123,20 @@ export default function NoteDemolitore({ praticaId, bloccata }: { praticaId: str
             <div key={n.id} style={n.nuova
               ? { display: 'flex', gap: 10, padding: '9px 10px', background: '#F7FAFF', border: '1px solid #DBEAFE', borderRadius: 10, marginBottom: 4 }
               : { display: 'flex', gap: 10, padding: '9px 0', borderBottom: i === inOrdine.length - 1 ? undefined : '1px solid #F1F4F8' }}>
-              <div style={{ flexShrink: 0, width: 66, fontSize: 10, fontWeight: 700, color: '#94A3B8', lineHeight: 1.4, textTransform: 'uppercase', letterSpacing: 0.3 }}>
+              <div style={{ flexShrink: 0, width: 66, fontSize: 11.5, fontWeight: 700, color: '#94A3B8', lineHeight: 1.4, textTransform: 'uppercase', letterSpacing: 0.3 }}>
                 {fmtGiorno(n.creato_il)}<br />{fmtOra(n.creato_il)}
               </div>
-              <div style={{ flex: 1, fontSize: 12.5, color: '#3E4C63', lineHeight: 1.5, minWidth: 0 }}>
+              <div style={{ flex: 1, fontSize: 13.5, color: '#3E4C63', lineHeight: 1.5, minWidth: 0 }}>
                 {meta ? (
                   <>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', background: meta.bg, color: meta.col, fontSize: 10.5, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', background: meta.bg, color: meta.col, fontSize: 12, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>
                       {meta.label}
                     </span>
                     {dettaglio && <span style={{ display: 'block', marginTop: 4 }}>{dettaglio}</span>}
                   </>
                 ) : (
                   <>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#DBEAFE', color: '#1D4ED8', fontSize: 10.5, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: '#DBEAFE', color: '#1D4ED8', fontSize: 12, fontWeight: 700, borderRadius: 20, padding: '2px 9px', verticalAlign: 'middle' }}>
                       <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" /></svg>
                       Nota
                     </span>
@@ -154,7 +154,7 @@ export default function NoteDemolitore({ praticaId, bloccata }: { praticaId: str
         })}
       </div>
 
-      {erroreNota && <p style={{ fontSize: 11, color: '#9B1C1C', margin: '6px 0 0' }}>{erroreNota}</p>}
+      {erroreNota && <p style={{ fontSize: 12, color: '#9B1C1C', margin: '6px 0 0' }}>{erroreNota}</p>}
 
       {/* Aggiungi nota: campo a pillola + tondo blu con la matita (clone
           CRM), sempre in fondo alla scheda */}
@@ -165,7 +165,7 @@ export default function NoteDemolitore({ praticaId, bloccata }: { praticaId: str
             onChange={e => setTesto(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter') aggiungi() }}
             placeholder="Scrivi una nota a NoiDemoliamo…"
-            className="flex-1 min-w-0 border-[1.5px] border-gray-200 rounded-full px-3.5 py-[7px] text-base sm:text-[12.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400"
+            className="flex-1 min-w-0 border-[1.5px] border-gray-200 rounded-full px-3.5 py-[7px] text-base sm:text-[13.5px] text-gray-900 bg-white outline-none focus:border-blue-400 transition-all placeholder:text-gray-400"
           />
           <button
             onClick={aggiungi}

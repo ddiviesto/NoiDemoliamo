@@ -54,7 +54,7 @@ export function BottoneBlu({ href, children, esterno }: { href: string; children
 // ---------- riga sotto il bottone ----------
 export function SottoCta({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center justify-center sm:justify-start gap-2" style={{ fontSize: 12.5, color: '#6B7280', marginTop: 13 }}>
+    <p className="flex items-center justify-center sm:justify-start gap-2" style={{ fontSize: 13.5, color: '#6B7280', marginTop: 13 }}>
       <Spunta size={15} />{children}
     </p>
   )
@@ -64,8 +64,8 @@ export function SottoCta({ children }: { children: React.ReactNode }) {
 export function TestaSezione({ occhiello, titolo, testo }: { occhiello: string; titolo: string; testo?: string }) {
   return (
     <div className="text-center mx-auto" style={{ maxWidth: 620, marginBottom: 34 }}>
-      <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#1D4ED8' }}>{occhiello}</div>
-      <h2 className="text-[22px] sm:text-[27px]" style={{ fontWeight: 700, color: '#0F1B33', letterSpacing: '-0.5px', marginTop: 8, lineHeight: 1.22 }}>{titolo}</h2>
+      <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: 1, textTransform: 'uppercase', color: '#1D4ED8' }}>{occhiello}</div>
+      <h2 className="text-[22px] sm:text-[27px]" style={{ fontWeight: 700, color: '#0F1B33', letterSpacing: '-0.1px', marginTop: 8, lineHeight: 1.22 }}>{titolo}</h2>
       {testo && <p style={{ fontSize: 15, color: '#5B6779', lineHeight: 1.62, marginTop: 11 }}>{testo}</p>}
     </div>
   )
@@ -75,11 +75,11 @@ export function TestaSezione({ occhiello, titolo, testo }: { occhiello: string; 
 export function Passo({ numero, titolo, testo, tempo, traguardo }: { numero: number; titolo: string; testo: string; tempo?: string; traguardo?: boolean }) {
   return (
     <div style={{ background: '#fff', border: '1.5px solid #E5E9F0', borderRadius: 16, padding: '19px 17px' }}>
-      <div className="flex items-center justify-center" style={{ width: 29, height: 29, borderRadius: 999, background: '#EFF6FF', color: '#1D4ED8', fontSize: 13, fontWeight: 700, marginBottom: 12 }}>{numero}</div>
+      <div className="flex items-center justify-center" style={{ width: 29, height: 29, borderRadius: 999, background: '#EFF6FF', color: '#1D4ED8', fontSize: 13.5, fontWeight: 700, marginBottom: 12 }}>{numero}</div>
       <b style={{ fontSize: 14.5, fontWeight: 700, color: '#0F1B33', display: 'block', marginBottom: 6 }}>{titolo}</b>
       <p style={{ fontSize: 13.5, color: '#5B6779', lineHeight: 1.58 }}>{testo}</p>
       {tempo && (
-        <div className="inline-flex items-center gap-1.5" style={{ marginTop: 11, background: traguardo ? '#DCF3E4' : '#EFF6FF', color: traguardo ? '#1F7A43' : '#1D4ED8', fontSize: 11.5, fontWeight: 700, padding: '5px 11px', borderRadius: 999 }}>
+        <div className="inline-flex items-center gap-1.5" style={{ marginTop: 11, background: traguardo ? '#DCF3E4' : '#EFF6FF', color: traguardo ? '#1F7A43' : '#1D4ED8', fontSize: 12.5, fontWeight: 700, padding: '5px 11px', borderRadius: 999 }}>
           {traguardo ? <Spunta size={13} /> : <Orologio colore="#1D4ED8" />}
           {tempo}
         </div>
@@ -97,7 +97,7 @@ export function Caso({ icona, titolo, testo }: { icona: React.ReactNode; titolo:
       </span>
       <div>
         <b style={{ fontSize: 14, fontWeight: 700, color: '#0F1B33', display: 'block', marginBottom: 5 }}>{titolo}</b>
-        <p style={{ fontSize: 13, color: '#5B6779', lineHeight: 1.55 }}>{testo}</p>
+        <p style={{ fontSize: 13.5, color: '#5B6779', lineHeight: 1.55 }}>{testo}</p>
       </div>
     </div>
   )
@@ -123,12 +123,12 @@ export function Chiusura({ titolo, testo, bottone, href, esterno, coda }: { tito
   return (
     <div className="text-center" style={{ background: 'linear-gradient(135deg, #1d4ed8, #2563eb)', color: '#fff', padding: '58px 0' }}>
       <div className="mx-auto px-5" style={{ maxWidth: 1080 }}>
-        <h2 className="text-[22px] sm:text-[27px]" style={{ fontWeight: 700, letterSpacing: '-0.5px', lineHeight: 1.22 }}>{titolo}</h2>
+        <h2 className="text-[22px] sm:text-[27px]" style={{ fontWeight: 700, letterSpacing: '-0.1px', lineHeight: 1.22 }}>{titolo}</h2>
         <p className="mx-auto" style={{ fontSize: 15.5, color: '#D7E4FF', margin: '13px auto 24px', maxWidth: 500, lineHeight: 1.6 }}>{testo}</p>
         {esterno
           ? <a href={href} target="_blank" rel="noopener" className={classi} style={stile}>{bottone}</a>
           : <Link href={href} className={classi} style={stile}>{bottone}</Link>}
-        {coda && <div style={{ marginTop: 15, fontSize: 12.5, color: '#C7DBFF' }}>{coda}</div>}
+        {coda && <div style={{ marginTop: 15, fontSize: 13.5, color: '#C7DBFF' }}>{coda}</div>}
       </div>
     </div>
   )

@@ -39,7 +39,7 @@ function RigaScelta({ icona, titolo, sotto, onClick, classe = '' }: { icona: Rea
       <span className="flex items-center justify-center flex-shrink-0" style={{ width: 42, height: 42, borderRadius: 13, background: 'linear-gradient(135deg,#DBEAFE,#EFF6FF)' }}>{icona}</span>
       <span className="flex-1 min-w-0">
         <span className="block font-semibold text-[14px] text-gray-900">{titolo}</span>
-        <span className="block text-[12px] text-gray-500 mt-0.5">{sotto}</span>
+        <span className="block text-[13px] text-gray-500 mt-0.5">{sotto}</span>
       </span>
       <span className="flex items-center justify-center flex-shrink-0 font-bold" style={{ width: 26, height: 26, borderRadius: 999, background: '#EFF6FF', color: '#1D4ED8' }}>›</span>
     </button>
@@ -48,7 +48,7 @@ function RigaScelta({ icona, titolo, sotto, onClick, classe = '' }: { icona: Rea
 // La pillola per aggiungere (icona nel tondino azzurro)
 function PillolaAggiungi({ icona, testo, onClick, classe = '' }: { icona: React.ReactNode; testo: string; onClick: () => void; classe?: string }) {
   return (
-    <button type="button" onClick={onClick} className={`flex-1 flex items-center justify-center gap-2 transition-all hover:border-blue-300 active:scale-[0.99] ${classe}`} style={{ background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 999, padding: '9px 12px 9px 9px', fontSize: 13, fontWeight: 700, color: '#1F2937', boxShadow: '0 2px 6px rgba(15,27,51,0.05)', cursor: 'pointer' }}>
+    <button type="button" onClick={onClick} className={`flex-1 flex items-center justify-center gap-2 transition-all hover:border-blue-300 active:scale-[0.99] ${classe}`} style={{ background: '#fff', border: '1.5px solid #E2E8F0', borderRadius: 999, padding: '9px 12px 9px 9px', fontSize: 13.5, fontWeight: 700, color: '#1F2937', boxShadow: '0 2px 6px rgba(15,27,51,0.05)', cursor: 'pointer' }}>
       <span className="flex items-center justify-center" style={{ width: 26, height: 26, borderRadius: 999, background: '#EFF6FF' }}>{icona}</span>{testo}
     </button>
   )
@@ -102,13 +102,13 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
           <RigaScelta icona={<IconaCamera misura={20} />} titolo="Scatta una foto" sotto="Apre la fotocamera" onClick={apriCamera} classe="sm:hidden" />
           <RigaScelta icona={<IconaGalleria misura={20} />} titolo="Carica dalla galleria" sotto="Le foto del telefono" onClick={apriGalleria} classe="sm:hidden" />
           <RigaScelta icona={<IconaDispositivo misura={20} />} titolo="Scegli le foto dal dispositivo" sotto="Anche più di una insieme" onClick={apriGalleria} classe="hidden sm:flex" />
-          {minime > 0 && <p className="text-[12.5px] text-gray-500 mt-1 px-1">Ne servono almeno {minime}: senza non riusciamo a valutare.</p>}
+          {minime > 0 && <p className="text-[13.5px] text-gray-500 mt-1 px-1">Ne servono almeno {minime}: senza non riusciamo a valutare.</p>}
         </div>
       ) : (
         <div>
           <div className="flex items-center justify-between mb-2.5">
             <span className="text-[14px] font-bold text-gray-900">{n} {n === 1 ? 'foto caricata' : 'foto caricate'}</span>
-            <span className="text-[11.5px] font-bold rounded-full px-2.5 py-1" style={{ background: ok ? '#DCF3E4' : '#EFF6FF', color: ok ? '#1F7A43' : '#1D4ED8' }}>{ok ? '✓ Pronte' : `consigliate ${CONSIGLIATE}`}</span>
+            <span className="text-[12.5px] font-bold rounded-full px-2.5 py-1" style={{ background: ok ? '#DCF3E4' : '#EFF6FF', color: ok ? '#1F7A43' : '#1D4ED8' }}>{ok ? '✓ Pronte' : `consigliate ${CONSIGLIATE}`}</span>
           </div>
           <div className="grid grid-cols-3 gap-2.5">
             {foto.map((f, i) => (
@@ -128,9 +128,9 @@ export function StepFoto({ foto, onAggiungi, onRimuovi, onContinua, minime = 0, 
           </div>
 
           {/* l'incoraggiamento con l'anello che si riempie */}
-          <div className="flex items-center gap-2.5 mt-3" style={{ background: ok ? '#DCF3E4' : '#EFF6FF', border: `1.5px solid ${ok ? '#B7E4C7' : '#BFDBFE'}`, borderRadius: 14, padding: '11px 12px', fontSize: 12.5, color: ok ? '#1F7A43' : '#1E3A8A', lineHeight: 1.5 }}>
+          <div className="flex items-center gap-2.5 mt-3" style={{ background: ok ? '#DCF3E4' : '#EFF6FF', border: `1.5px solid ${ok ? '#B7E4C7' : '#BFDBFE'}`, borderRadius: 14, padding: '11px 12px', fontSize: 13.5, color: ok ? '#1F7A43' : '#1E3A8A', lineHeight: 1.5 }}>
             <span className="flex items-center justify-center flex-shrink-0" style={{ width: 38, height: 38, borderRadius: 999, background: ok ? `conic-gradient(#16A34A 100%, #B7E4C7 0)` : `conic-gradient(#2563eb ${Math.min(n, CONSIGLIATE) * 25}%, #DBEAFE 0)` }}>
-              <span className="flex items-center justify-center font-extrabold" style={{ width: 28, height: 28, borderRadius: 999, background: ok ? '#DCF3E4' : '#EFF6FF', fontSize: 11, color: ok ? '#1F7A43' : '#1D4ED8' }}>{ok ? n : `${n}/${CONSIGLIATE}`}</span>
+              <span className="flex items-center justify-center font-extrabold" style={{ width: 28, height: 28, borderRadius: 999, background: ok ? '#DCF3E4' : '#EFF6FF', fontSize: 12, color: ok ? '#1F7A43' : '#1D4ED8' }}>{ok ? n : `${n}/${CONSIGLIATE}`}</span>
             </span>
             <span>
               {ok

@@ -192,25 +192,25 @@ export default function GestioneDemolitori() {
         {/* Nome + città */}
         <div style={{ flex: 1.6, minWidth: 0 }}>
           <div className="text-[15px] font-bold text-gray-900 truncate">{d.ragione_sociale}</div>
-          <div className="text-[12.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>{d.citta ? `${d.citta}${d.provincia ? ` (${d.provincia})` : ''}` : 'Sede non impostata'}</div>
+          <div className="text-[13.5px] truncate" style={{ color: '#4B5563', marginTop: 2 }}>{d.citta ? `${d.citta}${d.provincia ? ` (${d.provincia})` : ''}` : 'Sede non impostata'}</div>
         </div>
 
         {/* Stato */}
         <div style={{ flex: 1, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
-          <span className="inline-block text-[11.5px] font-bold rounded-full" style={{ background: s.bg, color: s.text, padding: '4px 12px' }}>{s.label}</span>
+          <span className="inline-block text-[12.5px] font-bold rounded-full" style={{ background: s.bg, color: s.text, padding: '4px 12px' }}>{s.label}</span>
         </div>
 
         {/* Copertura */}
         <div style={{ flex: 1.4, minWidth: 0, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
-          <div className="text-[10.5px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Copertura</div>
+          <div className="text-[12px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Copertura</div>
           {cop
-            ? <div className="text-[13px] font-semibold truncate" style={{ color: '#111827', marginTop: 2 }}>{cop}</div>
-            : <div className="text-[13px] truncate" style={{ color: '#94A3B8', marginTop: 2 }}>Da impostare</div>}
+            ? <div className="text-[13.5px] font-semibold truncate" style={{ color: '#111827', marginTop: 2 }}>{cop}</div>
+            : <div className="text-[13.5px] truncate" style={{ color: '#94A3B8', marginTop: 2 }}>Da impostare</div>}
         </div>
 
         {/* Fee */}
         <div style={{ flexShrink: 0, minWidth: 70, borderLeft: '1px solid #EEF1F5', paddingLeft: 14 }}>
-          <div className="text-[10.5px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Fee</div>
+          <div className="text-[12px] font-bold uppercase" style={{ color: '#94A3B8', letterSpacing: 0.4 }}>Fee</div>
           <div className="text-[13.5px] font-bold" style={{ color: '#111827', marginTop: 2 }}>{d.fee_per_pratica ? `${d.fee_per_pratica} €` : '—'}</div>
         </div>
 
@@ -258,7 +258,7 @@ export default function GestioneDemolitori() {
             </div>
           </div>
           {/* ⭐ 28/07 (richiesta Davide): pillola sobria, via il blu pieno aggressivo */}
-          <button onClick={() => setShowForm(true)} className="transition-colors hover:bg-blue-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 12.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>
+          <button onClick={() => setShowForm(true)} className="transition-colors hover:bg-blue-50" style={{ background: '#fff', border: '1.5px solid #BFDBFE', color: '#1D4ED8', fontSize: 13.5, fontWeight: 600, borderRadius: 999, padding: '7px 16px', cursor: 'pointer' }}>
             Aggiungi
           </button>
         </div>
@@ -280,9 +280,9 @@ export default function GestioneDemolitori() {
               {filtratiNonAttivi.length > 0 && (
                 <div className={filtratiAttivi.length > 0 ? 'mt-7' : ''}>
                   <div className="flex items-center gap-2.5 mb-2.5">
-                    <p className="text-[12px] font-bold uppercase m-0" style={{ color: '#64748b', letterSpacing: 0.5 }}>Non attivi</p>
-                    <span className="text-[11px] font-bold rounded-full px-2 py-0.5" style={{ background: '#E7EAEE', color: '#4B5563' }}>{filtratiNonAttivi.length}</span>
-                    <span className="text-[11.5px]" style={{ color: '#94A3B8' }}>Non ricevono nuove pratiche · il perché è nelle note della scheda</span>
+                    <p className="text-[13px] font-bold uppercase m-0" style={{ color: '#64748b', letterSpacing: 0.5 }}>Non attivi</p>
+                    <span className="text-[12px] font-bold rounded-full px-2 py-0.5" style={{ background: '#E7EAEE', color: '#4B5563' }}>{filtratiNonAttivi.length}</span>
+                    <span className="text-[12.5px]" style={{ color: '#94A3B8' }}>Non ricevono nuove pratiche · il perché è nelle note della scheda</span>
                   </div>
                   <div className="flex flex-col gap-2.5" style={{ opacity: 0.85 }}>
                     {filtratiNonAttivi.map(cardDemolitore)}
@@ -318,7 +318,7 @@ export default function GestioneDemolitori() {
                   placeholder="Cerca l'indirizzo…"
                   onSelezione={(d) => setForm(f => ({ ...f, indirizzo: d.indirizzo, citta: d.comune || '', provincia: d.provincia || '', cap: d.cap || '', lat: d.lat ?? null, lng: d.lng ?? null }))}
                 />
-                {form.indirizzo && <p className="text-[11px] text-gray-500 mt-1.5">{form.indirizzo}{form.citta ? ` · ${form.citta}` : ''}{form.provincia ? ` (${form.provincia})` : ''}{form.cap ? ` · ${form.cap}` : ''}</p>}
+                {form.indirizzo && <p className="text-[12px] text-gray-500 mt-1.5">{form.indirizzo}{form.citta ? ` · ${form.citta}` : ''}{form.provincia ? ` (${form.provincia})` : ''}{form.cap ? ` · ${form.cap}` : ''}</p>}
               </Sezione>
 
               <Sezione titolo="Contatti azienda">
@@ -367,7 +367,7 @@ function BoxRiga({ n, l, acceso = false, rosso = false }: { n: string; l: string
   return (
     <div style={{ flexShrink: 0, textAlign: 'center', background: bg, borderRadius: 10, padding: '6px 14px', minWidth: 70, border: `1px solid ${bordo}` }}>
       <div className="text-[15px] font-bold" style={{ color: col }}>{n}</div>
-      <div className="text-[10px] font-semibold uppercase" style={{ color: col }}>{l}</div>
+      <div className="text-[11.5px] font-semibold uppercase" style={{ color: col }}>{l}</div>
     </div>
   )
 }
@@ -375,7 +375,7 @@ function BoxRiga({ n, l, acceso = false, rosso = false }: { n: string; l: string
 function Sezione({ titolo, children }: { titolo: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wide mb-2">{titolo}</p>
+      <p className="text-[12px] font-bold text-gray-400 uppercase tracking-wide mb-2">{titolo}</p>
       {children}
     </div>
   )
@@ -384,7 +384,7 @@ function Sezione({ titolo, children }: { titolo: string; children: React.ReactNo
 function Campo({ label, value, onChange, placeholder, cols = 1, maxLength }: { label: string; value: string; onChange: (v: string) => void; placeholder?: string; cols?: 1 | 2; maxLength?: number }) {
   return (
     <div className={cols === 2 ? 'col-span-2' : ''}>
-      <label className="block text-[11px] font-semibold mb-1.5" style={{ color: '#475569' }}>{label}</label>
+      <label className="block text-[12px] font-semibold mb-1.5" style={{ color: '#475569' }}>{label}</label>
       <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} maxLength={maxLength} className="w-full border-[1.5px] border-gray-200 rounded-[10px] px-3 py-2 text-[13.5px] font-medium text-gray-900 bg-white outline-none hover:border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all placeholder:text-gray-400" />
     </div>
   )

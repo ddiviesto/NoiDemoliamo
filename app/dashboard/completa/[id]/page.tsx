@@ -238,19 +238,19 @@ export default function CompletaPratica() {
           <div className="rounded-xl py-3 px-3.5" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE' }}>
             <div className="flex items-center gap-2 mb-2">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-              <span className="text-[13px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
+              <span className="text-[13.5px] font-bold" style={{ color: '#1E3A8A' }}>Come capire quale hai</span>
             </div>
             <div className="flex items-start gap-2 mb-2 pb-2" style={{ borderBottom: '1px solid #BFDBFE' }}>
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-              <span className="text-[13px] leading-relaxed font-semibold" style={{ color: '#1E3A8A' }}><strong>Non è il libretto di circolazione</strong>: è un documento a parte.</span>
+              <span className="text-[13.5px] leading-relaxed font-semibold" style={{ color: '#1E3A8A' }}><strong>Non è il libretto di circolazione</strong>: è un documento a parte.</span>
             </div>
             <div className="flex items-start gap-2 mb-1.5">
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-              <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio di proprietà <strong>prima di ottobre 2015</strong>: foglio <strong>cartaceo</strong> con stemma ACI in alto.</span>
+              <span className="text-[13.5px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio di proprietà <strong>prima di ottobre 2015</strong>: foglio <strong>cartaceo</strong> con stemma ACI in alto.</span>
             </div>
             <div className="flex items-start gap-2">
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#2563eb', flexShrink: 0, marginTop: 7 }} />
-              <span className="text-[13px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
+              <span className="text-[13.5px] leading-relaxed" style={{ color: '#1E3A8A' }}>Passaggio <strong>dopo ottobre 2015</strong>: è <strong>digitale</strong>, non esiste un foglio da conservare.</span>
             </div>
           </div>
           <div className="passo-scelte">
