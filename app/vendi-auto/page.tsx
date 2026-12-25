@@ -35,8 +35,8 @@ import AutocompleteIndirizzo, { DatiIndirizzo } from '../inizia/steps/Autocomple
 import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from '../inizia/steps/PassoAccount'
-import { BOZZA_VALUTAZIONE, DaRifare, cancellaBozza, leggiBozza, passoDiRipresa, salvaBozza } from '@/lib/bozzaModulo'
-import { Bentornato, CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
+import { BOZZA_VALUTAZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
+import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
@@ -187,12 +187,10 @@ export default function VendiAuto() {
 
   // ---- bozza persistente (regole in lib/bozzaModulo.ts, uguali alla demolizione) ----
   const bozzaRipristinata = useRef(false)
-  const [tornato, setTornato] = useState<DaRifare | null>(null)
   useEffect(() => {
     if (bozzaRipristinata.current) return
-    const letta = leggiBozza(BOZZA_VALUTAZIONE, b => !!b?.veicolo?.tipo)
-    if (letta) {
-      const b = letta.bozza
+    const b = leggiBozza(BOZZA_VALUTAZIONE)
+    if (b) {
       if (b?.veicolo) setVeicolo(v => ({ ...v, ...b.veicolo }))
       if (typeof b?.cifraRichiesta === 'string') setCifraRichiesta(b.cifraRichiesta)
       if (typeof b?.chiedeValutazione === 'boolean') setChiedeValutazione(b.chiedeValutazione)
@@ -210,33 +208,13 @@ export default function VendiAuto() {
       if (typeof b?.email === 'string') setEmail(b.email)
       if (typeof b?.telefono === 'string') setTelefono(b.telefono)
       if (typeof b?.idx === 'number' && b.idx >= 0) setIdx(b.idx)
-      if (letta.tornato) setTornato(b?.daRifare ?? { cf: false, foto: false })
     }
     bozzaRipristinata.current = true
   }, [])
   useEffect(() => {
     if (!bozzaRipristinata.current) return
-    const completa = { veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx }
-    const daRifare: DaRifare = { cf: !!cf, foto: foto.length > 0 }
-    salvaBozza(BOZZA_VALUTAZIONE, completa, veicolo.tipo ? {
-      ...completa,
-      cf: '',
-      idx: passoDiRipresa(idx, calcolaPassi(intestazione, erediRinuncia, societaFallita), daRifare),
-      daRifare,
-    } : null)
-  }, [veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx, foto.length])
-
-  // "Ricomincia da capo" nel bentornato (chi è già dentro tiene i suoi contatti)
-  function ricomincia() {
-    cancellaBozza(BOZZA_VALUTAZIONE)
-    setVeicolo({ tipo: null, tipoAltro: '', anno: '', km: '', marca: '', modello: '', tipoCambio: null, alimentazione: null, incidentato: null, marciante: null, vaInMoto: null, partiMancanti: null, note: '' })
-    setCifraRichiesta(''); setChiedeValutazione(false)
-    setIntestazione(null); setErediRinuncia(null); setSocietaFallita(null)
-    setIndirizzo(''); setDatiIndirizzo(null); setTestoIndirizzo({ testo: '', aMano: false })
-    setTarga(''); setTarghePresenti(null); setCf(''); setFoto([]); setFermo(null)
-    if (!utenteLoggato) { setNome(''); setEmail(''); setTelefono('') }
-    setErrore(''); setTornato(null); setIdx(0)
-  }
+    salvaBozza(BOZZA_VALUTAZIONE, { veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx })
+  }, [veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx])
 
   const passo: Passo = passi[Math.min(idx, passi.length - 1)]
   const meta = metaDi(passo, veicolo.tipo, veicolo.tipoAltro, intestazione, !!utenteLoggato, giaRegistrata)
@@ -247,7 +225,6 @@ export default function VendiAuto() {
   // ---- navigazione ----
   function avanti() {
     setErrore('')
-    setTornato(null)
     if (idx < passi.length - 1) {
       setIdx(idx + 1)
       window.scrollTo({ top: 0 })
@@ -255,7 +232,6 @@ export default function VendiAuto() {
   }
   function indietro() {
     setErrore('')
-    setTornato(null)
     if (idx === 0) router.push('/')
     else { setIdx(idx - 1); window.scrollTo({ top: 0 }) }
   }
@@ -434,8 +410,6 @@ export default function VendiAuto() {
       passiEtichette={passi.map(k => ETICHETTE[k])}
       icona={<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01" /></svg>}
     >
-
-        {tornato && <Bentornato veicolo={veicolo} daRifare={tornato} conPartitaIva={cfAccetta11} onRicomincia={ricomincia} />}
 
         {/* ---------- errore del passo ---------- */}
         {errore && <div className="mb-3"><ErrorBadge>{errore}</ErrorBadge></div>}

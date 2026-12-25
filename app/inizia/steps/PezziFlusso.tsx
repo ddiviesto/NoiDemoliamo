@@ -8,11 +8,6 @@
 // cambiano, cambiano in entrambi i flussi.
 // ============================================================
 
-import { useState } from 'react'
-import { DatiVeicolo } from '../../../types/pratica'
-import { DaRifare } from '@/lib/bozzaModulo'
-import { isFemminile } from '@/lib/nomiVeicolo'
-
 // ⭐ 28/07 sera (mockup B): `uniforme` = tutti i riquadri della lista alla
 // stessa altezza (quella del più alto coi testi a capo) — niente più riquadro
 // che spicca perché il suo titolo va su due righe
@@ -120,40 +115,6 @@ export function InfoBadge({ children }: { children: React.ReactNode }) {
     <div className="flex items-start gap-2.5 rounded-xl p-3 text-[13.5px] leading-relaxed" style={{ background: '#EFF6FF', border: '1.5px solid #BFDBFE', color: '#1E3A8A' }}>
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2563eb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }}><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
       <span>{children}</span>
-    </div>
-  )
-}
-
-/**
- * "BENTORNATO, RIPRENDI DA QUI" (⭐ 25/12, mockup "spunti-modulo", punto 3):
- * il cliente aveva chiuso il browser e ritrova il modulo. Compare solo sulla
- * prima schermata dopo il ritorno, in tutti e due i flussi.
- */
-export function Bentornato({ veicolo, daRifare, conPartitaIva, onRicomincia }: {
-  veicolo: DatiVeicolo
-  daRifare: DaRifare
-  conPartitaIva: boolean
-  onRicomincia: () => void
-}) {
-  // il mezzo com'era al ritorno: non deve cambiare mentre il cliente corregge i campi
-  const [v] = useState(veicolo)
-  const mezzo = v.marca && v.modello
-    ? ` per ${isFemminile(v.tipo) ? 'la tua' : 'il tuo'} ${v.marca} ${v.modello}${v.anno ? ` del ${v.anno}` : ''}`
-    : ''
-  const codice = conPartitaIva ? 'la partita IVA o il codice fiscale' : 'il codice fiscale'
-  const rifare = daRifare.cf && daRifare.foto
-    ? `Per sicurezza ${codice} e le foto non li conserviamo: vanno rimessi.`
-    : daRifare.cf ? `Per sicurezza ${codice} non si conserva: va riscritto.`
-      : daRifare.foto ? 'Le foto non le conserviamo: vanno scelte di nuovo.' : ''
-  return (
-    <div className="mb-4">
-      <InfoBadge>
-        <strong className="block">Bentornato, riprendi da qui</strong>
-        Abbiamo tenuto le risposte che avevi dato{mezzo}. {rifare}
-        <button type="button" onClick={onRicomincia} className="block font-bold underline mt-1.5" style={{ color: '#1D4ED8', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}>
-          Ricomincia da capo
-        </button>
-      </InfoBadge>
     </div>
   )
 }

@@ -20,7 +20,7 @@ function iscriviti(avvisa: () => void) {
 }
 
 function leggiPasso(chiave: string): string {
-  const b = leggiBozza(chiave, x => !!(x?.dati?.veicolo ?? x?.veicolo)?.tipo)?.bozza
+  const b = leggiBozza(chiave)
   const i = typeof b?.curIdx === 'number' ? b.curIdx : typeof b?.idx === 'number' ? b.idx : -1
   return i >= 0 ? String(i + 1) : ''
 }

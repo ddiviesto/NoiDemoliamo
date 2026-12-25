@@ -11,8 +11,8 @@ import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from './steps/PassoAccount'
 import { useRouter } from 'next/navigation'
-import { BOZZA_DEMOLIZIONE, DaRifare, cancellaBozza, leggiBozza, passoDiRipresa, salvaBozza } from '@/lib/bozzaModulo'
-import { RuoloButton, InfoBadge, ErrorBadge, Bentornato, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
+import { BOZZA_DEMOLIZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
+import { RuoloButton, InfoBadge, ErrorBadge, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
 import { GuscioFlusso } from './steps/GuscioFlusso'
 import { StepIntestazione } from './steps/StepIntestazione'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
@@ -582,23 +582,19 @@ export default function IniziaPage() {
   // BOZZA PERSISTENTE del modulo (regole e durata in lib/bozzaModulo.ts).
   // Se l'utente naviga altrove (es. pagine privacy/termini) o ricarica,
   // al ritorno riparte ESATTAMENTE dal passo dov'era, con i dati inseriti.
-  // ⭐ 25/12: anche se ha chiuso il browser, per 7 giorni (senza codice
-  // fiscale, quindi se serve si riparte da quel passo).
+  // ⭐ 25/12: anche se ha chiuso il browser, per 7 giorni.
   // La password NON viene mai salvata. Le foto vivono solo in memoria:
   // dopo un reload vanno riselezionate.
   // ============================================================
   const bozzaRipristinata = useRef(false)
-  const [tornato, setTornato] = useState<DaRifare | null>(null)
   useEffect(() => {
     if (bozzaRipristinata.current) return
-    const letta = leggiBozza(BOZZA_DEMOLIZIONE, b => !!b?.dati?.veicolo?.tipo)
-    if (letta) {
-      const { bozza } = letta
+    const bozza = leggiBozza(BOZZA_DEMOLIZIONE)
+    if (bozza) {
       setDati({ ...datiPraticaIniziali, ...bozza.dati, password: '' })
       if (typeof bozza.curIdx === 'number' && bozza.curIdx >= 0) setCurIdx(bozza.curIdx)
       if (bozza.indirizzoConfermato) setIndirizzoConfermato(true)
       if (bozza.datiIndirizzoExtra) setDatiIndirizzoExtra(bozza.datiIndirizzoExtra)
-      if (letta.tornato) setTornato(bozza.daRifare ?? { cf: false, foto: false })
     }
     bozzaRipristinata.current = true
   }, [])
@@ -606,30 +602,8 @@ export default function IniziaPage() {
   // Salva la bozza a ogni modifica (mai la password)
   useEffect(() => {
     if (!bozzaRipristinata.current) return
-    const completa = { dati: { ...dati, password: '' }, curIdx, indirizzoConfermato, datiIndirizzoExtra }
-    const daRifare: DaRifare = { cf: !!dati.cf, foto: foto.length > 0 }
-    salvaBozza(BOZZA_DEMOLIZIONE, completa, dati.veicolo.tipo ? {
-      ...completa,
-      dati: { ...completa.dati, cf: '' },
-      curIdx: passoDiRipresa(curIdx, getSteps(dati), daRifare),
-      daRifare,
-    } : null)
-  }, [dati, curIdx, indirizzoConfermato, datiIndirizzoExtra, foto.length])
-
-  // "Ricomincia da capo" nel bentornato: via la bozza e tutte le risposte
-  // (chi è già dentro col suo account tiene nome, telefono ed email)
-  function ricomincia() {
-    cancellaBozza(BOZZA_DEMOLIZIONE)
-    setDati(prev => ({
-      ...datiPraticaIniziali,
-      ...(utenteLoggato ? { nome: prev.nome, telefono: prev.telefono, email: prev.email } : {}),
-    }))
-    setIndirizzoConfermato(false)
-    setDatiIndirizzoExtra(null)
-    setFoto([])
-    setTornato(null)
-    setCurIdx(0)
-  }
+    salvaBozza(BOZZA_DEMOLIZIONE, { dati: { ...dati, password: '' }, curIdx, indirizzoConfermato, datiIndirizzoExtra })
+  }, [dati, curIdx, indirizzoConfermato, datiIndirizzoExtra])
 
   const steps = getSteps(dati)
   const total = steps.length
@@ -648,13 +622,11 @@ export default function IniziaPage() {
   }
 
   function next() {
-    setTornato(null)
     if (idxCorrente < steps.length - 1) setCurIdx(idxCorrente + 1)
     else handleSubmit()
   }
 
   function back() {
-    setTornato(null)
     if (idxCorrente > 0) setCurIdx(idxCorrente - 1)
   }
 
@@ -995,8 +967,6 @@ export default function IniziaPage() {
               </div>
       ) : undefined}
     >
-
-        {tornato && <Bentornato veicolo={dati.veicolo} daRifare={tornato} conPartitaIva={cfAccetta11} onRicomincia={ricomincia} />}
 
         {curStep === 'tipo-veicolo' && (
           <>
