@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { DatiVeicolo, TipoMezzo } from '../../../types/pratica'
-import { classeCampo } from './PezziFlusso'
+import { ErrorBadge, classeCampo } from './PezziFlusso'
 
 // ============================================================
 // ICONE VEICOLI SVG
@@ -167,22 +167,16 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
   }
 
   const isAltroSelezionato = dati.tipo !== null && TIPI_DENTRO_ALTRO.includes(dati.tipo)
-  const continueDisabled = !dati.tipo || (dati.tipo === 'altro' && !dati.tipoAltro.trim())
 
   return (
     <div className="flex flex-col gap-4">
 
       {/* Errore */}
-      {errore && (
-        <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-xl p-3 text-sm text-red-800">
-          <span className="text-base flex-shrink-0 mt-0.5">⚠️</span>
-          <span>Seleziona un tipo di veicolo per continuare.</span>
-        </div>
-      )}
+      {errore && <ErrorBadge>Seleziona un tipo di veicolo per continuare.</ErrorBadge>}
 
       {/* TIPO MEZZO — griglia 4+4 (7 base + bottone Altro) */}
       <div>
-        <div className={`grid grid-cols-4 gap-2 ${errore ? 'p-1 rounded-xl ring-1 ring-red-300 bg-red-50/30' : ''}`}>
+        <div className="grid grid-cols-4 gap-2">
           {TIPI_MEZZO_BASE.map(t => {
             const Icona = t.icon
             const isSelected = dati.tipo === t.value
@@ -299,11 +293,9 @@ export function StepTipoVeicolo({ dati, onUpdate, onNext }: Props) {
         </div>
       </div>
 
-      <button
-        onClick={handleContinua}
-        disabled={continueDisabled}
-        className={`btn-pagina ${continueDisabled ? 'cursor-not-allowed' : ''}`}
-      >
+      {/* ⭐ 25/12 (Davide): sempre acceso come negli altri passi, al tocco
+          dice cosa manca (regola d'oro 7) */}
+      <button onClick={handleContinua} className="btn-pagina">
         Continua
       </button>
     </div>

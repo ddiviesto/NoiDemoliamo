@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ALIMENTAZIONI, Alimentazione, DatiVeicolo, TipoCambio, TipoMezzo } from '../../../types/pratica'
 import { CampoModulo, SceltaPillola, classeCampo } from './PezziFlusso'
+import { CampoMarca } from './CampoMarca'
 
 interface Props {
   dati: DatiVeicolo
@@ -82,7 +83,9 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid grid-cols-2 gap-3">
-        <CampoModulo id="field-anno" label="Anno di immatricolazione" errore={errors.anno} classe="col-span-2">
+        {/* ⭐ 25/12 (mockup "spunti-modulo", punto 9, Davide): anno e km sono
+            due numeri corti, stanno affiancati come marca e modello */}
+        <CampoModulo id="field-anno" label="Immatricolazione" errore={errors.anno}>
           <input
             type="number"
             inputMode="numeric"
@@ -93,7 +96,7 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
             className={classeCampo(!!errors.anno, '[appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none')}
           />
         </CampoModulo>
-        <CampoModulo id="field-km" label="Chilometri percorsi" errore={errors.km} classe="col-span-2">
+        <CampoModulo id="field-km" label="Chilometri" errore={errors.km}>
           <input
             type="text"
             inputMode="numeric"
@@ -104,13 +107,7 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
           />
         </CampoModulo>
         <CampoModulo id="field-marca" label="Marca" errore={errors.marca}>
-          <input
-            type="text"
-            value={dati.marca}
-            onChange={e => update('marca', e.target.value)}
-            placeholder="Es. Fiat"
-            className={classeCampo(!!errors.marca)}
-          />
+          <CampoMarca tipo={dati.tipo} valore={dati.marca} errore={!!errors.marca} onCambia={v => update('marca', v)} />
         </CampoModulo>
         <CampoModulo id="field-modello" label="Modello" errore={errors.modello}>
           <input

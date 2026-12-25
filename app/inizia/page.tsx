@@ -11,7 +11,8 @@ import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from './steps/PassoAccount'
 import { useRouter } from 'next/navigation'
-import { RuoloButton, InfoBadge, ErrorBadge, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
+import { BOZZA_DEMOLIZIONE, DaRifare, cancellaBozza, leggiBozza, passoDiRipresa, salvaBozza } from '@/lib/bozzaModulo'
+import { RuoloButton, InfoBadge, ErrorBadge, Bentornato, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
 import { GuscioFlusso } from './steps/GuscioFlusso'
 import { StepIntestazione } from './steps/StepIntestazione'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
@@ -523,9 +524,6 @@ function BannerStep({ stepKey, curIdx, total, tipo, tipoAltro, intestazione, onB
 
 // ============================================================
 
-// Chiave della bozza del modulo in sessionStorage (vive finché la scheda è aperta)
-const BOZZA_KEY = 'noidemoliamo-bozza-inizia'
-
 export default function IniziaPage() {
   const router = useRouter()
   const [dati, setDati] = useState<DatiPratica>(datiPraticaIniziali)
@@ -581,26 +579,26 @@ export default function IniziaPage() {
   }, [])
 
   // ============================================================
-  // BOZZA PERSISTENTE del modulo (sessionStorage).
+  // BOZZA PERSISTENTE del modulo (regole e durata in lib/bozzaModulo.ts).
   // Se l'utente naviga altrove (es. pagine privacy/termini) o ricarica,
   // al ritorno riparte ESATTAMENTE dal passo dov'era, con i dati inseriti.
+  // ⭐ 25/12: anche se ha chiuso il browser, per 7 giorni (senza codice
+  // fiscale, quindi se serve si riparte da quel passo).
   // La password NON viene mai salvata. Le foto vivono solo in memoria:
   // dopo un reload vanno riselezionate.
   // ============================================================
   const bozzaRipristinata = useRef(false)
+  const [tornato, setTornato] = useState<DaRifare | null>(null)
   useEffect(() => {
     if (bozzaRipristinata.current) return
-    try {
-      const raw = sessionStorage.getItem(BOZZA_KEY)
-      if (raw) {
-        const bozza = JSON.parse(raw)
-        if (bozza?.dati) setDati({ ...datiPraticaIniziali, ...bozza.dati, password: '' })
-        if (typeof bozza?.curIdx === 'number' && bozza.curIdx >= 0) setCurIdx(bozza.curIdx)
-        if (bozza?.indirizzoConfermato) setIndirizzoConfermato(true)
-        if (bozza?.datiIndirizzoExtra) setDatiIndirizzoExtra(bozza.datiIndirizzoExtra)
-      }
-    } catch {
-      // Bozza corrotta o storage non disponibile: si riparte da capo
+    const letta = leggiBozza(BOZZA_DEMOLIZIONE, b => !!b?.dati?.veicolo?.tipo)
+    if (letta) {
+      const { bozza } = letta
+      setDati({ ...datiPraticaIniziali, ...bozza.dati, password: '' })
+      if (typeof bozza.curIdx === 'number' && bozza.curIdx >= 0) setCurIdx(bozza.curIdx)
+      if (bozza.indirizzoConfermato) setIndirizzoConfermato(true)
+      if (bozza.datiIndirizzoExtra) setDatiIndirizzoExtra(bozza.datiIndirizzoExtra)
+      if (letta.tornato) setTornato(bozza.daRifare ?? { cf: false, foto: false })
     }
     bozzaRipristinata.current = true
   }, [])
@@ -608,17 +606,30 @@ export default function IniziaPage() {
   // Salva la bozza a ogni modifica (mai la password)
   useEffect(() => {
     if (!bozzaRipristinata.current) return
-    try {
-      sessionStorage.setItem(BOZZA_KEY, JSON.stringify({
-        dati: { ...dati, password: '' },
-        curIdx,
-        indirizzoConfermato,
-        datiIndirizzoExtra,
-      }))
-    } catch {
-      // Storage pieno o bloccato: il modulo continua a funzionare senza bozza
-    }
-  }, [dati, curIdx, indirizzoConfermato, datiIndirizzoExtra])
+    const completa = { dati: { ...dati, password: '' }, curIdx, indirizzoConfermato, datiIndirizzoExtra }
+    const daRifare: DaRifare = { cf: !!dati.cf, foto: foto.length > 0 }
+    salvaBozza(BOZZA_DEMOLIZIONE, completa, dati.veicolo.tipo ? {
+      ...completa,
+      dati: { ...completa.dati, cf: '' },
+      curIdx: passoDiRipresa(curIdx, getSteps(dati), daRifare),
+      daRifare,
+    } : null)
+  }, [dati, curIdx, indirizzoConfermato, datiIndirizzoExtra, foto.length])
+
+  // "Ricomincia da capo" nel bentornato: via la bozza e tutte le risposte
+  // (chi è già dentro col suo account tiene nome, telefono ed email)
+  function ricomincia() {
+    cancellaBozza(BOZZA_DEMOLIZIONE)
+    setDati(prev => ({
+      ...datiPraticaIniziali,
+      ...(utenteLoggato ? { nome: prev.nome, telefono: prev.telefono, email: prev.email } : {}),
+    }))
+    setIndirizzoConfermato(false)
+    setDatiIndirizzoExtra(null)
+    setFoto([])
+    setTornato(null)
+    setCurIdx(0)
+  }
 
   const steps = getSteps(dati)
   const total = steps.length
@@ -637,11 +648,13 @@ export default function IniziaPage() {
   }
 
   function next() {
+    setTornato(null)
     if (idxCorrente < steps.length - 1) setCurIdx(idxCorrente + 1)
     else handleSubmit()
   }
 
   function back() {
+    setTornato(null)
     if (idxCorrente > 0) setCurIdx(idxCorrente - 1)
   }
 
@@ -925,7 +938,7 @@ export default function IniziaPage() {
       }
 
       // Pratica inviata: la bozza del modulo non serve più
-      try { sessionStorage.removeItem(BOZZA_KEY) } catch { /* non bloccante */ }
+      cancellaBozza(BOZZA_DEMOLIZIONE)
 
       router.push('/dashboard')
     } catch (e: unknown) {
@@ -982,6 +995,8 @@ export default function IniziaPage() {
               </div>
       ) : undefined}
     >
+
+        {tornato && <Bentornato veicolo={dati.veicolo} daRifare={tornato} conPartitaIva={cfAccetta11} onRicomincia={ricomincia} />}
 
         {curStep === 'tipo-veicolo' && (
           <>
@@ -1171,7 +1186,7 @@ export default function IniziaPage() {
                       ? 'text-green-600 font-medium'
                       : dati.cf.length > 0
                         ? 'text-amber-600'
-                        : 'text-gray-400'
+                        : 'text-[#55637A]'
                   }`}>
                     {dati.cf.length === 16 ? (
                       <span className="inline-flex items-center gap-1">
@@ -1194,7 +1209,7 @@ export default function IniziaPage() {
                     )}
                   </span>
                   <span className={`text-xs font-mono ${
-                    dati.cf.length === 16 || (cfAccetta11 && dati.cf.length === 11) ? 'text-green-600 font-semibold' : 'text-gray-400'
+                    dati.cf.length === 16 || (cfAccetta11 && dati.cf.length === 11) ? 'text-green-600 font-semibold' : 'text-[#55637A]'
                   }`}>
                     {cfAccetta11 ? dati.cf.length : `${dati.cf.length}/16`}
                   </span>
@@ -1253,14 +1268,7 @@ export default function IniziaPage() {
             </div>
 
             {dati.erediRinuncia === 'si' && (
-              <div className="mt-3 flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0 mt-0.5">
-                  <path d="M12 9v4"/>
-                  <path d="M12 17h.01"/>
-                  <circle cx="12" cy="12" r="10"/>
-                </svg>
-                <span><strong>Quando usare questa opzione:</strong> seleziona questa casistica solo se il proprietario del veicolo è deceduto e tra i parenti aventi diritto (es. coniuge, figli, fratelli, nipoti, cugini o altri parenti legittimi) qualcuno ha rinunciato formalmente all&apos;eredità tramite Notaio o Tribunale, mentre almeno uno di questi stessi parenti ha accettato l&apos;eredità e si prende l&apos;incarico di demolire il mezzo.<br/><br/><strong>Attenzione:</strong> chi ha rinunciato all&apos;eredità <strong>NON deve firmare nulla</strong> e <strong>NON deve consegnare i propri documenti</strong>, altrimenti rischia di annullare la rinuncia. La pratica verrà firmata e gestita solo da chi ha accettato, che dichiarerà la rinuncia degli altri nell&apos;autocertificazione generata dall&apos;app.</span>
-              </div>
+              <div className="mt-3"><InfoBadge><strong>Quando usare questa opzione:</strong> seleziona questa casistica solo se il proprietario del veicolo è deceduto e tra i parenti aventi diritto (es. coniuge, figli, fratelli, nipoti, cugini o altri parenti legittimi) qualcuno ha rinunciato formalmente all&apos;eredità tramite Notaio o Tribunale, mentre almeno uno di questi stessi parenti ha accettato l&apos;eredità e si prende l&apos;incarico di demolire il mezzo.<br/><br/><strong>Attenzione:</strong> chi ha rinunciato all&apos;eredità <strong>NON deve firmare nulla</strong> e <strong>NON deve consegnare i propri documenti</strong>, altrimenti rischia di annullare la rinuncia. La pratica verrà firmata e gestita solo da chi ha accettato, che dichiarerà la rinuncia degli altri nell&apos;autocertificazione che trovi nella tua area personale.</InfoBadge></div>
             )}
 
             <button onClick={handleContinuaEredi} className="btn-pagina mt-4">Continua</button>
@@ -1525,7 +1533,7 @@ export default function IniziaPage() {
                 {[
                   <>Entri <strong>subito nella tua area personale</strong>, senza attese</>,
                   <>Carichi i documenti richiesti: <strong>basta una foto fatta col telefono</strong></>,
-                  <>I moduli da firmare? <strong>Te li prepariamo noi già compilati</strong>: li stampi, li firmi e basta</>,
+                  <>I moduli da firmare? <strong>Li trovi pronti da scaricare</strong>: li stampi, li compili e li firmi</>,
                   <>Documenti ok: fissiamo insieme il <strong>ritiro gratuito a domicilio</strong></>,
                 ].map((testo, i) => (
                   <div key={i} className="flex items-start gap-2.5">
@@ -1562,20 +1570,20 @@ export default function IniziaPage() {
               {!utenteLoggato && !giaRegistrata && (
               <>
               <CampoModulo label="Il tuo nome e cognome">
-                <input type="text" defaultValue={dati.nome} onChange={e => { update({ nome: e.target.value }); setErroreAccount(prev => ({ ...prev, nome: false })) }} placeholder="Mario Rossi" className={inputClass(erroreAccount.nome)} />
+                <input type="text" name="name" autoComplete="name" defaultValue={dati.nome} onChange={e => { update({ nome: e.target.value }); setErroreAccount(prev => ({ ...prev, nome: false })) }} placeholder="Mario Rossi" className={inputClass(erroreAccount.nome)} />
               </CampoModulo>
               <CampoModulo
                 label="Il tuo numero di telefono"
                 aiuto="Lo usiamo solo per coordinare il ritiro e aggiornarti sulla tua pratica. Nessuna chiamata commerciale."
               >
-                <input type="tel" inputMode="tel" defaultValue={dati.telefono} onChange={e => { update({ telefono: e.target.value }); setErroreAccount(prev => ({ ...prev, telefono: false })) }} placeholder="+39 333 1234567" className={inputClass(erroreAccount.telefono)} />
+                <input type="tel" name="tel" inputMode="tel" autoComplete="tel" defaultValue={dati.telefono} onChange={e => { update({ telefono: e.target.value }); setErroreAccount(prev => ({ ...prev, telefono: false })) }} placeholder="+39 333 1234567" className={inputClass(erroreAccount.telefono)} />
               </CampoModulo>
               </>
               )}
               {!utenteLoggato && !giaRegistrata && (
                 <>
                   <CampoModulo label="La tua email" errore={erroreAccount.email && dati.email ? "Scrivi l'email per intero, es. nome@email.it" : undefined}>
-                    <input type="email" inputMode="email" defaultValue={dati.email} onChange={e => { update({ email: e.target.value }); setErroreAccount(prev => ({ ...prev, email: false })) }} placeholder="mario@email.it" className={inputClass(erroreAccount.email)} />
+                    <input type="email" name="email" inputMode="email" autoComplete="email" defaultValue={dati.email} onChange={e => { update({ email: e.target.value }); setErroreAccount(prev => ({ ...prev, email: false })) }} placeholder="mario@email.it" className={inputClass(erroreAccount.email)} />
                   </CampoModulo>
                   <CampoModulo
                     label="Scegli una password"

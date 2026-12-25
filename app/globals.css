@@ -275,7 +275,9 @@ body {
   box-shadow: 0 2px 6px rgba(15, 27, 51, .04);
   transition: border-color .16s, box-shadow .16s;
 }
-.campo-pillola::placeholder { color: #9AA7BC; }
+/* ⭐ 25/12 (mockup "spunti-modulo", punto 10, Davide): grigi più scuri per
+   gli esempi e le righe di aiuto, al sole non si leggevano */
+.campo-pillola::placeholder { color: #6B7280; opacity: 1; }
 .campo-pillola:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
 .campo-pillola:disabled { opacity: .6; }
 .campo-pillola--errore { border-color: #FCA5A5; background: #FEF6F6; }
@@ -304,9 +306,27 @@ body {
    non ha la pillola sotto, quindi non serve rientrarla */
 .campo-etichetta--dentro { padding-left: 4px; }
 /* la riga di aiuto sotto il campo */
-.campo-aiuto { display: block; font-size: 11.5px; color: #7C8AA5; margin-top: 6px; padding-left: 16px; line-height: 1.5; }
+.campo-aiuto { display: block; font-size: 12.5px; color: #55637A; margin-top: 6px; padding-left: 16px; line-height: 1.5; }
 .campo-aiuto--ok { color: #16A34A; font-weight: 600; }
 .campo-aiuto--errore { color: #DC2626; font-weight: 600; }
+
+/* le marche suggerite sotto il campo Marca (⭐ 25/12, punto 8): si aprono
+   sopra la pagina, senza spingere giù gli altri campi */
+.marche-elenco {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #fff;
+  border: 1.5px solid #DBEAFE;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 27, 51, .12);
+}
+.marche-elenco li { padding: 12px 20px; font-size: 15px; color: #0F172A; cursor: pointer; }
+.marche-elenco li + li { border-top: 1px solid #EEF2F8; }
+.marche-elenco li:hover, .marche-elenco li[aria-selected="true"] { background: #EFF6FF; }
 
 /* LA SCELTA A PILLOLA */
 .scelta-pillola {
@@ -337,6 +357,7 @@ body {
 @media (min-width: 640px) {
   .flusso-scena .campo-pillola { font-size: 15.5px; }
   .flusso-scena .campo-pillola--grande { font-size: 19px; }
+  .flusso-scena .campo-aiuto { font-size: 13px; }
 }
 
 /* Le scelte in fila: sul TELEFONO quelle con l'etichetta lunga si

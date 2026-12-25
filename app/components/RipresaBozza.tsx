@@ -2,14 +2,15 @@
 
 // ============================================================
 // ⭐ 07/11 (Davide): "Hai una richiesta a metà". Sulla porta della home,
-// se nel browser c'è la bozza di un modulo lasciato a metà (vive finché la
-// scheda è aperta), compare una riga che dice da che passo si riprende.
-// Legge la stessa bozza dei flussi (sessionStorage); non la tocca mai.
+// se nel browser c'è la bozza di un modulo lasciato a metà (dal 25/12 resta
+// 7 giorni, vedi lib/bozzaModulo.ts), compare una riga che dice da che passo si riprende.
+// Legge la stessa bozza dei flussi; non la modifica mai.
 // ============================================================
 
 import { useSyncExternalStore } from 'react'
+import { BOZZA_DEMOLIZIONE, BOZZA_VALUTAZIONE, leggiBozza } from '@/lib/bozzaModulo'
 
-const CHIAVI = { demolizione: 'noidemoliamo-bozza-inizia', valutazione: 'noidemoliamo-bozza-valutazione' } as const
+const CHIAVI = { demolizione: BOZZA_DEMOLIZIONE, valutazione: BOZZA_VALUTAZIONE } as const
 
 function iscriviti(avvisa: () => void) {
   window.addEventListener('storage', avvisa)
@@ -19,15 +20,9 @@ function iscriviti(avvisa: () => void) {
 }
 
 function leggiPasso(chiave: string): string {
-  try {
-    const raw = sessionStorage.getItem(chiave)
-    if (!raw) return ''
-    const b = JSON.parse(raw)
-    const i = typeof b?.curIdx === 'number' ? b.curIdx : typeof b?.idx === 'number' ? b.idx : -1
-    return i >= 0 ? String(i + 1) : ''
-  } catch {
-    return ''
-  }
+  const b = leggiBozza(chiave, x => !!(x?.dati?.veicolo ?? x?.veicolo)?.tipo)?.bozza
+  const i = typeof b?.curIdx === 'number' ? b.curIdx : typeof b?.idx === 'number' ? b.idx : -1
+  return i >= 0 ? String(i + 1) : ''
 }
 
 export default function RipresaBozza({ modulo, chiaro = false }: { modulo: keyof typeof CHIAVI; chiaro?: boolean }) {

@@ -35,7 +35,8 @@ import AutocompleteIndirizzo, { DatiIndirizzo } from '../inizia/steps/Autocomple
 import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from '../inizia/steps/PassoAccount'
-import { CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
+import { BOZZA_VALUTAZIONE, DaRifare, cancellaBozza, leggiBozza, passoDiRipresa, salvaBozza } from '@/lib/bozzaModulo'
+import { Bentornato, CampoModulo, ErrorBadge, InfoBadge, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
@@ -71,10 +72,6 @@ const ETICHETTE: Record<Passo, string> = {
 // I titoli sono GEMELLI di quelli del flusso demolizione (stesse parole,
 // stesso nome del mezzo scelto). Dove il testo è diverso c'è un motivo
 // scritto accanto.
-// ⭐ 07/11 (Davide, stessa regola della demolizione): la BOZZA del modulo
-// vive in sessionStorage finché la scheda è aperta; mai la password, mai le foto.
-const BOZZA_KEY = 'noidemoliamo-bozza-valutazione'
-
 function metaDi(passo: Passo, tipo: TipoMezzo | null, tipoAltro: string, intestazione: Intestazione | null, loggato: boolean, giaRegistrata = false): { banner: string; titolo: string; sotto: string } {
   const art = articolo(tipo, tipoAltro)
   const artDel = articoloDel(tipo, tipoAltro)
@@ -188,45 +185,59 @@ export default function VendiAuto() {
   const passi = calcolaPassi(intestazione, erediRinuncia, societaFallita)
   const [idx, setIdx] = useState(0)
 
-  // ---- bozza persistente (vedi BOZZA_KEY) ----
+  // ---- bozza persistente (regole in lib/bozzaModulo.ts, uguali alla demolizione) ----
   const bozzaRipristinata = useRef(false)
+  const [tornato, setTornato] = useState<DaRifare | null>(null)
   useEffect(() => {
     if (bozzaRipristinata.current) return
-    try {
-      const raw = sessionStorage.getItem(BOZZA_KEY)
-      if (raw) {
-        const b = JSON.parse(raw)
-        if (b?.veicolo) setVeicolo(v => ({ ...v, ...b.veicolo }))
-        if (typeof b?.cifraRichiesta === 'string') setCifraRichiesta(b.cifraRichiesta)
-        if (typeof b?.chiedeValutazione === 'boolean') setChiedeValutazione(b.chiedeValutazione)
-        if (b?.intestazione !== undefined) setIntestazione(b.intestazione)
-        if (b?.erediRinuncia !== undefined) setErediRinuncia(b.erediRinuncia)
-        if (b?.societaFallita !== undefined) setSocietaFallita(b.societaFallita)
-        if (typeof b?.indirizzo === 'string') setIndirizzo(b.indirizzo)
-        if (b?.datiIndirizzo !== undefined) setDatiIndirizzo(b.datiIndirizzo)
-        if (b?.testoIndirizzo) setTestoIndirizzo(b.testoIndirizzo)
-        if (typeof b?.targa === 'string') setTarga(b.targa)
-        if (b?.targhePresenti !== undefined) setTarghePresenti(b.targhePresenti)
-        if (typeof b?.cf === 'string') setCf(b.cf)
-        if (b?.fermo !== undefined) setFermo(b.fermo)
-        if (typeof b?.nome === 'string') setNome(b.nome)
-        if (typeof b?.email === 'string') setEmail(b.email)
-        if (typeof b?.telefono === 'string') setTelefono(b.telefono)
-        if (typeof b?.idx === 'number' && b.idx >= 0) setIdx(b.idx)
-      }
-    } catch {
-      // bozza corrotta o storage bloccato: si riparte da capo
+    const letta = leggiBozza(BOZZA_VALUTAZIONE, b => !!b?.veicolo?.tipo)
+    if (letta) {
+      const b = letta.bozza
+      if (b?.veicolo) setVeicolo(v => ({ ...v, ...b.veicolo }))
+      if (typeof b?.cifraRichiesta === 'string') setCifraRichiesta(b.cifraRichiesta)
+      if (typeof b?.chiedeValutazione === 'boolean') setChiedeValutazione(b.chiedeValutazione)
+      if (b?.intestazione !== undefined) setIntestazione(b.intestazione)
+      if (b?.erediRinuncia !== undefined) setErediRinuncia(b.erediRinuncia)
+      if (b?.societaFallita !== undefined) setSocietaFallita(b.societaFallita)
+      if (typeof b?.indirizzo === 'string') setIndirizzo(b.indirizzo)
+      if (b?.datiIndirizzo !== undefined) setDatiIndirizzo(b.datiIndirizzo)
+      if (b?.testoIndirizzo) setTestoIndirizzo(b.testoIndirizzo)
+      if (typeof b?.targa === 'string') setTarga(b.targa)
+      if (b?.targhePresenti !== undefined) setTarghePresenti(b.targhePresenti)
+      if (typeof b?.cf === 'string') setCf(b.cf)
+      if (b?.fermo !== undefined) setFermo(b.fermo)
+      if (typeof b?.nome === 'string') setNome(b.nome)
+      if (typeof b?.email === 'string') setEmail(b.email)
+      if (typeof b?.telefono === 'string') setTelefono(b.telefono)
+      if (typeof b?.idx === 'number' && b.idx >= 0) setIdx(b.idx)
+      if (letta.tornato) setTornato(b?.daRifare ?? { cf: false, foto: false })
     }
     bozzaRipristinata.current = true
   }, [])
   useEffect(() => {
     if (!bozzaRipristinata.current) return
-    try {
-      sessionStorage.setItem(BOZZA_KEY, JSON.stringify({ veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx }))
-    } catch {
-      // storage pieno o bloccato: il modulo continua senza bozza
-    }
-  }, [veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx])
+    const completa = { veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx }
+    const daRifare: DaRifare = { cf: !!cf, foto: foto.length > 0 }
+    salvaBozza(BOZZA_VALUTAZIONE, completa, veicolo.tipo ? {
+      ...completa,
+      cf: '',
+      idx: passoDiRipresa(idx, calcolaPassi(intestazione, erediRinuncia, societaFallita), daRifare),
+      daRifare,
+    } : null)
+  }, [veicolo, cifraRichiesta, chiedeValutazione, intestazione, erediRinuncia, societaFallita, indirizzo, datiIndirizzo, testoIndirizzo, targa, targhePresenti, cf, fermo, nome, email, telefono, idx, foto.length])
+
+  // "Ricomincia da capo" nel bentornato (chi è già dentro tiene i suoi contatti)
+  function ricomincia() {
+    cancellaBozza(BOZZA_VALUTAZIONE)
+    setVeicolo({ tipo: null, tipoAltro: '', anno: '', km: '', marca: '', modello: '', tipoCambio: null, alimentazione: null, incidentato: null, marciante: null, vaInMoto: null, partiMancanti: null, note: '' })
+    setCifraRichiesta(''); setChiedeValutazione(false)
+    setIntestazione(null); setErediRinuncia(null); setSocietaFallita(null)
+    setIndirizzo(''); setDatiIndirizzo(null); setTestoIndirizzo({ testo: '', aMano: false })
+    setTarga(''); setTarghePresenti(null); setCf(''); setFoto([]); setFermo(null)
+    if (!utenteLoggato) { setNome(''); setEmail(''); setTelefono('') }
+    setErrore(''); setTornato(null); setIdx(0)
+  }
+
   const passo: Passo = passi[Math.min(idx, passi.length - 1)]
   const meta = metaDi(passo, veicolo.tipo, veicolo.tipoAltro, intestazione, !!utenteLoggato, giaRegistrata)
 
@@ -236,6 +247,7 @@ export default function VendiAuto() {
   // ---- navigazione ----
   function avanti() {
     setErrore('')
+    setTornato(null)
     if (idx < passi.length - 1) {
       setIdx(idx + 1)
       window.scrollTo({ top: 0 })
@@ -243,6 +255,7 @@ export default function VendiAuto() {
   }
   function indietro() {
     setErrore('')
+    setTornato(null)
     if (idx === 0) router.push('/')
     else { setIdx(idx - 1); window.scrollTo({ top: 0 }) }
   }
@@ -371,7 +384,7 @@ export default function VendiAuto() {
         }
       }
 
-      try { sessionStorage.removeItem(BOZZA_KEY) } catch { /* non bloccante */ }
+      cancellaBozza(BOZZA_VALUTAZIONE)
       router.push('/dashboard')
     } catch (e: unknown) {
       if (e instanceof EmailGiaRegistrata) {
@@ -421,6 +434,8 @@ export default function VendiAuto() {
       passiEtichette={passi.map(k => ETICHETTE[k])}
       icona={<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01" /></svg>}
     >
+
+        {tornato && <Bentornato veicolo={veicolo} daRifare={tornato} conPartitaIva={cfAccetta11} onRicomincia={ricomincia} />}
 
         {/* ---------- errore del passo ---------- */}
         {errore && <div className="mb-3"><ErrorBadge>{errore}</ErrorBadge></div>}
@@ -615,13 +630,13 @@ export default function VendiAuto() {
             ) : (
               <>
                 <CampoModulo label="Il tuo nome e cognome">
-                  <input value={nome} onChange={e => { setNome(e.target.value); setErrore('') }} placeholder="Mario Rossi" className={classeCampo()} />
+                  <input value={nome} name="name" autoComplete="name" onChange={e => { setNome(e.target.value); setErrore('') }} placeholder="Mario Rossi" className={classeCampo()} />
                 </CampoModulo>
                 <CampoModulo label="Il tuo numero di telefono" aiuto="Lo usiamo solo per la tua richiesta. Nessuna chiamata commerciale.">
-                  <input value={telefono} onChange={e => { setTelefono(e.target.value); setErrore('') }} type="tel" inputMode="tel" placeholder="+39 333 1234567" className={classeCampo()} />
+                  <input value={telefono} onChange={e => { setTelefono(e.target.value); setErrore('') }} type="tel" name="tel" inputMode="tel" autoComplete="tel" placeholder="+39 333 1234567" className={classeCampo()} />
                 </CampoModulo>
                 <CampoModulo label="La tua email">
-                  <input value={email} onChange={e => { setEmail(e.target.value); setErrore('') }} type="email" inputMode="email" placeholder="mario@email.it" className={classeCampo()} />
+                  <input value={email} onChange={e => { setEmail(e.target.value); setErrore('') }} type="email" name="email" inputMode="email" autoComplete="email" placeholder="mario@email.it" className={classeCampo()} />
                 </CampoModulo>
                 <CampoModulo label="Scegli una password" aiuto="Almeno 6 caratteri.">
                   <div className="relative">

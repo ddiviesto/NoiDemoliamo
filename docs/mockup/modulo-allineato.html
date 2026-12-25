@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoiDemoliamo - Il passo 3 allineato</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #0F172A; background: #fff; line-height: 1.5; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* ---------- la pagina del mockup ---------- */
+  .foglio { max-width: 1480px; margin: 0 auto; padding: 32px 18px 72px; }
+  .foglio > h1 { font-size: 28px; font-weight: 700; letter-spacing: -.5px; line-height: 1.2; }
+  .foglio > h2 { font-size: 22px; font-weight: 700; margin: 64px 0 6px; line-height: 1.25; }
+  .detto { font-size: 15.5px; color: #3E4C63; max-width: 74ch; margin-top: 6px; }
+  .comandi { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin: 22px 0 14px; }
+  .gruppo { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #55637A; }
+  .gruppo button { border: 1.5px solid #D7DCE5; background: #fff; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: #3E4C63; }
+  .gruppo button[aria-pressed="true"] { background: #0D2144; border-color: #0D2144; color: #fff; }
+  .foglio button:focus-visible, .foglio input:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+  .telaio { border: 1px solid #C9D1DE; border-radius: 12px; overflow: hidden; }
+  .telefoni { display: flex; flex-wrap: wrap; gap: 44px; margin-top: 22px; }
+  .telefoni figure { max-width: 100%; }
+  .telefoni figcaption { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .telefoni .telaio { border-radius: 30px; border: 7px solid #111827; width: 404px; max-width: 100%; }
+
+  /* ---------- lo schermo finto ---------- */
+  .schermo { position: relative; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+  .schermo::-webkit-scrollbar { display: none; }
+  .pc { width: 1444px; height: 765px; background:
+      radial-gradient(900px 460px at 12% -6%, #E4ECFF 0%, rgba(228,236,255,0) 62%),
+      radial-gradient(820px 480px at 92% 24%, #E9E3FF 0%, rgba(233,227,255,0) 62%),
+      radial-gradient(900px 520px at 30% 104%, #DED6FB 0%, rgba(222,214,251,0) 66%), #F5F3FE; }
+  .tel { width: 390px; max-width: 100%; height: 760px; background: #fff; }
+  .corpo { min-height: 100%; display: flex; flex-direction: column; position: relative; }
+  .pc .corpo { width: 1120px; margin: 0 auto; padding-top: 32px; }
+  .tel .corpo { padding: 0 28px; }
+
+  .isola { display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 10px 30px rgba(15,27,51,.10); border-radius: 999px; padding: 8px 8px 8px 16px; }
+  .marchio { font-family: Outfit, sans-serif; font-size: 20px; letter-spacing: -.035em; line-height: 1; }
+  .marchio .noi { font-weight: 500; color: #46536B; } .marchio .dem { font-weight: 800; color: #0F1B33; margin-left: .15em; }
+  .marchio .i { position: relative; display: inline-block; }
+  .marchio .i svg { position: absolute; left: 50%; top: -.09em; width: .6em; height: .6em; transform: translateX(calc(-50% + .07em)); }
+  .isola .dx { display: flex; align-items: center; gap: 10px; }
+  .servizio { font-size: 12px; font-weight: 700; color: #1D4ED8; background: #EFF6FF; border: 1px solid #DBEAFE; border-radius: 999px; padding: 7px 14px; }
+  .mezzo { font-size: 12px; font-weight: 600; color: #3E4C63; }
+  .wa { width: 34px; height: 34px; border-radius: 999px; background: #DCF3E4; display: flex; align-items: center; justify-content: center; margin-left: 4px; }
+  .rigaalta { display: flex; align-items: center; gap: 16px; }
+  .tondo { width: 44px; height: 44px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid rgba(226,232,245,.9); box-shadow: 0 6px 16px rgba(15,27,51,.07); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .avanza { flex: 1; height: 5px; background: rgba(15,27,51,.07); border-radius: 999px; overflow: hidden; }
+  .avanza i { display: block; height: 100%; background: linear-gradient(90deg,#2563eb,#7c3aed); border-radius: 999px; transition: width .4s ease-out; }
+  .conta { font-size: 12px; font-weight: 700; color: #7C8AA5; letter-spacing: .4px; white-space: nowrap; }
+
+  .testata { margin: 0 -28px; padding: 12px 16px; background: linear-gradient(90deg,#1d4ed8,#2563eb); color: #fff; display: flex; align-items: center; gap: 12px; }
+  .testata .t { width: 38px; height: 38px; border-radius: 999px; background: rgba(255,255,255,.18); border: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .testata .c { flex: 1; text-align: center; min-width: 0; }
+  .testata .c small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #DBEAFE; }
+  .testata .c b { font-size: 14px; font-weight: 600; line-height: 1.25; display: block; }
+  .fascetta { margin: 0 -28px 20px; background: #EFF6FF; border-bottom: 1px solid #DBEAFE; padding: 9px 16px; font-size: 11.5px; font-weight: 600; color: #3E4C63; }
+  .fascetta b { color: #1D4ED8; margin-right: 6px; }
+  .tel .avanza { flex: none; height: 4px; background: #F3F4F6; margin: 4px 0 20px; } .tel .avanza i { background: #2563eb; }
+
+  .colonne { display: flex; gap: 40px; align-items: flex-start; }
+  .pc .sx { flex: .95; } .pc .destra { flex: 1.05; min-width: 0; }
+  .tel .colonne { display: block; }
+  .titolo { font-weight: 800; color: #0F172A; line-height: 1.25; }
+  .titolo span { color: #1D4ED8; }
+  .pc .titolo { font-size: 36px; letter-spacing: -1.2px; margin-bottom: 12px; }
+  .tel .titolo { font-size: 21px; letter-spacing: -.5px; margin-bottom: 4px; }
+  .sotto { color: #374151; line-height: 1.625; } .pc .sotto { font-size: 16px; } .tel .sotto { font-size: 14px; }
+  .punto { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(15,27,51,.08); }
+  .punto .e { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #8A94A3; margin-bottom: 10px; }
+  .punto .r { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 14px; color: #7C8AA5; }
+  .punto .r i { width: 21px; height: 21px; border-radius: 999px; font: 700 11px Arial; background: rgba(15,27,51,.07); color: #8A94A3; display: flex; align-items: center; justify-content: center; }
+  .punto .r.qui { color: #1B2E6B; font-weight: 700; } .punto .r.qui i { background: linear-gradient(135deg,#2563eb,#4f46e5); color: #fff; }
+
+  .campo { width: 100%; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 999px; font-size: 16px; color: #0F172A; outline: none; box-shadow: 0 2px 6px rgba(15,27,51,.04); }
+  .campo::placeholder { color: #9AA7BC; }
+  .foglio .campo:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37,99,235,.15); outline: none; }
+  .campo.targa { font-size: 19px; font-weight: 700; letter-spacing: 2px; text-align: center; text-transform: uppercase; }
+  .et { display: block; font-weight: 700; color: #4A5A75; font-size: 12.5px; }
+  .pill { display: flex; align-items: center; justify-content: center; gap: 6px; background: #fff; border: 1.5px solid #E2E8F0; border-radius: 999px; font-size: 14px; font-weight: 700; color: #55637A; white-space: nowrap; min-width: 0; transition: border-color .16s, background .16s, color .16s; }
+  .pill:hover { border-color: #BFD3F5; }
+  .pill.presa { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; box-shadow: 0 0 0 3px rgba(37,99,235,.15); }
+  .pill svg { display: none; flex-shrink: 0; } .pill.presa svg { display: block; }
+  .fila { display: grid; }
+  .ruolo { width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 13px; text-align: left; background: #fff; border: 2px solid #D7DCE5; min-height: 92px; }
+  .ruolo.presa { border-color: #1D4ED8; background: #EFF6FF; }
+  .ruolo .ic { width: 42px; height: 42px; border-radius: 12px; background: #DBEAFE; color: #2563EB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ruolo.presa .ic { background: #2563EB; color: #fff; }
+  .ruolo b { display: block; font-size: 15px; line-height: 1.375; } .ruolo small { font-size: 13.5px; color: #4B5563; } .tel .ruolo small { font-size: 12.5px; }
+  .ruolo .tx { flex: 1; } .ruolo .sp { width: 24px; height: 24px; border-radius: 999px; border: 2px solid #D1D5DB; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ruolo .sp svg { display: none; } .ruolo.presa .sp { background: #2563EB; border-color: #2563EB; } .ruolo.presa .sp svg { display: block; }
+  .vai { background: linear-gradient(90deg,#1d4ed8,#2563eb); color: #fff; border: 0; border-radius: 999px; font-size: 15px; font-weight: 600; box-shadow: 0 6px 18px rgba(37,99,235,.35); display: block; }
+
+  /* ---------- COM'È ADESSO: le misure vere del sito ---------- */
+  .prima.pc .isola, .prima.pc .rigaalta { margin-bottom: 28px; }
+  .prima.pc .titolo { margin-top: 4px; }
+  .prima .sotto { margin-bottom: 16px; }
+  .prima .campo { padding: 13px 20px; } .prima.pc .campo { font-size: 15.5px; }
+  .prima .campo.targa { max-width: 250px; font-size: 19px; }
+  .prima .et { margin-bottom: 6px; padding-left: 16px; }
+  .prima .sez + .sez { margin-top: 12px; } .prima .due-campi { gap: 12px; }
+  .prima .pill { padding: 11px 6px; } .prima.tel .pill { font-size: 13.5px; }
+  .prima .fila { grid-template-columns: repeat(3,1fr); gap: 10px; } .prima.tel .fila { gap: 8px; } .prima .fila.f2t { grid-template-columns: repeat(2,1fr); }
+  .prima .ruoli { display: grid; gap: 8px; }
+  .prima .piede { margin-top: 24px; padding-bottom: 28px; }
+  .prima .vai { padding: 15px 40px; margin: 0 auto; } .prima.tel .vai { width: 100%; }
+
+  /* ---------- SISTEMATO ---------- */
+  .dopo { --passo: 18px; --alta: 48px; }
+  .dopo.pc .isola { margin-bottom: 22px; } .dopo.pc .rigaalta { margin-bottom: 28px; }
+  .dopo.pc .titolo { margin-top: -10px; }        /* la cima delle lettere sta sulla cima del primo campo */
+  .dopo.tel .sotto { margin-bottom: 22px; }
+  .dopo .campo, .dopo .pill { height: var(--alta); }
+  .dopo .campo { padding: 0 20px; } .dopo .pill { padding: 0 6px; }
+  .dopo .et { line-height: 1.2; margin-bottom: 8px; }
+  .dopo .sez + .sez { margin-top: var(--passo); }
+  .dopo .due-campi, .dopo .fila { gap: 10px; }
+  .dopo .fila.f2, .dopo .fila.f2t { grid-template-columns: repeat(2,1fr); } .dopo .fila.f3 { grid-template-columns: repeat(3,1fr); }
+  .dopo .ruoli { display: grid; gap: 10px; }
+  .dopo .piede { position: sticky; bottom: 0; margin-top: auto; z-index: 5; }
+  .dopo .vai { height: 50px; }
+  .dopo.pc .piede { display: flex; gap: 40px; padding: 14px 0 20px; }
+  .dopo.pc .piede::before { content: ''; flex: .95; }
+  .dopo.pc .piede .posto { flex: 1.05; }
+  .dopo.pc .vai { width: 320px; margin: 0 auto; }
+  .dopo.pc .piede::after { content: ''; position: absolute; z-index: -1; inset: -34px -162px 0; background: linear-gradient(to bottom, rgba(241,237,253,0), #F1EDFD 48%); pointer-events: none; opacity: 0; }
+  .dopo.pc.lungo .piede::after { opacity: 1; }
+  .dopo.pc .colonne { padding-bottom: 14px; }
+  .dopo.tel .piede { margin: auto -28px 0; padding: 12px 28px 18px; background: #fff; border-top: 1px solid #E5E7EB; }
+  .dopo.tel .colonne { padding-bottom: 24px; }
+  .dopo.tel .vai { width: 100%; }
+  .due-campi { display: grid; grid-template-columns: 1fr 1fr; }
+
+  /* le linee di controllo */
+  .linea { position: absolute; z-index: 9; pointer-events: none; display: none; }
+  .linee .linea { display: block; }
+  .linea.v { width: 0; border-left: 1px dashed #DC2626; } .linea.o { height: 0; border-top: 1px dashed #DC2626; }
+
+  /* ---------- gli spunti ---------- */
+  .spunti { list-style: none; counter-reset: s; margin-top: 18px; border-top: 1px solid #D7DCE5; }
+  .spunti li { counter-increment: s; display: grid; grid-template-columns: 44px minmax(0,1.15fr) minmax(0,1fr); gap: 4px 28px; padding: 20px 0; border-bottom: 1px solid #D7DCE5; }
+  .spunti li::before { content: counter(s); font-size: 24px; font-weight: 700; color: #1D4ED8; line-height: 1.2; grid-row: span 2; }
+  .spunti h3 { font-size: 17px; line-height: 1.35; grid-column: 2; }
+  .spunti p { font-size: 15px; color: #3E4C63; } .spunti .cosa { grid-column: 2; }
+  .spunti .vant { grid-column: 3; grid-row: 1 / span 2; } .spunti .vant b { color: #0F172A; }
+  .subito { margin-top: 18px; background: #EFF6FF; border: 1.5px solid #BFDBFE; border-radius: 14px; padding: 18px 20px; font-size: 15px; color: #1E3A8A; max-width: 1000px; }
+  .subito ul { padding-left: 20px; margin-top: 6px; } .subito li + li { margin-top: 6px; }
+  @media (max-width: 760px) {
+    .spunti li { grid-template-columns: 34px minmax(0,1fr); }
+    .spunti .vant { grid-column: 2; grid-row: auto; margin-top: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="foglio">
+  <h1>Il passo 3 allineato</h1>
+  <p class="detto">Lo schermo qui sotto si può usare: premi le pillole, scrivi nei campi, vai avanti con Continua. Il passo 2 (lungo) e il passo 6 (corto) servono a vedere che il pulsante resta fermo.</p>
+
+  <div class="comandi">
+    <div class="gruppo" id="g-versione"><button data-v="dopo" aria-pressed="true">Sistemato</button><button data-v="prima" aria-pressed="false">Com'è adesso</button></div>
+    <div class="gruppo" id="g-passo"><button data-p="2" aria-pressed="false">Passo 2</button><button data-p="3" aria-pressed="true">Passo 3</button><button data-p="6" aria-pressed="false">Passo 6</button></div>
+    <div class="gruppo"><button id="b-linee" aria-pressed="false">Mostra le linee</button></div>
+  </div>
+  <div class="telaio" id="telaio-pc"><div class="schermo pc" id="s-pc"></div></div>
+
+  <h2>Sul telefono</h2>
+  <p class="detto">Continua sta sempre in fondo allo schermo, sotto il pollice. I campi scorrono sopra.</p>
+  <div class="telefoni">
+    <figure><figcaption>Sistemato</figcaption><div class="telaio"><div class="schermo tel" id="s-tel-dopo"></div></div></figure>
+    <figure><figcaption>Com'è adesso</figcaption><div class="telaio"><div class="schermo tel" id="s-tel-prima"></div></div></figure>
+  </div>
+
+  <h2>I miei spunti, dal più utile al meno utile</h2>
+  <p class="detto">Non ho applicato niente: dimmi i numeri che ti piacciono.</p>
+  <ol class="spunti">
+    <li><h3>Chiedere nome e telefono all'inizio, non alla fine</h3>
+      <p class="cosa">Oggi li chiediamo al passo 13. Chi si ferma prima sparisce e in ufficio non arriva niente. Si possono chiedere dopo il passo 3, con una riga che spiega a cosa servono. Va sistemata anche l'informativa privacy.</p>
+      <p class="vant"><b>Vantaggio:</b> chi lascia a metà lo puoi richiamare tu. È quello che recupera più richieste.</p></li>
+    <li><h3>Dare una via d'uscita a chi non può leggere i chilometri</h3>
+      <p class="cosa">Al passo 3 i chilometri sono obbligatori. Ma con la batteria morta il cruscotto digitale resta spento. Basta una scelta "Non riesco a leggerli".</p>
+      <p class="vant"><b>Vantaggio:</b> non si blocca chi ha l'auto ferma da tempo, che è proprio chi la vuole demolire.</p></li>
+    <li><h3>Ricordare il modulo anche se chiude il browser</h3>
+      <p class="cosa">Oggi le risposte restano finché la scheda è aperta. Si possono tenere per 7 giorni su quel telefono, senza password e codice fiscale.</p>
+      <p class="vant"><b>Vantaggio:</b> chi va a cercare il libretto e torna la sera riparte da dov'era.</p></li>
+    <li><h3>Unire i passi che si rispondono con lo stesso foglio: da 13 a 11</h3>
+      <p class="cosa">Targa e codice fiscale insieme, perché di solito si leggono tutti e due sul libretto. Libretto e certificato di proprietà insieme, come "I tuoi documenti".</p>
+      <p class="vant"><b>Vantaggio:</b> due schermate in meno e "Passo 3 di 11" spaventa meno di "3 di 13".</p></li>
+    <li><h3>Togliere la password dall'ultimo passo</h3>
+      <p class="cosa">Il cliente lascia nome, telefono ed email e invia. La password la sceglie dopo, dal link che riceve per email.</p>
+      <p class="vant"><b>Vantaggio:</b> l'ultimo passo diventa più corto, proprio dove fermarsi costa di più.</p></li>
+    <li><h3>Andare avanti da soli quando c'è una sola scelta</h3>
+      <p class="cosa">In "A chi è intestato" o "Libretto" il tocco sulla risposta porta già al passo dopo. Continua resta dove ci sono campi da scrivere o avvisi da leggere.</p>
+      <p class="vant"><b>Vantaggio:</b> fino a 5 tocchi in meno, il modulo sembra più veloce.</p></li>
+    <li><h3>Far compilare i dati al telefono</h3>
+      <p class="cosa">Nome, telefono ed email si possono riempire da soli con i dati già salvati nel telefono. Oggi quei campi non lo chiedono.</p>
+      <p class="vant"><b>Vantaggio:</b> un tocco al posto di tre campi, e meno errori nel numero.</p></li>
+    <li><h3>Suggerire la marca mentre si scrive</h3>
+      <p class="cosa">Scrivi "fi" ed esce "Fiat". Si può sempre scrivere una marca che non è in elenco.</p>
+      <p class="vant"><b>Vantaggio:</b> più veloce col pollice, e in ufficio le marche arrivano scritte tutte uguali.</p></li>
+    <li><h3>Anno e chilometri sulla stessa riga</h3>
+      <p class="cosa">Sono due numeri corti: possono stare affiancati come marca e modello.</p>
+      <p class="vant"><b>Vantaggio:</b> sul telefono il passo 3 si accorcia di una riga.</p></li>
+    <li><h3>Scurire i testi grigi più piccoli</h3>
+      <p class="cosa">Gli esempi nei campi e le righe di aiuto sono molto chiari, e sul telefono al sole si leggono male.</p>
+      <p class="vant"><b>Vantaggio:</b> meno dubbi per chi non è giovane o compila all'aperto.</p></li>
+  </ol>
+
+  <div class="subito"><b>Cose da correggere che ho trovato leggendo i 13 passi</b>
+    <ul>
+      <li>L'ultimo passo dice che i moduli sono "già compilati". Dalle nostre regole escono in bianco: è una promessa non vera.</li>
+      <li>Nel passo degli eredi c'è un riquadro giallo e la frase "generata dall'app". Le regole dicono riquadri blu e "area personale".</li>
+      <li>Al passo 1 Continua resta spento finché non scegli. Negli altri passi si può premere e spiega cosa manca.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const V = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const FRECCIA = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>`;
+const WA = (n, c) => `<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="${c}"><path d="M12 2a10 10 0 0 0-8.58 15.13L2 22l4.97-1.38A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.19-1.19l-.3-.18-2.95.82.8-2.87-.2-.31A8 8 0 1 1 12 20zm4.42-5.9c-.24-.12-1.43-.7-1.65-.78s-.38-.12-.54.12-.62.78-.76.94-.28.18-.52.06a6.55 6.55 0 0 1-1.93-1.19 7.24 7.24 0 0 1-1.33-1.66c-.14-.24 0-.37.1-.49s.24-.28.36-.42a1.64 1.64 0 0 0 .24-.4.44.44 0 0 0-.02-.42c-.06-.12-.54-1.3-.74-1.78s-.39-.4-.54-.41h-.46a.88.88 0 0 0-.64.3 2.68 2.68 0 0 0-.84 2 4.65 4.65 0 0 0 .98 2.47 10.66 10.66 0 0 0 4.08 3.6 13.68 13.68 0 0 0 1.36.5 3.27 3.27 0 0 0 1.5.1 2.46 2.46 0 0 0 1.61-1.14 2 2 0 0 0 .14-1.14c-.06-.1-.22-.16-.46-.28z"/></svg>`;
+const FOGLIA = 'M216-176q-45-45-70.5-104T120-402q0-63 24-124.5T222-642q60-60 169.5-91T675-759q26 1 48 11t39 27q17 17 27 39.5t11 48.5q2 82-4.5 151.5t-21 125.5q-14.5 56-37 99.5T684-182q-53 53-112.5 77.5T450-80q-65 0-127-25.5T216-176Z';
+const FOGLIA_C = 'M216-176q-45-45-70.5-104T120-402q0-63 24-124.5T222-642q60-60 169.5-91T675-759q26 1 48 11t39 27q17 17 27 39.5t11 48.5q2 82-4.5 151.5t-21 125.5q-14.5 56-37 99.5T684-182q-53 53-112.5 77.5T450-80q-65 0-127-25.5T216-176Zm112-16q29 17 59.5 24.5T450-160q46 0 91-18.5t86-59.5q18-18 36.5-50.5t32-85Q709-426 716-500.5t2-177.5q-49-2-110.5-1.5T485-670q-61 9-116 29t-90 55q-45 45-62 89t-17 85q0 59 22.5 103.5T262-246q42-80 111-153.5T534-520q-72 63-125.5 142.5T328-192Z';
+const MARCHIO = `<span class="marchio"><span class="noi">No<span class="i">i<svg viewBox="0 -960 960 960"><path d="${FOGLIA}" fill="#fff"/><path d="${FOGLIA_C}" fill="#16A34A"/></svg></span></span><span class="dem">Demoliamo</span></span>`;
+
+const NOMI = ['Tipo di veicolo','Intestazione','Informazioni sul veicolo','Condizioni','Indirizzo','Targa','Codice fiscale','Foto','Fermo amministrativo','Chi consegna','Libretto','Certificato di proprietà','Invia la richiesta'];
+const TITOLI = {
+  2: ["A chi è <span>intestata</span> l'autovettura?", 'Scegli in base a chi risulta proprietario sui documenti.'],
+  3: ["Informazioni <span>sull'autovettura</span>", 'Anno, km, marca, modello, cambio e alimentazione.'],
+  6: ["Qual è la <span>targa</span> dell'autovettura?", 'La trovi sul libretto di circolazione.'],
+};
+const stato = { passo: 3, versione: 'dopo', scelte: { intest: 0 }, testi: {} };
+
+const pill = (g, i, t) => `<button type="button" class="pill${stato.scelte[g] === i ? ' presa' : ''}" aria-pressed="${stato.scelte[g] === i}" data-g="${g}" data-i="${i}">${V}${t}</button>`;
+const fila = (cl, g, voci) => `<div class="fila ${cl}">${voci.map((t, i) => pill(g, i, t)).join('')}</div>`;
+const campo = (k, et, ph, cl = '') => `<label><span class="et">${et}</span><input class="campo ${cl}" data-k="${k}" placeholder="${ph}" value="${stato.testi[k] || ''}"></label>`;
+const PERSONA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+const RUOLI = [['A un privato cittadino',"Il proprietario è una persona, non un'azienda"],['A una società o azienda','Mezzo intestato a una ditta con partita IVA'],['A una persona deceduta','Il proprietario è venuto a mancare'],["A un'associazione",'Mezzo intestato a un ente o associazione'],['Passaggio di proprietà non completato','Non risulto proprietario sui documenti'],['Il mezzo ha targhe straniere',"Veicolo immatricolato all'estero"]];
+
+function contenuto() {
+  if (stato.passo === 2) return `<div class="ruoli">${RUOLI.map((r, i) => `<button type="button" class="ruolo${stato.scelte.intest === i ? ' presa' : ''}" aria-pressed="${stato.scelte.intest === i}" data-g="intest" data-i="${i}"><span class="ic">${PERSONA}</span><span class="tx"><b>${r[0]}</b><small>${r[1]}</small></span><span class="sp">${V}</span></button>`).join('')}</div>`;
+  if (stato.passo === 6) return `<div class="sez">${campo('targa', 'Targa', 'AB 123 CD', 'targa')}</div>
+    <div class="sez"><span class="et">Le targhe sono sul mezzo?</span>${fila('f2t', 'targhe', ['Sì, presenti', 'No, smarrite o rubate'])}</div>`;
+  return `<div class="sez">${campo('anno', 'Anno di immatricolazione', 'Es. 2008')}</div>
+    <div class="sez">${campo('km', 'Chilometri percorsi', 'Es. 85.000')}</div>
+    <div class="sez due-campi">${campo('marca', 'Marca', 'Es. Fiat')}${campo('modello', 'Modello', 'Es. Panda')}</div>
+    <div class="sez"><span class="et">Tipo di cambio</span>${fila('f2', 'cambio', ['Manuale', 'Automatico'])}</div>
+    <div class="sez"><span class="et">Alimentazione</span>${fila('f3', 'alim', ['Benzina', 'Diesel', 'GPL', 'Metano', 'Ibrida', 'Elettrica'])}</div>`;
+}
+function schermo(el, tipo, ver) {
+  const p = stato.passo, [t, s] = TITOLI[p], pct = Math.round(p / 13 * 100), su = el.scrollTop;
+  el.className = `schermo ${tipo} ${ver}`;
+  const sopra = tipo === 'pc'
+    ? `<div class="isola">${MARCHIO}<span class="dx"><span class="servizio">Richiesta Demolizione Gratuita</span><span class="mezzo">Autovettura</span><span class="wa">${WA(19, '#1F7A43')}</span></span></div>
+       <div class="rigaalta"><button type="button" class="tondo" data-vai="-1" aria-label="Torna indietro">${FRECCIA('#1B2E6B')}</button><div class="avanza"><i style="width:${pct}%"></i></div><span class="conta">PASSO ${p} DI 13</span></div>`
+    : `<div class="testata"><button type="button" class="t" data-vai="-1" aria-label="Torna indietro">${FRECCIA('#fff')}</button><div class="c"><small>Passo ${p} di 13</small><b>${NOMI[p - 1]}</b></div><span class="t">${WA(21, '#fff')}</span></div>
+       <div class="fascetta"><b>Richiesta Demolizione Gratuita</b>Autovettura</div><div class="avanza"><i style="width:${pct}%"></i></div>`;
+  const punto = tipo === 'pc' ? `<div class="punto"><div class="e">A che punto sei</div>${NOMI.slice(p - 1, p + 3).map((n, i) => `<div class="r${i ? '' : ' qui'}"><i>${p + i}</i>${n}</div>`).join('')}<div class="r"><i>…</i>altri ${13 - p - 3} passi</div></div>` : '';
+  el.innerHTML = `<div class="corpo">${sopra}<div class="colonne"><div class="sx"><div class="titolo">${t}</div><p class="sotto">${s}</p>${punto}</div><div class="destra">${contenuto()}</div></div><div class="piede"><div class="posto">${ver === 'prima' && tipo === 'pc' ? '' : `<button type="button" class="vai" data-vai="1">Continua</button>`}</div></div></div>`;
+  if (ver === 'prima' && tipo === 'pc') { const d = el.querySelector('.destra'); d.insertAdjacentHTML('beforeend', '<div class="piede"><button type="button" class="vai" data-vai="1">Continua</button></div>'); el.querySelector('.corpo > .piede').remove(); }
+  el.classList.toggle('lungo', el.scrollHeight > el.clientHeight + 2);
+  el.scrollTop = su;
+}
+function linee() {
+  document.querySelectorAll('.linea').forEach(l => l.remove());
+  const el = document.getElementById('s-pc'), c = el.querySelector('.corpo'), d = el.querySelector('.destra');
+  const add = (cl, st) => { const l = document.createElement('div'); l.className = 'linea ' + cl; l.style.cssText = st; c.appendChild(l); };
+  const x = d.offsetLeft, y = d.offsetTop;
+  add('v', `left:${x}px;top:${y - 14}px;height:${c.offsetHeight - y}px`);
+  add('v', `left:${x + d.offsetWidth}px;top:${y - 14}px;height:${c.offsetHeight - y}px`);
+  add('o', `left:-20px;right:-20px;top:${y}px`);
+}
+function disegna(daCapo) {
+  schermo(s('s-pc'), 'pc', stato.versione); schermo(s('s-tel-dopo'), 'tel', 'dopo'); schermo(s('s-tel-prima'), 'tel', 'prima');
+  if (daCapo) ['s-pc', 's-tel-dopo', 's-tel-prima'].forEach(i => s(i).scrollTop = 0);
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === stato.versione));
+  document.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.p === stato.passo));
+  linee();
+}
+const s = id => document.getElementById(id);
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.v) { stato.versione = b.dataset.v; disegna(true); }
+  else if (b.dataset.p) { stato.passo = +b.dataset.p; disegna(true); }
+  else if (b.id === 'b-linee') { const on = s('s-pc').parentElement.classList.toggle('linee'); b.setAttribute('aria-pressed', on); }
+  else if (b.dataset.vai) { const g = [2, 3, 6], i = g.indexOf(stato.passo) + +b.dataset.vai; if (g[i]) { stato.passo = g[i]; disegna(true); } }
+  else if (b.dataset.g) { stato.scelte[b.dataset.g] = +b.dataset.i;
+    document.querySelectorAll(`[data-g="${b.dataset.g}"]`).forEach(x => { const on = x.dataset.i === b.dataset.i; x.classList.toggle('presa', on); x.setAttribute('aria-pressed', on); }); }
+});
+document.addEventListener('input', e => { const k = e.target.dataset.k; if (!k) return; stato.testi[k] = e.target.value; document.querySelectorAll(`[data-k="${k}"]`).forEach(x => { if (x !== e.target) x.value = e.target.value; }); });
+function misura() { const w = s('telaio-pc').clientWidth; s('s-pc').style.zoom = Math.min(1, w / 1444); }
+addEventListener('resize', misura); disegna(true); misura();
+</script>
+</body>
+</html>
