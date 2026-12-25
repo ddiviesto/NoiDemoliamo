@@ -15,7 +15,6 @@
 // parola in sfumatura lo mette TitoloPasso.
 // ============================================================
 
-import { useEffect } from 'react'
 import { TitoloPasso } from './PezziFlusso'
 import Link from 'next/link'
 import Marchio from '../../components/Marchio'
@@ -37,15 +36,6 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
   children: React.ReactNode
 }) {
   const pct = Math.round((passo / totale) * 100)
-
-  // iPhone: mentre si tira giù la pagina oltre la cima lo scorrimento è sotto
-  // zero, e lo spazio che si apre sopra la testata diventa blu (globals.css)
-  useEffect(() => {
-    const radice = document.documentElement
-    const segna = () => radice.classList.toggle('modulo-tirato', window.scrollY < 0)
-    window.addEventListener('scroll', segna, { passive: true })
-    return () => { window.removeEventListener('scroll', segna); radice.classList.remove('modulo-tirato') }
-  }, [])
 
   // "A che punto sei": il passo attuale e i tre successivi, poi quanti ne restano
   const daMostrare = passiEtichette?.slice(passo - 1, passo + 3) ?? []
@@ -88,7 +78,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
               resta ferma in cima (sticky) e ha un colore di fondo pieno. Senza,
               Safari di iOS 26 sfuma tutto quello che sta sotto all'orario e la
               testata si vede sfocata. Come nella pagina della pratica. */}
-          <div className="sm:hidden sticky top-0 z-30 -mx-7 -mt-7 mb-5 px-4 py-3 bg-[#1d4ed8] bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] flex items-center gap-3 text-white">
+          <div className="testata-ferma sm:hidden sticky top-0 z-30 -mx-7 -mt-7 mb-5 px-4 py-3 bg-[#1d4ed8] bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] flex items-center gap-3 text-white">
             <button
               onClick={onIndietro}
               aria-label="Torna indietro"

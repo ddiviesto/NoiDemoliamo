@@ -403,12 +403,17 @@ body {
    ============================================================ */
 .flusso-modulo { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
 /* ⭐ 25/12 (Davide, iPhone): tirando giù col dito, sopra la testata blu si
-   apriva uno spazio chiaro. Mentre si tira (classe messa da GuscioFlusso) lo
-   sfondo dietro la pagina è il blu della testata.
-   ⚠️ L'effetto elastico NON si spegne: provato e bocciato, la pagina si
-   bloccava di colpo. */
-@media (max-width: 639.98px) {
-  html.modulo-tirato:has(main.flusso-modulo) { background: #1d4ed8; }
+   apriva uno spazio chiaro. Questo pezzo di blu sta sempre lì sopra, fuori
+   dallo schermo, e scende insieme alla testata.
+   ⚠️ Provati e bocciati: spegnere l'effetto elastico (la pagina si blocca di
+   colpo) e cambiare lo sfondo mentre si scorre (trema tutto). */
+.testata-ferma::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 100%;
+  height: 60vh;
+  background: #1d4ed8;
+  pointer-events: none;
 }
 .flusso-destra, .passo-campi { display: flex; flex-direction: column; gap: 18px; }
 .flusso-destra > :has(> .piede-passo) { flex: 1; }
