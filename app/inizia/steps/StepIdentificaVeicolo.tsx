@@ -2,7 +2,9 @@
 
 import { useState } from 'react'
 import { ALIMENTAZIONI, Alimentazione, DatiVeicolo, TipoCambio, TipoMezzo } from '../../../types/pratica'
-import { CampoModulo, PiedePasso, SceltaPillola, classeCampo } from './PezziFlusso'
+import { CampoModulo, PiedePasso, classeCampo } from './PezziFlusso'
+import { CampoElenco } from './CampoElenco'
+import { FiguraSceltaAuto } from './FigureScelteAuto'
 import { CampoMarca } from './CampoMarca'
 
 interface Props {
@@ -23,6 +25,12 @@ interface Errors {
 // Mezzi per cui ha senso chiedere il tipo di cambio (per gli altri —
 // moto, ciclomotori, imbarcazioni, velivoli — la scelta non appare).
 const MEZZI_CON_CAMBIO: TipoMezzo[] = ['autovettura', 'minicar', 'furgone', 'pullman', 'camion', 'altro']
+
+const VOCI_CAMBIO: { valore: TipoCambio; nome: string; figura: React.ReactNode }[] = [
+  { valore: 'manuale', nome: 'Manuale', figura: <FiguraSceltaAuto tipo="manuale" /> },
+  { valore: 'automatico', nome: 'Automatico', figura: <FiguraSceltaAuto tipo="automatico" /> },
+]
+const VOCI_ALIMENTAZIONE = ALIMENTAZIONI.map(a => ({ ...a, figura: <FiguraSceltaAuto tipo={a.valore} /> }))
 
 export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
   const [errors, setErrors] = useState<Errors>({})
@@ -59,10 +67,10 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
 
   function validate(): Errors {
     const e: Errors = {}
-    if (!dati.anno.trim()) e.anno = "Inserisci l'anno"
-    if (!dati.km.trim()) e.km = 'Inserisci i km'
     if (!dati.marca.trim()) e.marca = 'Inserisci la marca'
     if (!dati.modello.trim()) e.modello = 'Inserisci il modello'
+    if (!dati.anno.trim()) e.anno = "Inserisci l'anno"
+    if (!dati.km.trim()) e.km = 'Inserisci i km'
     if (haCambio && !dati.tipoCambio) e.cambio = 'Scegli il tipo di cambio'
     if (!dati.alimentazione) e.alimentazione = "Scegli l'alimentazione"
     return e
@@ -83,8 +91,21 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
   return (
     <div className="passo-campi">
       <div className="passo-griglia">
-        {/* ⭐ 25/12 (mockup "spunti-modulo", punto 9, Davide): anno e km sono
-            due numeri corti, stanno affiancati come marca e modello */}
+        {/* ⭐ 25/12 (mockup "mockup-informazioni", Davide): sei campi tutti
+            uguali, tre righe da due. Prima marca e modello, poi anno e km,
+            poi cambio e alimentazione, che aprono un elenco. */}
+        <CampoModulo id="field-marca" label="Marca" errore={errors.marca}>
+          <CampoMarca tipo={dati.tipo} valore={dati.marca} errore={!!errors.marca} onCambia={v => update('marca', v)} />
+        </CampoModulo>
+        <CampoModulo id="field-modello" label="Modello" errore={errors.modello}>
+          <input
+            type="text"
+            value={dati.modello}
+            onChange={e => update('modello', e.target.value)}
+            placeholder="Es. Panda"
+            className={classeCampo(!!errors.modello)}
+          />
+        </CampoModulo>
         <CampoModulo id="field-anno" label="Immatricolazione" errore={errors.anno}>
           <input
             type="number"
@@ -106,50 +127,14 @@ export function StepIdentificaVeicolo({ dati, onUpdate, onNext }: Props) {
             className={classeCampo(!!errors.km)}
           />
         </CampoModulo>
-        <CampoModulo id="field-marca" label="Marca" errore={errors.marca}>
-          <CampoMarca tipo={dati.tipo} valore={dati.marca} errore={!!errors.marca} onCambia={v => update('marca', v)} />
-        </CampoModulo>
-        <CampoModulo id="field-modello" label="Modello" errore={errors.modello}>
-          <input
-            type="text"
-            value={dati.modello}
-            onChange={e => update('modello', e.target.value)}
-            placeholder="Es. Panda"
-            className={classeCampo(!!errors.modello)}
-          />
-        </CampoModulo>
-
-        {/* Cambio e alimentazione (⭐ 03/09, mockup A scelto da Davide):
-            righe a tutta larghezza con pillole uguali. ⭐ 25/12: il cambio
-            (solo mezzi che ce l'hanno) va a metà e metà, le sei
-            alimentazioni fanno due righe da tre. */}
         {haCambio && (
-          <CampoModulo id="field-cambio" label="Tipo di cambio" errore={errors.cambio} classe="col-span-2">
-            <div className="scelte-griglia scelte-griglia--due">
-              {(['manuale', 'automatico'] as const).map(v => (
-                <SceltaPillola
-                  key={v}
-                  label={v === 'manuale' ? 'Manuale' : 'Automatico'}
-                  presa={dati.tipoCambio === v}
-                  errore={!!errors.cambio}
-                  onClick={() => setCambio(v)}
-                />
-              ))}
-            </div>
+          <CampoModulo id="field-cambio" label="Tipo di cambio" errore={errors.cambio}>
+            <CampoElenco etichetta="Tipo di cambio" voci={VOCI_CAMBIO} valore={dati.tipoCambio} onScegli={setCambio} errore={!!errors.cambio} />
           </CampoModulo>
         )}
-        <CampoModulo id="field-alimentazione" label="Alimentazione" errore={errors.alimentazione} classe="col-span-2">
-          <div className="scelte-griglia">
-            {ALIMENTAZIONI.map(a => (
-              <SceltaPillola
-                key={a.valore}
-                label={a.nome}
-                presa={dati.alimentazione === a.valore}
-                errore={!!errors.alimentazione}
-                onClick={() => setAlimentazione(a.valore)}
-              />
-            ))}
-          </div>
+        {/* senza il cambio (moto, barche…) l'alimentazione prende tutta la riga */}
+        <CampoModulo id="field-alimentazione" label="Alimentazione" errore={errors.alimentazione} classe={haCambio ? undefined : 'col-span-2'}>
+          <CampoElenco etichetta="Alimentazione" voci={VOCI_ALIMENTAZIONE} valore={dati.alimentazione} onScegli={setAlimentazione} errore={!!errors.alimentazione} forma={haCambio ? 'largo' : 'pieno'} />
         </CampoModulo>
       </div>
 

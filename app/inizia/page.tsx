@@ -16,6 +16,7 @@ import { BOZZA_DEMOLIZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/
 import { SceltaRiga, InfoBadge, ErrorBadge, PiedePasso, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
 import { FiguraRisposta } from './steps/FigureRisposte'
 import { GuscioFlusso } from './steps/GuscioFlusso'
+import { FRASE_TU_E_NOI, TuENoi } from './steps/TuENoi'
 import { StepIntestazione } from './steps/StepIntestazione'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 
@@ -297,7 +298,7 @@ function getStepMeta(stepKey: string, tipo: TipoMezzo | null, tipoAltro?: string
       // con l'alimentazione dentro lo stesso passo.
       titoloBanner: 'Informazioni sul veicolo',
       titoloPagina: `Informazioni *${articoloSul(tipo, tipoAltro)}*`,
-      sottoPagina: veicoloHaCambio(tipo) ? 'Anno, km, marca, modello, cambio e alimentazione.' : 'Anno, km, marca, modello e alimentazione.',
+      sottoPagina: veicoloHaCambio(tipo) ? 'Marca, modello, anno, km, cambio e alimentazione.' : 'Marca, modello, anno, km e alimentazione.',
     }
   }
   if (stepKey === 'condizioni-veicolo') {
@@ -315,7 +316,7 @@ function getStepMeta(stepKey: string, tipo: TipoMezzo | null, tipoAltro?: string
     case 'indirizzo':
       return {
         icona: Icona,
-        titoloBanner: 'Indirizzo',
+        titoloBanner: 'Dove si trova',
         titoloPagina: `*Dove si trova* ${articolo(tipo, tipoAltro)}?`,
         sottoPagina: `Inserisci l'indirizzo esatto dove si trova fisicamente ${articolo(tipo, tipoAltro)}: il demolitore verrà lì a ritirarlo.`,
       }
@@ -402,7 +403,7 @@ const NOME_PASSO: Record<string, string> = {
   'societa-fallita': 'Società',
   'identifica-veicolo': 'Informazioni sul veicolo',
   'condizioni-veicolo': 'Condizioni',
-  indirizzo: 'Indirizzo',
+  indirizzo: 'Dove si trova',
   targa: 'Targa',
   foto: 'Foto',
   fermo: 'Fermo amministrativo',
@@ -887,22 +888,8 @@ export default function IniziaPage() {
       icona={<meta.icona />}
       onIndietro={idxCorrente > 0 ? back : () => router.push(utenteLoggato ? '/dashboard' : '/')}
       passiEtichette={steps.map(k => k === 'targa' ? testiPassoTarga(dati.intestazione, '').banner : NOME_PASSO[k] ?? k)}
-      lato={curStep === 'tipo-veicolo' ? (
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl p-3 mb-5 flex items-center gap-3">
-                <div className="w-11 h-11 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-200">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 12l2 2 4-4"/>
-                    <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.39 0 4.68.94 6.36 2.64"/>
-                  </svg>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-bold text-blue-900 leading-tight mb-0.5">Pensiamo a tutto noi</div>
-                  <div className="text-xs text-blue-800 leading-snug">
-                    In base alle tue risposte ti diremo quali documenti preparare.
-                  </div>
-                </div>
-              </div>
-      ) : undefined}
+      sottoTelefono={curStep === 'tipo-veicolo' ? FRASE_TU_E_NOI : undefined}
+      lato={curStep === 'tipo-veicolo' ? <TuENoi servizio="demolizione" /> : undefined}
     >
 
         {curStep === 'tipo-veicolo' && (

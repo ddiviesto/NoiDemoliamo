@@ -20,7 +20,7 @@ import Link from 'next/link'
 import Marchio from '../../components/Marchio'
 import { WhatsAppTestata, WhatsAppBarra } from '../../components/AiutoWhatsApp'
 
-export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, titolo, sotto, icona, onIndietro, lato, passiEtichette, children }: {
+export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, titolo, sotto, sottoTelefono, icona, onIndietro, lato, passiEtichette, children }: {
   servizio: string
   mezzo: string
   passo: number          // 1-based
@@ -28,6 +28,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
   titoloBanner: string
   titolo: string         // col *asterisco* sulla parola da evidenziare
   sotto?: string
+  sottoTelefono?: string        // se c'è, sul telefono sta al posto di `sotto`
   icona: React.ReactNode
   onIndietro: () => void
   lato?: React.ReactNode        // roba da mettere nella colonna di sinistra su PC (sul telefono va sopra il contenuto)
@@ -132,7 +133,7 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
               resta tutto incolonnato come prima. */}
           <div className="flex-1 flex flex-col sm:flex-row sm:gap-10">
             <div className="sm:flex-[0.95]">
-              <TitoloPasso titolo={titolo} sotto={sotto} />
+              <TitoloPasso titolo={titolo} sotto={sotto} sottoTelefono={sottoTelefono} />
 
               {/* l'avviso del passo: sul telefono resta qui sopra il contenuto,
                   su PC riempie la colonna di sinistra */}

@@ -530,7 +530,7 @@ C:\Progetto_NoiDemoliamo\
 
 ### Com'è impaginato un passo (`GuscioFlusso`)
 - **TELEFONO** (quasi tutto il traffico): card bianca a tutto schermo, **testata blu** con la freccia tonda e "Passo N di M", **fascetta azzurra** col servizio e il mezzo, barra di avanzamento sottile, titolo 21px.
-- **PC** (⭐ impianto "senza scatola" + due colonne, 19/08): niente card. Fondo **lilla con gli aloni** come la home, **isola galleggiante** di vetro in cima (logo + pillolina "Richiesta demolizione/valutazione gratuita" + mezzo), riga con freccia tonda, barra sfumata blu-viola e "PASSO N DI M". Sotto, **due colonne** larghe in tutto 1120px: a **sinistra** il titolo 36px (parola tra `*asterischi*` in sfumatura blu-viola), la spiegazione, l'eventuale avviso del passo e **"A CHE PUNTO SEI"** (passo attuale + i tre successivi + "altri N passi"); a **destra** le scelte e il bottone.
+- **PC** (⭐ impianto "senza scatola" + due colonne, 19/08): niente card. Fondo **lilla con gli aloni** come la home, **isola galleggiante** di vetro in cima (logo + pillolina "Richiesta demolizione/valutazione gratuita" + mezzo), riga con freccia tonda, barra sfumata blu-viola e "PASSO N DI M". Sotto, **due colonne** larghe in tutto 1120px: a **sinistra** il titolo 36px (parola tra `*asterischi*` in sfumatura blu-viola), la spiegazione, l'eventuale avviso del passo e **"A CHE PUNTO SEI"** (passo attuale + i tre successivi + "altri N passi"; il passo dell'indirizzo si chiama **"Dove si trova"**, mai "Indirizzo": sembrerebbe la residenza del cliente); a **destra** le scelte e il bottone. ⭐ **Al passo 1 il messaggio "Tu compili il modulo, Noi facciamo il resto"** (25/12, Davide, `TuENoi`), senza riquadri: su PC due righe con le figure nella colonna di sinistra, sul telefono la frase "Tu compili il modulo, al resto pensiamo Noi." sotto il titolo. In valutazione la seconda riga dice "Valutazione e proposta, senza impegno.", senza certificati.
 - ⚠️ **Il blocco NON si centra in verticale**: ogni passo è alto diverso e il contenuto ballava su e giù cambiando passo. Parte sempre dallo stesso punto, in alto.
 - Su PC **nessun testo scende sotto i 13px** (le etichette delle tessere erano 10px) e i bottoni di pagina sono **pillole**, non barre a tutta colonna.
 - ⭐ **Allineamento dei passi** (25/12, mockup `modulo-allineato`, Davide): le regole sono in `CLAUDE.md`, le misure in `globals.css`. **"Continua" su PC sta vicino ai campi** (320px, stessa altezza nei passi normali): in fondo allo schermo è stato provato e bocciato ("è fastidioso"). Sul telefono resta fisso in fondo. Se manca una risposta e l'avviso è fuori dallo schermo, la pagina ci va da sola. Nell'ultimo passo vantaggi e termini stanno sopra al bottone.
@@ -542,7 +542,7 @@ C:\Progetto_NoiDemoliamo\
 1b QUANTO VORRESTI RICAVARE (22/11, solo qui: vedi sotto)
 2  INTESTAZIONE (stesse 6 opzioni e stesso sottotitolo della demolizione)
 2b RAMO EREDI · 2c RAMO SOCIETÀ FALLITA                [come in demolizione]
-3  INFORMAZIONI SUL VEICOLO (anno, km, marca, modello, cambio, ALIMENTAZIONE)
+3  INFORMAZIONI SUL VEICOLO (marca, modello, anno, km, cambio, ALIMENTAZIONE)
 4  CONDIZIONI
 5  DOVE SI TROVA (senza spazio carro attrezzi: serve al ritiro, non alla valutazione)
 6  TARGA E CODICE FISCALE (come in demolizione)
@@ -560,7 +560,7 @@ Usa gli **stessi componenti** della demolizione (`StepTipoVeicolo`, `StepIntesta
 2  INTESTAZIONE (6 opzioni → deriva la casistica)
 2b RAMO EREDI (solo rinuncia sì/no)                    [solo deceduto]
 2c RAMO SOCIETÀ FALLITA                                [solo società]
-3  INFORMAZIONI SUL VEICOLO (anno, km, marca, modello, tipo di cambio per i mezzi che ce l'hanno, ALIMENTAZIONE)
+3  INFORMAZIONI SUL VEICOLO (marca, modello, anno, km, tipo di cambio per i mezzi che ce l'hanno, ALIMENTAZIONE)
 4  CONDIZIONI (Va in moto? · Cammina? · incidentata · parti mancanti + note)
 5  INDIRIZZO + SPAZIO CARRO ATTREZZI
 6  TARGA E CODICE FISCALE nella stessa scheda (25/12, Davide): targa · codice fiscale (partita IVA per le società,
@@ -875,8 +875,8 @@ Una sola famiglia di card ovunque:
 - ⭐ **Tipo di veicolo** (25/12, Davide): dieci pillole su due colonne con la figura del mezzo. "Altro mezzo" apre il campo sotto e, ripremuto, lo richiude in modo morbido
 - **Figure**: 48x32 a grandezza vera, linee di 2 punti, blu e celeste (`FigureMezzi`, `FigureIntestazione`, `FigureRisposte`; colori in `.figura-mezzo`). Risposte uguali hanno la stessa figura in tutti i passi ("non lo so" la lente, la denuncia il foglio con lo scudo)
 - **Sul telefono le scelte con l'etichetta lunga si incolonnano** (`.scelte-fila`), quelle corte restano affiancate (`--sempre`): in riga diventavano ovali alti e strizzati
-- ⭐ **Scelte in GRIGLIA** (`.scelte-griglia`, 03/09, mockup A): quando le scelte sono tante (cambio e alimentazione nel passo "Informazioni sul veicolo") le pillole stanno in una **griglia a tre colonne, tutte della stessa misura**: le sei alimentazioni fanno due righe da tre. Con due scelte sole (il cambio) sono **metà e metà** (`--due`, 25/12): la riga è sempre piena. Davide non vuole pillole che si allargano da sole quando restano ultime
-- ⭐ **Anno e chilometri affiancati** (25/12, Davide): "Immatricolazione" e "Chilometri" sulla stessa riga, come marca e modello, anche sul telefono. Restano obbligatori tutti e due
+- ⭐ **"Informazioni sul veicolo": SEI CAMPI TUTTI UGUALI** (25/12, Davide, mockup `mockup-informazioni`): tre righe da due, anche sul telefono, in quest'ordine: marca e modello, immatricolazione e chilometri, tipo di cambio e alimentazione. Una forma sola in tutta la schermata. Restano obbligatori tutti. I mezzi senza cambio hanno l'alimentazione a tutta riga
+- ⭐ **Campo che apre un elenco** (`CampoElenco`, 25/12, Davide): cambio e alimentazione. Chiuso è un campo come gli altri, aperto mostra le voci con la figura (`FigureScelteAuto`: pomello con le marce per il manuale, la A per l'automatico). **Su PC** l'elenco sta sotto il campo: stretto per il cambio, largo quanto le due colonne con tre voci per riga per l'alimentazione. **Sul telefono** sale dal basso e, scegliendo o toccando fuori, **scende liscio, mai di scatto**
 - ⭐ **Marca suggerita** (25/12, Davide; `CampoMarca.tsx`, elenchi in `lib/marche.ts`): mentre si scrive escono al massimo 4 marche, secondo il tipo di mezzo. È un aiuto, non un obbligo: si può sempre scriverne una fuori elenco. Uscendo dal campo "fiat" diventa "Fiat". L'elenco si apre **sopra** la pagina e non sposta i campi
 - I pezzi stanno in **un posto solo**: `CampoModulo`, `SceltaPillola`, `SceltaRiga` e `classeCampo` in `app/inizia/steps/PezziFlusso.tsx`, la veste in `globals.css`. Si cambiano lì e cambiano in tutti e due i flussi
 - ⚠️ **L'admin non usa queste classi**: lì i campi restano compatti da gestionale

@@ -40,6 +40,7 @@ import { BOZZA_VALUTAZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/
 import { CampoModulo, ErrorBadge, InfoBadge, PiedePasso, SceltaPillola, SceltaRiga, classeCampo } from '../inizia/steps/PezziFlusso'
 import { FiguraRisposta } from '../inizia/steps/FigureRisposte'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
+import { FRASE_TU_E_NOI, TuENoi } from '../inizia/steps/TuENoi'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
 import { PassoPrezzo, SCELTA_VALUTAZIONE } from './PassoPrezzo'
@@ -92,7 +93,7 @@ function metaDi(passo: Passo, tipo: TipoMezzo | null, tipoAltro: string, intesta
     case 'societa-fallita':
       return { banner: 'Società', titolo: 'La società è *fallita o in liquidazione giudiziale*?', sotto: 'Ci serve per preparare i documenti corretti.' }
     case 'identifica':
-      return { banner: 'Informazioni sul veicolo', titolo: `Informazioni *${articoloSul(tipo, tipoAltro)}*`, sotto: veicoloHaCambio(tipo) ? 'Anno, km, marca, modello, cambio e alimentazione.' : 'Anno, km, marca, modello e alimentazione.' }
+      return { banner: 'Informazioni sul veicolo', titolo: `Informazioni *${articoloSul(tipo, tipoAltro)}*`, sotto: veicoloHaCambio(tipo) ? 'Marca, modello, anno, km, cambio e alimentazione.' : 'Marca, modello, anno, km e alimentazione.' }
     case 'condizioni':
       return { banner: 'Condizioni', titolo: `In che *condizioni* è ${art}?`, sotto: 'Rispondi alle 4 domande, ti bastano pochi secondi.' }
     case 'indirizzo':
@@ -400,6 +401,8 @@ export default function VendiAuto() {
       titoloBanner={meta.banner}
       titolo={meta.titolo}
       sotto={meta.sotto}
+      sottoTelefono={passo === 'tipo-veicolo' ? FRASE_TU_E_NOI : undefined}
+      lato={passo === 'tipo-veicolo' ? <TuENoi servizio="valutazione" /> : undefined}
       onIndietro={indietro}
       passiEtichette={passi.map(k => k === 'targa' ? testiPassoTarga(intestazione, '').banner : ETICHETTE[k])}
       icona={<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01" /></svg>}

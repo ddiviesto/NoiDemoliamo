@@ -169,13 +169,17 @@ export function BarraAvanzamento({ percento }: { percento: number }) {
  * Titolo del passo: le parti tra *asterischi* diventano blu sul telefono e
  * in SFUMATURA blu-viola su PC (regola in globals.css, .flusso-titolo .parola).
  */
-export function TitoloPasso({ titolo, sotto }: { titolo: string; sotto?: string }) {
+// `sottoTelefono`: se c'è, sul telefono prende il posto di `sotto` (la parte
+// tra *asterischi* è in blu)
+export function TitoloPasso({ titolo, sotto, sottoTelefono }: { titolo: string; sotto?: string; sottoTelefono?: string }) {
+  const veste = 'text-[14px] sm:text-[16px] text-gray-700 leading-relaxed mb-[22px] sm:mb-7 sm:max-w-[560px]'
   return (
     <>
       <h1 className="flusso-titolo text-[21px] sm:text-[33px] font-extrabold text-[#0F172A] tracking-[-0.1px] sm:tracking-[-0.2px] leading-tight mb-1 sm:mb-3">
         {titolo.split('*').map((p, i) => (i % 2 === 1 ? <span key={i} className="parola" style={{ color: '#1D4ED8' }}>{p}</span> : p))}
       </h1>
-      {sotto && <p className="text-[14px] sm:text-[16px] text-gray-700 leading-relaxed mb-[22px] sm:mb-7 sm:max-w-[560px]">{sotto}</p>}
+      {sottoTelefono && <p className={`${veste} sm:hidden`}>{sottoTelefono.split('*').map((p, i) => (i % 2 === 1 ? <b key={i} className="font-bold text-[#1D4ED8]">{p}</b> : p))}</p>}
+      {sotto && <p className={`${veste}${sottoTelefono ? ' max-sm:hidden' : ''}`}>{sotto}</p>}
     </>
   )
 }

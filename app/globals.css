@@ -330,6 +330,68 @@ body {
 .marche-elenco li + li { border-top: 1px solid #EEF2F8; }
 .marche-elenco li:hover, .marche-elenco li[aria-selected="true"] { background: #EFF6FF; }
 
+/* IL CAMPO CHE APRE UN ELENCO (CampoElenco, ⭐ 25/12, mockup
+   "mockup-informazioni", Davide): chiuso è un campo come gli altri. Su PC
+   l'elenco sta sotto il campo, sul telefono sale dal basso e scende liscio. */
+.campo-elenco { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: left; cursor: pointer; }
+.campo-elenco > svg { flex: none; color: #64748B; transition: transform .18s; }
+.campo-elenco[aria-expanded="true"] { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+.campo-elenco[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.campo-elenco--vuoto { color: #6B7280; }
+.elenco-scelte {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  padding: 6px;
+  background: #fff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 22px;
+  box-shadow: 0 14px 34px rgba(15, 27, 51, .16);
+  animation: elenco-apre .16s ease-out;
+}
+.elenco-scelte button { display: flex; align-items: center; gap: 12px; width: 100%; height: 42px; padding: 0 14px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #1E293B; text-align: left; cursor: pointer; }
+.elenco-scelte button:hover { background: #F1F6FF; }
+.elenco-scelte button[aria-selected="true"] { background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
+.elenco-scelte button:focus-visible { outline: 2px solid #60A5FA; outline-offset: -2px; }
+.elenco-scelte [aria-selected="true"] .figura-mezzo { --linea: #1D4ED8; --corpo: #93BBFB; }
+.elenco-spunta { flex: none; margin-left: auto; color: #2563EB; }
+/* largo: parte dalla colonna di sinistra (10px è lo spazio tra le colonne) */
+.elenco-scelte--largo { left: auto; width: calc(200% + 10px); }
+.elenco-scelte--largo, .elenco-scelte--pieno { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 8px; }
+.elenco-scelte--largo button, .elenco-scelte--pieno button { height: 48px; }
+.elenco-scelte--chiude { pointer-events: none; animation: elenco-svanisce .14s ease-in forwards; }
+.elenco-scelte--telefono {
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  z-index: 101;
+  max-height: 85dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px 24px max(26px, env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  animation: foglio-sale .24s cubic-bezier(.2, .8, .2, 1);
+}
+.elenco-scelte--telefono button { height: 50px; padding: 0 4px; border-radius: 0; font-size: 16px; }
+.elenco-scelte--telefono button + button { border-top: 1px solid #EEF2F8; }
+.elenco-scelte--telefono button:hover, .elenco-scelte--telefono button[aria-selected="true"] { background: none; }
+.elenco-scelte--telefono.elenco-scelte--chiude { animation: foglio-scende .3s cubic-bezier(.4, 0, .6, 1) forwards; }
+.elenco-titolo { margin-bottom: 8px; padding: 0 4px; font-size: 17px; font-weight: 700; color: #0F172A; }
+.elenco-velo { position: fixed; inset: 0; z-index: 100; background: rgba(15, 27, 51, .38); touch-action: none; animation: velo-entra .2s ease-out; }
+.elenco-velo--chiude { pointer-events: none; animation: velo-esce .3s ease-in-out forwards; }
+@keyframes elenco-apre { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes elenco-svanisce { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes foglio-sale { from { transform: translateY(100%); } }
+@keyframes foglio-scende { to { transform: translateY(100%); } }
+@keyframes velo-entra { from { opacity: 0; } }
+@keyframes velo-esce { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .elenco-scelte, .elenco-velo { animation: none !important; }
+}
+
 /* ============================================================
    L'ALLINEAMENTO DEL MODULO (⭐ 25/12, mockup "modulo-allineato", Davide)
    Tutti i passi usano queste misure, nessun passo ha le sue:
@@ -413,6 +475,7 @@ body {
 .mezzo--preso .mezzo-spunta { opacity: 1; }
 
 .figura-mezzo { display: block; flex: none; width: 48px; height: 32px; --linea: #1E3A6E; --corpo: #CFE0FC; }
+.figura-mezzo--quadrata { width: 26px; height: 26px; }
 .figura-mezzo * { fill: none; stroke: var(--linea); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
 .figura-mezzo .c { fill: var(--corpo); }
 .figura-mezzo .v { fill: #fff; stroke: none; }
@@ -420,6 +483,19 @@ body {
 .figura-mezzo .m { fill: var(--linea); stroke: none; }
 .figura-mezzo .t { stroke-dasharray: 3 4; }
 .mezzo--preso .figura-mezzo { --linea: #1D4ED8; --corpo: #93BBFB; }
+
+/* "Tu compili, Noi facciamo il resto" al passo 1 (TuENoi.tsx): solo PC */
+.tu-e-noi { display: none; }
+@media (min-width: 640px) {
+  .tu-e-noi { position: relative; display: grid; gap: 22px; }
+  .tu-e-noi > div { display: flex; align-items: center; gap: 16px; }
+  .tu-e-noi .figura-mezzo { width: 44px; height: 44px; }
+  .tu-e-noi p { font-size: 14px; line-height: 20px; color: #5B6779; }
+  .tu-e-noi b { display: block; font-size: 16px; line-height: 23px; font-weight: 700; color: #0F172A; }
+  .tu-e-noi > div:last-child b { color: #1D4ED8; }
+  /* i puntini che uniscono le due figure */
+  .tu-e-noi::before { content: ""; position: absolute; left: 21px; top: 46px; height: 18px; border-left: 2px dotted #93B4F5; }
+}
 
 /* PASSO 2 e scelte con la spiegazione (SceltaRiga, ⭐ 25/12, mockup
    "mockup-intestazione" A): una per riga, tutte alte uguali */
