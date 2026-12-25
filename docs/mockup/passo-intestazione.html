@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il passo 2: a chi è intestata?</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;800&family=Radio+Canada+Big:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Radio Canada Big',Arial,sans-serif;color:#0F172A;background:#fff;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #2563EB;outline-offset:3px}
+/* comandi del mockup */
+.cmd{position:sticky;top:0;z-index:50;background:#0F1B33;color:#fff;display:flex;flex-wrap:wrap;gap:10px 26px;padding:12px 24px;align-items:center}
+.cmd div{display:flex;align-items:center;gap:6px}.cmd span{font-size:13px;color:#B9C6DE;margin-right:4px}
+.cmd button{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;color:#DCE6F7;border:1px solid #33456B}
+.cmd button[aria-pressed=true]{background:#fff;color:#0F1B33;border-color:#fff}
+.dice{padding:14px 24px;font-size:15px;line-height:1.5;color:#334155;border-bottom:1px solid #E5E9F2;min-height:74px}.dice b{color:#0F172A}
+/* pagina finta */
+.scena{padding:24px 28px 60px;min-height:760px;background:radial-gradient(900px 460px at 12% -6%,#E4ECFF 0%,rgba(228,236,255,0) 62%),radial-gradient(820px 480px at 92% 24%,#E9E3FF 0%,rgba(233,227,255,0) 62%),radial-gradient(900px 520px at 30% 104%,#DED6FB 0%,rgba(222,214,251,0) 66%),#F5F3FE}
+.foglio{max-width:1120px;margin:0 auto}
+.isola{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:0 10px 30px rgba(30,41,90,.10);margin-bottom:22px}
+.logo{font-family:Outfit;font-size:20px;font-weight:500;letter-spacing:-.3px}.logo b{font-weight:800}
+.isola i{font-style:normal;font-size:13px;font-weight:700;color:#1D4ED8;background:#EFF6FF;border:1px solid #DBEAFE;border-radius:999px;padding:7px 14px}
+.riga{display:flex;align-items:center;gap:16px;margin-bottom:22px}.riga u{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 3px 10px rgba(30,41,90,.12);display:grid;place-items:center;text-decoration:none}
+.riga p{flex:1;height:5px;border-radius:9px;background:linear-gradient(90deg,#2563EB,#7C3AED) 0/8% 100% no-repeat,#E2E0EE}.riga em{font-style:normal;font-size:13px;font-weight:700;color:#66738C}
+.due{display:flex;gap:40px}.sx{flex:.95}.dx{flex:1.05;min-width:0;display:flex;flex-direction:column;min-height:524px}
+h1{font-size:33px;line-height:1.25;letter-spacing:-.2px;font-weight:700;margin-top:-10px}h1 b{color:#1D4ED8}
+.sotto{font-size:16px;color:#374151;margin:12px 0 28px}
+.nota{border:1px solid #BFDBFE;background:#EFF6FF;border-radius:16px;padding:14px 18px;font-size:14px;line-height:1.45;color:#1E3A8A}.nota b{display:block;font-size:15px}
+.scelte{position:relative}
+.cont{margin-top:auto;padding:14px 0 20px;text-align:center}
+.cont button{width:320px;height:50px;border-radius:999px;color:#fff;font-weight:600;font-size:15px;background:linear-gradient(90deg,#1d4ed8,#2563eb);box-shadow:0 8px 20px rgba(37,99,235,.28)}
+.avviso{font-size:14px;margin-top:14px;min-height:20px;color:#1F7A43}.avviso.no{color:#B91C1C}
+/* LE FIGURE: 48x32 a grandezza vera, linee di 2 punti esatti */
+.fig{width:48px;height:32px;display:block;flex:none;overflow:visible}
+.fig *{stroke-linecap:round;stroke-linejoin:round;stroke-width:2;stroke:var(--ink);fill:none;transition:fill .15s,stroke .15s}
+.fig .c{fill:var(--corpo)}.fig .v{fill:var(--vetro);stroke:none}.fig .r{fill:var(--ruota)}.fig .m,.fig .p{fill:var(--ink);stroke:none}
+.f1{--ink:#2B3B57;--corpo:#fff;--vetro:#2B3B57;--ruota:#fff}
+.f2{--ink:#1E3A6E;--corpo:#CFE0FC;--vetro:#fff;--ruota:#fff}
+.f1 .on,.f1.on{--ink:#1D4ED8;--vetro:#1D4ED8}
+.f2 .on,.f2.on{--ink:#1D4ED8;--corpo:#93BBFB;--vetro:#fff}
+
+.f2 .b{fill:var(--ink);stroke:none}
+.s{position:relative;background:#fff;border:1.5px solid #E2E8F0;color:#0F172A;text-align:left;transition:border-color .15s,background-color .15s,transform .1s;box-shadow:0 2px 6px rgba(15,27,51,.04);display:flex;align-items:center}
+.s:hover{border-color:#93C5FD;background:#F8FBFF}.s:active{transform:scale(.99)}
+.s.on{border-color:#2563EB;background:#EFF6FF;box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+.s b{display:block;font-weight:600;font-size:15px;line-height:20px;color:#334155}.s.on b{color:#1D4ED8}
+.s small{display:block;font-size:13.5px;line-height:18px;color:#55637A;margin-top:1px}.s.on small{color:#1E4E8C}
+.s .ok{margin-left:auto;flex:none;width:18px;height:18px;border-radius:50%;background:#2563EB;display:grid;place-items:center;opacity:0;transition:opacity .15s}.s.on .ok{opacity:1}
+.gA{display:grid;gap:10px;grid-auto-rows:1fr}.gA .s{gap:16px;min-height:64px;padding:8px 22px;border-radius:999px}
+.gB{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:1fr}.gB .s{flex-direction:column;align-items:flex-start;gap:10px;min-height:138px;padding:16px 18px;border-radius:20px}.gB .s .ok{position:absolute;top:16px;right:16px}
+.gC{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gC .s{gap:14px;height:58px;padding:0 18px;border-radius:999px}.gC b{line-height:18px;font-size:14.5px}
+.spiega{min-height:48px;margin-top:16px;padding:13px 18px;border-radius:14px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;font-size:14px;line-height:20px;transition:opacity .2s;opacity:0}.spiega.si{opacity:1}
+.g0{display:grid;gap:10px}.o{display:flex;align-items:center;gap:12px;text-align:left;min-height:92px;padding:14px;border:2px solid #D7DCE5;border-radius:13px;background:#fff;transition:opacity .15s}
+.o i{width:42px;height:42px;border-radius:12px;background:#DBEAFE;color:#2563EB;display:grid;place-items:center;flex:none}.o span{flex:1}.o b{display:block;font-size:15px;font-weight:700}.o small{font-size:13.5px;color:#4B5563}.o u{width:24px;height:24px;border-radius:50%;border:2px solid #D1D5DB;flex:none}
+.g0:has(.on) .o:not(.on){opacity:.7}.o.on{border-color:#1D4ED8;background:#EFF6FF}.o.on i{background:#2563EB;color:#fff}.o.on u{border:7px solid #2563EB}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.punti{margin-top:26px;padding-top:22px;border-top:1px solid #E2E0EE;font-size:14px;color:#7C8AA5;line-height:31px}.punti b{color:#0F1B33;display:block}
+/* telefono */
+.tel .scena{background:#E9EDF5;padding:28px 0 60px}
+.tel .foglio{width:390px;max-width:100%;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 20px 50px rgba(15,27,51,.18);height:760px;display:flex;flex-direction:column}
+.stretto .foglio{width:360px}
+.tel .isola{border-radius:0;height:64px;margin:0;background:linear-gradient(90deg,#1d4ed8,#2563eb);box-shadow:none;color:#fff;justify-content:center}.tel .isola i{display:none}.tel .logo{font-family:inherit;font-size:14px;font-weight:700}.tel .logo b{font-weight:700}
+.tel .riga{margin:24px 28px 20px}.tel .riga u,.tel .riga em{display:none}
+.tel .due{display:block;flex:1;padding:0 28px;position:relative}.tel .nota{display:none}
+.tel h1{font-size:21px;margin:0 0 4px}.tel .sotto{font-size:14px;margin:0 0 22px}
+.tel .dx{display:block;min-height:0}.tel .cont{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #E5E7EB;padding:12px 28px 18px;background:#fff}.tel .cont button{width:100%}
+
+.tel .punti{display:none}.tel .gA,.tel .gB{gap:8px;grid-template-columns:1fr}
+.tel .gA .s,.tel .gB .s{flex-direction:row;align-items:center;gap:12px;min-height:66px;padding:7px 14px 7px 12px;border-radius:20px}.tel .s b{font-size:14px;line-height:18px}.tel .s small{font-size:13px;line-height:17px}
+.tel .gB .s .ok,.tel .s .ok{position:absolute;top:-6px;right:14px}
+.tel .gC{grid-template-columns:1fr;gap:8px}.tel .gC .s{height:48px;padding:0 14px;gap:12px}.tel .spiega{margin-top:12px;font-size:13px;padding:9px 14px;min-height:0}
+.tel .due{overflow-y:auto;padding-bottom:110px}.tel .foglio{position:relative}.tel .cont{position:absolute}.tel .due{position:static}
+.gC .s .ok{position:absolute;top:-6px;right:16px}.due{scrollbar-width:none}.dx{position:relative}.avviso{position:absolute;bottom:-14px;left:0;right:0;margin:0!important;text-align:center}.tel .avviso{bottom:84px;z-index:2}.tel .dx{position:static}
+</style></head><body>
+<div class="cmd"><div id="cV"><span>Versione</span></div><div id="cD"><span>Schermo</span></div></div>
+<div class="dice" id="dice"></div>
+<div class="scena"><div class="foglio">
+<div class="isola"><div class="logo">Noi<b>Demoliamo</b></div><i>Richiesta Demolizione Gratuita</i></div>
+<div class="riga"><u><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F1B33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></u><p style="background-size:17% 100%"></p><em>PASSO 2 DI 12</em></div>
+<div class="due"><div class="sx"><h1>A chi è <b>intestata</b> l'autovettura?</h1><p class="sotto">Scegli in base a chi risulta proprietario sui documenti.</p><div class="punti"><b>2. Intestazione</b>3. Informazioni sul veicolo<br>4. Condizioni<br>5. Indirizzo</div></div>
+<div class="dx"><div id="scelte" class="f2"></div><p class="avviso" id="avviso" role="status"></p><div class="cont"><button id="vai">Continua</button></div></div></div>
+</div></div>
+<script>
+const K=[{"k":"me","n":"A un privato cittadino","d":"Il proprietario è una persona, non un'azienda","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\" /><circle cx=\"12\" cy=\"7\" r=\"4\" /></svg>"},{"k":"societa","n":"A una società o azienda","d":"Mezzo intestato a una ditta con partita IVA","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"2\" width=\"16\" height=\"20\" rx=\"1\" /><line x1=\"9\" y1=\"7\" x2=\"10\" y2=\"7\" /><line x1=\"14\" y1=\"7\" x2=\"15\" y2=\"7\" /><line x1=\"9\" y1=\"11\" x2=\"10\" y2=\"11\" /><line x1=\"14\" y1=\"11\" x2=\"15\" y2=\"11\" /><path d=\"M9 22v-4h6v4\" /></svg>"},{"k":"deceduto","n":"A una persona deceduta","d":"Il proprietario è venuto a mancare","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 2048 2048\" fill=\"currentColor\"><path d=\"M1504 128q113 0 212 43t173 116t116 173t43 212q0 109-41 209t-118 176l-865 864l-865-864Q83 981 42 881T0 672q0-112 42-211t117-173t173-117t212-43q83 0 148 19t120 52t106 81t106 103q55-56 105-103t106-80t121-53t148-19m294 838q59-59 90-135t31-159q0-87-32-162t-88-131t-132-87t-163-32q-84 0-149 26t-120 70t-105 97t-106 111q-54-54-105-109t-106-99t-121-72t-148-28q-86 0-162 32t-132 89t-89 133t-33 162q0 83 31 159t91 135l774 774z\" /></svg>"},{"k":"associazione","n":"A un'associazione","d":"Mezzo intestato a un ente o associazione","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"9\" cy=\"7\" r=\"3\" /><circle cx=\"17\" cy=\"7\" r=\"3\" /><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2\" /><path d=\"M19 15a4 4 0 0 1 3 4v2\" /></svg>"},{"k":"altra_persona","n":"Passaggio di proprietà non completato","d":"Non risulto proprietario sui documenti","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 3h5v5\" /><path d=\"M21 3l-7 7\" /><path d=\"M8 21H3v-5\" /><path d=\"M3 21l7-7\" /></svg>"},{"k":"targhe_straniere","n":"Il mezzo ha targhe straniere","d":"Veicolo immatricolato all'estero","o":"<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\" /><path d=\"M2 12h20\" /><path d=\"M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20\" /></svg>"}],F={"me":"<circle class=\"c\" cx=\"24\" cy=\"9\" r=\"6\"/><path class=\"c\" d=\"M11 29v-1a9 9 0 0 1 9-9h8a9 9 0 0 1 9 9v1z\"/>","societa":"<path class=\"c\" d=\"M26 29V13h12a2 2 0 0 1 2 2v14z\"/><path class=\"c\" d=\"M8 29V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v24z\"/><path class=\"v\" d=\"M12 8h4v4h-4zM18 8h4v4h-4zM12 15h4v4h-4zM18 15h4v4h-4zM30 18h6v4h-6z\"/><path class=\"l\" d=\"M3 29h42M17 29v-5\"/>","deceduto":"<path class=\"c\" d=\"M24 28L12.500 16.500a7 7 0 0 1 9.900-9.900L24 8.200l1.600-1.600a7 7 0 0 1 9.900 9.900z\"/>","associazione":"<circle class=\"c\" cx=\"11\" cy=\"12\" r=\"4\"/><circle class=\"c\" cx=\"37\" cy=\"12\" r=\"4\"/><path class=\"c\" d=\"M3 29v-2a6 6 0 0 1 6-6h7v8zM45 29v-2a6 6 0 0 0-6-6h-7v8z\"/><circle class=\"c\" cx=\"24\" cy=\"8\" r=\"5\"/><path class=\"c\" d=\"M14 29v-3a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v3z\"/>","altra_persona":"<path class=\"c\" d=\"M5 29V5a2 2 0 0 1 2-2h11l6 6v18a2 2 0 0 1-2 2z\"/><path class=\"l\" d=\"M10 15h9M10 21h6M29 16h2M35 16h2M40 11l5 5-5 5\"/>","targhe_straniere":"<rect class=\"c\" x=\"3\" y=\"8\" width=\"42\" height=\"17\" rx=\"3\"/><path class=\"b\" d=\"M6 8h5v17H6a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z\"/><path class=\"l\" d=\"M17 20l3-7 3 7M30 13h6l-6 7h6\"/>"};
+const s={v:'A',d:innerWidth<700?'tel':'pc',k:'me'};
+const fig=k=>'<svg class="fig" viewBox="0 0 48 32" aria-hidden="true">'+F[k]+'</svg>',ok='<i class="ok"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i>';
+const testi={O:'<b>Com\'è oggi.</b> Sei riquadri alti: Continua finisce più in basso che negli altri passi. Dopo la scelta gli altri sbiadiscono e si leggono peggio.',
+A:'<b>A. Righe con la spiegazione.</b> Lo stile del primo passo, una scelta per riga con la spiegazione sotto il nome. Righe più basse: Continua torna alla stessa altezza degli altri passi. Niente sbiadisce.',
+B:'<b>B. Due colonne.</b> Sei riquadri su due colonne, la figura in alto e il testo sotto. Sul telefono diventano righe, come nella A.',
+C:'<b>C. Solo i nomi.</b> Pillole identiche al primo passo, le più compatte. La spiegazione compare sotto, solo per la scelta fatta.'};
+function crea(){const g=document.getElementById('scelte');let h='';
+if(s.v==='O')h='<div class="g0">'+K.map(x=>'<button type="button" class="o" data-k="'+x.k+'"><i>'+x.o+'</i><span><b>'+x.n+'</b><small>'+x.d+'</small></span><u></u></button>').join('')+'</div>';
+else h='<div class="g'+s.v+'">'+K.map(x=>'<button type="button" class="s" data-k="'+x.k+'">'+fig(x.k)+'<span><b>'+x.n+'</b>'+(s.v==='C'?'':'<small>'+x.d+'</small>')+'</span>'+ok+'</button>').join('')+'</div>'+(s.v==='C'?'<p class="spiega" id="sp"></p>':'');
+g.innerHTML=h;document.body.className=s.d==='pc'?'':'tel'+(s.d==='str'?' stretto':'');document.getElementById('dice').innerHTML=testi[s.v];segna();
+for(const [id,k,l] of [['cV','v',[['O','Oggi'],['A','A. Righe'],['B','B. Due colonne'],['C','C. Solo i nomi']]],['cD','d',[['pc','PC'],['tel','Telefono'],['str','Telefono stretto']]]]){const c=document.getElementById(id);c.querySelectorAll('button').forEach(b=>b.remove());l.forEach(([v,n])=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',s[k]===v);b.onclick=()=>{s[k]=v;crea()};c.append(b)})}}
+function segna(){document.querySelectorAll('[data-k]').forEach(b=>{const p=b.dataset.k===s.k;b.classList.toggle('on',p);b.setAttribute('aria-pressed',p)});const sp=document.getElementById('sp');if(sp){const x=K.find(x=>x.k===s.k);sp.textContent=x?x.d+'.':'';sp.classList.toggle('si',!!x)}document.getElementById('avviso').textContent=''}
+document.getElementById('scelte').onclick=e=>{const b=e.target.closest('[data-k]');if(b){s.k=b.dataset.k;segna()}};
+document.getElementById('vai').onclick=()=>{document.getElementById('avviso').textContent='Si va avanti con: '+K.find(x=>x.k===s.k).n};
+crea();
+</script></body></html>

@@ -10,45 +10,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-// ⭐ 28/07 sera (mockup B): `uniforme` = tutti i riquadri della lista alla
-// stessa altezza (quella del più alto coi testi a capo) — niente più riquadro
-// che spicca perché il suo titolo va su due righe
-export function RuoloButton({ iconSvg, label, sub, selected, onClick, errorBorder, uniforme }: { iconSvg: React.ReactNode; label: string; sub: string; selected: boolean; onClick: () => void; errorBorder?: boolean; uniforme?: boolean }) {
-  // Opzione più "solida" e leggibile: bordo netto, icona grande, titolo scuro protagonista.
-  // La selezionata è inconfondibile: bordo blu pieno, sfondo azzurro, icona blu piena.
-  // ⭐ 07/11 (mockup B1, Davide): al passaggio del mouse la casella prende il
-  // fondo azzurro della selezione e il bordo celeste pieno (il blu pieno e la
-  // spunta restano solo della scelta); prima era un velo azzurro al 40% che sul
-  // lilla della pagina sembrava lilla
-  // ⭐ 07/11 (mockup B, Davide): dopo una scelta le altre caselle si
-  // affievoliscono e al passaggio tornano piene col solo bordo celeste; la
-  // veste del passaggio sta in globals.css (.scelta, .scelta--presa)
-  const baseBg = selected ? 'bg-[#EFF6FF]' : 'bg-white'
-  const borderStyle: React.CSSProperties = selected
-    ? { border: '2px solid #1D4ED8', boxShadow: '0 2px 8px rgba(37,99,235,0.12)' }
-    : errorBorder
-      ? { border: '2px solid #FCA5A5' }
-      : { border: '2px solid #D7DCE5' }
-  return (
-    <button onClick={onClick} className={`scelta${selected ? ' scelta--presa' : ''} w-full flex items-center gap-3 p-3.5 rounded-[13px] text-left transition-all active:scale-[0.995] ${baseBg}`} style={{ ...borderStyle, minHeight: uniforme ? 92 : undefined }}>
-      <div className={`w-[42px] h-[42px] rounded-xl flex items-center justify-center flex-shrink-0 ${selected ? 'bg-blue-600 text-white' : 'bg-[#DBEAFE] text-blue-600'}`}>
-        {iconSvg}
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="font-bold text-[15px] leading-snug" style={{ color: '#0F172A' }}>{label}</div>
-        <div className="text-[13.5px] mt-0.5" style={{ color: selected ? '#1E4E8C' : '#4B5563' }}>{sub}</div>
-      </div>
-      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${selected ? 'border-blue-600 bg-blue-600' : 'border-gray-300 bg-white'}`}>
-        {selected && (
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        )}
-      </div>
-    </button>
-  )
-}
-
 // ============================================================
 // IL CAMPO DA COMPILARE (⭐ 24/08, mockup B approvato)
 // Etichetta piccola FUORI, pillola bianca sotto. Prima era un riquadro
@@ -72,6 +33,39 @@ export function CampoModulo({ id, label, aiuto, aiutoTipo, errore, classe, child
         ? <span className="campo-aiuto campo-aiuto--errore">{errore}</span>
         : aiuto && <span className={`campo-aiuto${aiutoTipo ? ' campo-aiuto--' + aiutoTipo : ''}`}>{aiuto}</span>}
     </div>
+  )
+}
+
+/** La spunta tonda delle righe (si vede solo sulla riga scelta) */
+export function SpuntaRiga() {
+  return (
+    <i className="mezzo-spunta">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+    </i>
+  )
+}
+
+/**
+ * SCELTA A RIGA (⭐ 25/12, mockup "mockup-intestazione" A, Davide): pillola
+ * larga con figura a due toni, nome e spiegazione sotto. È la scelta di tutti
+ * i passi con la spiegazione (ha preso il posto di RuoloButton). Le righe stanno in
+ * un div `scelte-righe` (tutte alte uguali). Dopo la scelta le altre NON
+ * sbiadiscono. La veste è in globals.css (.scelta-riga).
+ */
+export function SceltaRiga({ figura, nome, spiega, presa, onClick, errore }: {
+  figura: React.ReactNode
+  nome: string
+  spiega: string
+  presa: boolean
+  onClick: () => void
+  errore?: boolean
+}) {
+  return (
+    <button type="button" onClick={onClick} aria-pressed={presa} className={`scelta-riga${presa ? ' scelta-riga--presa' : errore ? ' scelta-riga--errore' : ''}`}>
+      {figura}
+      <span><b>{nome}</b><small>{spiega}</small></span>
+      <SpuntaRiga />
+    </button>
   )
 }
 

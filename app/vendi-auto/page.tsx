@@ -37,7 +37,8 @@ import { supabase } from '@/lib/supabase'
 import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib/registraOAccedi'
 import { SchedaChi, CampiAccesso } from '../inizia/steps/PassoAccount'
 import { BOZZA_VALUTAZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
-import { CampoModulo, ErrorBadge, InfoBadge, PiedePasso, RuoloButton, SceltaPillola, classeCampo } from '../inizia/steps/PezziFlusso'
+import { CampoModulo, ErrorBadge, InfoBadge, PiedePasso, SceltaPillola, SceltaRiga, classeCampo } from '../inizia/steps/PezziFlusso'
+import { FiguraRisposta } from '../inizia/steps/FigureRisposte'
 import { GuscioFlusso } from '../inizia/steps/GuscioFlusso'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
 import { StepIntestazione } from '../inizia/steps/StepIntestazione'
@@ -431,41 +432,43 @@ export default function VendiAuto() {
         )}
 
         {passo === 'eredi' && (
-          <div className="passo-scelte">
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-              label="No, tutti hanno accettato"
-              sub="Nessuna rinuncia formale"
-              selected={erediRinuncia === 'no'}
-              onClick={() => { setErediRinuncia('no'); setErrore('') }}
-            />
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/></svg>}
-              label="Sì, qualcuno ha rinunciato"
-              sub="Almeno un erede deve aver accettato"
-              selected={erediRinuncia === 'si'}
-              onClick={() => { setErediRinuncia('si'); setErrore('') }}
-            />
+          <>
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="erediAccettano" />}
+                nome="No, tutti hanno accettato"
+                spiega="Nessuna rinuncia formale"
+                presa={erediRinuncia === 'no'}
+                onClick={() => { setErediRinuncia('no'); setErrore('') }}
+              />
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="erediRinuncia" />}
+                nome="Sì, qualcuno ha rinunciato"
+                spiega="Almeno un erede deve aver accettato"
+                presa={erediRinuncia === 'si'}
+                onClick={() => { setErediRinuncia('si'); setErrore('') }}
+              />
+            </div>
             {erediRinuncia === 'si' && (
-              <div className="mt-2"><InfoBadge>Chi ha rinunciato all&apos;eredità <strong>non deve firmare nulla</strong> né consegnare i propri documenti: la pratica la gestisce solo chi ha accettato.</InfoBadge></div>
+              <InfoBadge>Chi ha rinunciato all&apos;eredità <strong>non deve firmare nulla</strong> né consegnare i propri documenti: la pratica la gestisce solo chi ha accettato.</InfoBadge>
             )}
-          </div>
+          </>
         )}
 
         {passo === 'societa-fallita' && (
-          <div className="passo-scelte">
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-              label="No, è attiva"
-              sub="La società è regolarmente operativa"
-              selected={societaFallita === 'no'}
+          <div className="scelte-righe">
+            <SceltaRiga
+              figura={<FiguraRisposta tipo="societaAttiva" />}
+              nome="No, è attiva"
+              spiega="La società è regolarmente operativa"
+              presa={societaFallita === 'no'}
               onClick={() => { setSocietaFallita('no'); setErrore('') }}
             />
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
-              label="Sì, c'è un curatore fallimentare"
-              sub="Servirà l'autorizzazione del Giudice Delegato"
-              selected={societaFallita === 'si'}
+            <SceltaRiga
+              figura={<FiguraRisposta tipo="societaFallita" />}
+              nome="Sì, c'è un curatore fallimentare"
+              spiega="Servirà l'autorizzazione del Giudice Delegato"
+              presa={societaFallita === 'si'}
               onClick={() => { setSocietaFallita('si'); setErrore('') }}
             />
           </div>
@@ -535,32 +538,34 @@ export default function VendiAuto() {
         )}
 
         {passo === 'fermo' && (
-          <div className="passo-scelte">
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-              label="Sì"
-              sub="Ti aiutiamo noi a svincolarlo per la demolizione"
-              selected={fermo === 'si'}
-              onClick={() => { setFermo('si'); setErrore('') }}
-            />
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>}
-              label="No"
-              sub="Nessun fermo presente sul mezzo"
-              selected={fermo === 'no'}
-              onClick={() => { setFermo('no'); setErrore('') }}
-            />
-            <RuoloButton
-              iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
-              label="Non lo so"
-              sub="Verifichiamo noi gratuitamente al PRA"
-              selected={fermo === 'non_so'}
-              onClick={() => { setFermo('non_so'); setErrore('') }}
-            />
+          <>
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="fermoSi" />}
+                nome="Sì"
+                spiega="Ti aiutiamo noi a svincolarlo per la demolizione"
+                presa={fermo === 'si'}
+                onClick={() => { setFermo('si'); setErrore('') }}
+              />
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="fermoNo" />}
+                nome="No"
+                spiega="Nessun fermo presente sul mezzo"
+                presa={fermo === 'no'}
+                onClick={() => { setFermo('no'); setErrore('') }}
+              />
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="nonSo" />}
+                nome="Non lo so"
+                spiega="Verifichiamo noi gratuitamente al PRA"
+                presa={fermo === 'non_so'}
+                onClick={() => { setFermo('non_so'); setErrore('') }}
+              />
+            </div>
             {fermo === 'si' && (
-              <div className="mt-2"><InfoBadge>La demolizione toglie il veicolo dalla circolazione, ma <strong>il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</InfoBadge></div>
+              <InfoBadge>La demolizione toglie il veicolo dalla circolazione, ma <strong>il debito che ha causato il fermo resta</strong>, legato al codice fiscale del proprietario.</InfoBadge>
             )}
-          </div>
+          </>
         )}
 
         {passo === 'account' && (

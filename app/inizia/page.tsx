@@ -13,7 +13,8 @@ import { registraOAccedi, annullaRegistrazione, EmailGiaRegistrata } from '@/lib
 import { SchedaChi, CampiAccesso } from './steps/PassoAccount'
 import { useRouter } from 'next/navigation'
 import { BOZZA_DEMOLIZIONE, cancellaBozza, leggiBozza, salvaBozza } from '@/lib/bozzaModulo'
-import { RuoloButton, InfoBadge, ErrorBadge, PiedePasso, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
+import { SceltaRiga, InfoBadge, ErrorBadge, PiedePasso, CampoModulo, SceltaPillola, classeCampo } from './steps/PezziFlusso'
+import { FiguraRisposta } from './steps/FigureRisposte'
 import { GuscioFlusso } from './steps/GuscioFlusso'
 import { StepIntestazione } from './steps/StepIntestazione'
 import { articolo, articoloDel, articoloSul, pronomeTuo, nomeVeicolo, veicoloHaCambio, isFemminile } from '@/lib/nomiVeicolo'
@@ -1113,22 +1114,22 @@ export default function IniziaPage() {
         {curStep === 'eredi' && (
           <>
             {erroreEredi && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-                label="No, tutti hanno accettato"
-                sub="Nessuna rinuncia formale"
-                selected={dati.erediRinuncia === 'no'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="erediAccettano" />}
+                nome="No, tutti hanno accettato"
+                spiega="Nessuna rinuncia formale"
+                presa={dati.erediRinuncia === 'no'}
                 onClick={() => { update({ erediRinuncia: 'no' }); setErroreEredi(false) }}
-                errorBorder={erroreEredi}
+                errore={erroreEredi}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M8 21H3v-5"/><path d="M3 21l7-7"/></svg>}
-                label="Sì, qualcuno ha rinunciato"
-                sub="Almeno un erede deve aver accettato"
-                selected={dati.erediRinuncia === 'si'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="erediRinuncia" />}
+                nome="Sì, qualcuno ha rinunciato"
+                spiega="Almeno un erede deve aver accettato"
+                presa={dati.erediRinuncia === 'si'}
                 onClick={() => { update({ erediRinuncia: 'si' }); setErroreEredi(false) }}
-                errorBorder={erroreEredi}
+                errore={erroreEredi}
               />
             </div>
 
@@ -1145,22 +1146,22 @@ export default function IniziaPage() {
         {curStep === 'societa-fallita' && (
           <>
             {erroreSocietaFallita && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-                label="No, è attiva"
-                sub="La società è regolarmente operativa"
-                selected={dati.societaFallita === 'no'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="societaAttiva" />}
+                nome="No, è attiva"
+                spiega="La società è regolarmente operativa"
+                presa={dati.societaFallita === 'no'}
                 onClick={() => { update({ societaFallita: 'no' }); setErroreSocietaFallita(false) }}
-                errorBorder={erroreSocietaFallita}
+                errore={erroreSocietaFallita}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
-                label="Sì, c'è un curatore fallimentare"
-                sub="Servirà l'autorizzazione del Giudice Delegato"
-                selected={dati.societaFallita === 'si'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="societaFallita" />}
+                nome="Sì, c'è un curatore fallimentare"
+                spiega="Servirà l'autorizzazione del Giudice Delegato"
+                presa={dati.societaFallita === 'si'}
                 onClick={() => { update({ societaFallita: 'si' }); setErroreSocietaFallita(false) }}
-                errorBorder={erroreSocietaFallita}
+                errore={erroreSocietaFallita}
               />
             </div>
             <PiedePasso>
@@ -1172,30 +1173,30 @@ export default function IniziaPage() {
         {curStep === 'fermo' && (
           <>
             {erroreFermo && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>}
-                label="Sì"
-                sub="Prepareremo noi la dichiarazione da firmare"
-                selected={dati.fermo === 'si'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="fermoSi" />}
+                nome="Sì"
+                spiega="Prepareremo noi la dichiarazione da firmare"
+                presa={dati.fermo === 'si'}
                 onClick={() => { update({ fermo: 'si' }); setErroreFermo(false) }}
-                errorBorder={erroreFermo}
+                errore={erroreFermo}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>}
-                label="No"
-                sub="Nessun fermo presente sul mezzo"
-                selected={dati.fermo === 'no'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="fermoNo" />}
+                nome="No"
+                spiega="Nessun fermo presente sul mezzo"
+                presa={dati.fermo === 'no'}
                 onClick={() => { update({ fermo: 'no' }); setErroreFermo(false) }}
-                errorBorder={erroreFermo}
+                errore={erroreFermo}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
-                label="Non lo so"
-                sub="Verifichiamo noi gratuitamente al PRA"
-                selected={dati.fermo === 'non_so'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="nonSo" />}
+                nome="Non lo so"
+                spiega="Verifichiamo noi gratuitamente al PRA"
+                presa={dati.fermo === 'non_so'}
                 onClick={() => { update({ fermo: 'non_so' }); setErroreFermo(false) }}
-                errorBorder={erroreFermo}
+                errore={erroreFermo}
               />
             </div>
             {/* ⭐ 28/07 sera: SCHEDA BLU come gli altri avvisi informativi (il
@@ -1224,22 +1225,22 @@ export default function IniziaPage() {
         {curStep === 'consegna' && (
           <>
             {erroreConsegna && <ErrorBadge>Seleziona chi consegnerà il mezzo per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>}
-                label="Io stesso"
-                sub="Sarò presente al ritiro"
-                selected={dati.consegna === 'io'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="consegnaIo" />}
+                nome="Io stesso"
+                spiega="Sarò presente al ritiro"
+                presa={dati.consegna === 'io'}
                 onClick={() => { update({ consegna: 'io' }); setErroreConsegna(false); setErroreDelegato({}) }}
-                errorBorder={erroreConsegna}
+                errore={erroreConsegna}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg>}
-                label="Una persona delegata"
-                sub="Ti prepariamo noi la delega da firmare"
-                selected={dati.consegna === 'delegato'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="consegnaDelegato" />}
+                nome="Una persona delegata"
+                spiega="Ti prepariamo noi la delega da firmare"
+                presa={dati.consegna === 'delegato'}
                 onClick={() => { update({ consegna: 'delegato' }); setErroreConsegna(false) }}
-                errorBorder={erroreConsegna}
+                errore={erroreConsegna}
               />
             </div>
 
@@ -1280,30 +1281,30 @@ export default function IniziaPage() {
         {curStep === 'libretto' && (
           <>
             {erroreLibretto && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><path d="m22 27.18l-2.59-2.59L18 26l4 4l8-8l-1.41-1.41zM9 17h7v2H9zm0-5h12v2H9zm0-5h12v2H9z"/><path d="M16 30H6c-1.103 0-2-.897-2-2V4c0-1.103.897-2 2-2h18c1.103 0 2 .897 2 2v15h-2V4H6v24h10z"/></svg>}
-                label="Sì, ho il libretto originale"
-                sub="Documento disponibile ed integro"
-                selected={dati.libretto === 'si'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="libretto" />}
+                nome="Sì, ho il libretto originale"
+                spiega="Documento disponibile ed integro"
+                presa={dati.libretto === 'si'}
                 onClick={() => { update({ libretto: 'si' }); setErroreLibretto(false) }}
-                errorBorder={erroreLibretto}
+                errore={erroreLibretto}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 14v-4c0-3.771 0-5.657 1.172-6.828S7.229 2 11 2h2c3.771 0 5.657 0 6.828 1.172S21 6.229 21 10v4c0 3.771 0 5.657-1.172 6.828S16.771 22 13 22h-2c-3.771 0-5.657 0-6.828-1.172S3 17.771 3 14Z"/><path strokeLinecap="round" strokeLinejoin="round" d="M11.333 10.667c1.055 1.055 2.445 2.127 2.445 2.127l1.904-1.905s-1.072-1.39-2.126-2.445C12.5 7.39 11.11 6.317 11.11 6.317L9.206 8.222s1.072 1.39 2.127 2.445m0 0L8 14m8-3.429l-2.54 2.54M11.43 6L8.89 8.54"/><path strokeLinecap="round" d="M8 18h8"/></svg>}
-                label="Ho la denuncia di smarrimento in originale"
-                sub="Emessa da Carabinieri o Polizia"
-                selected={dati.libretto === 'denuncia'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="denuncia" />}
+                nome="Ho la denuncia di smarrimento in originale"
+                spiega="Emessa da Carabinieri o Polizia"
+                presa={dati.libretto === 'denuncia'}
                 onClick={() => { update({ libretto: 'denuncia' }); setErroreLibretto(false) }}
-                errorBorder={erroreLibretto}
+                errore={erroreLibretto}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="28.5" r="1.5"/><path d="M10 25H8v-4h2a2 2 0 0 0 0-4H8a2 2 0 0 0-2 2v.5H4V19a4.005 4.005 0 0 1 4-4h2a4 4 0 0 1 0 8Z"/><path d="m27.7 9.3l-7-7A.9.9 0 0 0 20 2H10a2.006 2.006 0 0 0-2 2v8h2V4h8v6a2.006 2.006 0 0 0 2 2h6v16H14v2h12a2.006 2.006 0 0 0 2-2V10a.91.91 0 0 0-.3-.7M20 10V4.4l5.6 5.6Z"/></svg>}
-                label="Non ho nessuno dei due al momento"
-                sub="Ti spieghiamo come procedere"
-                selected={dati.libretto === 'no'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="nessunFoglio" />}
+                nome="Non ho nessuno dei due al momento"
+                spiega="Ti spieghiamo come procedere"
+                presa={dati.libretto === 'no'}
                 onClick={() => { update({ libretto: 'no' }); setErroreLibretto(false) }}
-                errorBorder={erroreLibretto}
+                errore={erroreLibretto}
               />
             </div>
             {dati.libretto === 'no' && (
@@ -1339,38 +1340,38 @@ export default function IniziaPage() {
               </div>
             </div>
             {erroreCdc && <ErrorBadge>Seleziona un&apos;opzione per continuare.</ErrorBadge>}
-            <div className="passo-scelte">
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5"><path d="M14 21h2m-2 0a1.5 1.5 0 0 1-1.5-1.5V17H12m2 4h-4m0 0H8m2 0a1.5 1.5 0 0 0 1.5-1.5V17h.5m0 0v4m4-18H8c-2.828 0-4.243 0-5.121.879C2 4.757 2 6.172 2 9v2c0 2.828 0 4.243.879 5.121C3.757 17 5.172 17 8 17h8c2.828 0 4.243 0 5.121-.879C22 15.243 22 13.828 22 11V9c0-2.828 0-4.243-.879-5.121C20.243 3 18.828 3 16 3"/><path d="M12 10.5a2 2 0 1 0 0-4a2 2 0 0 0 0 4m0 0a3 3 0 0 0-3 3m3-3a3 3 0 0 1 3 3"/></svg>}
-                label="Il mio è digitale"
-                sub="Passaggio dopo ottobre 2015: il certificato è negli archivi digitali del PRA e non va consegnato al ritiro"
-                selected={dati.cdc === 'digitale'}
+            <div className="scelte-righe">
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="digitale" />}
+                nome="Il mio è digitale"
+                spiega="Passaggio dopo ottobre 2015: il certificato è negli archivi digitali del PRA e non va consegnato al ritiro"
+                presa={dati.cdc === 'digitale'}
                 onClick={() => { update({ cdc: 'digitale' }); setErroreCdc(false) }}
-                errorBorder={erroreCdc}
+                errore={erroreCdc}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="-4 -2 24 24" fill="currentColor"><path d="M3 0h10a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1zm2 1h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2m0 12h2a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2m0-4h6a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2m0-4h6a1 1 0 0 1 0 2H5a1 1 0 1 1 0-2"/></svg>}
-                label="Sì, ho quello cartaceo"
-                sub="Il foglio con lo stemma ACI in alto: va consegnato al momento del ritiro"
-                selected={dati.cdc === 'cartaceo'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="cartaceo" />}
+                nome="Sì, ho quello cartaceo"
+                spiega="Il foglio con lo stemma ACI in alto: va consegnato al momento del ritiro"
+                presa={dati.cdc === 'cartaceo'}
                 onClick={() => { update({ cdc: 'cartaceo' }); setErroreCdc(false) }}
-                errorBorder={erroreCdc}
+                errore={erroreCdc}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor"><circle cx="9" cy="28.5" r="1.5"/><path d="M10 25H8v-4h2a2 2 0 0 0 0-4H8a2 2 0 0 0-2 2v.5H4V19a4.005 4.005 0 0 1 4-4h2a4 4 0 0 1 0 8Z"/><path d="m27.7 9.3l-7-7A.9.9 0 0 0 20 2H10a2.006 2.006 0 0 0-2 2v8h2V4h8v6a2.006 2.006 0 0 0 2 2h6v16H14v2h12a2.006 2.006 0 0 0 2-2V10a.91.91 0 0 0-.3-.7M20 10V4.4l5.6 5.6Z"/></svg>}
-                label="Ho smarrito il cartaceo, ho la denuncia"
-                sub="La denuncia in originale va consegnata al momento del ritiro"
-                selected={dati.cdc === 'smarrito'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="denuncia" />}
+                nome="Ho smarrito il cartaceo, ho la denuncia"
+                spiega="La denuncia in originale va consegnata al momento del ritiro"
+                presa={dati.cdc === 'smarrito'}
                 onClick={() => { update({ cdc: 'smarrito' }); setErroreCdc(false) }}
-                errorBorder={erroreCdc}
+                errore={erroreCdc}
               />
-              <RuoloButton
-                iconSvg={<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>}
-                label="Non lo trovo o non so cosa sia"
-                sub="Nessun problema: lo verifichiamo noi gratuitamente. Intanto puoi continuare e completare la richiesta"
-                selected={dati.cdc === 'nessuno'}
+              <SceltaRiga
+                figura={<FiguraRisposta tipo="nonSo" />}
+                nome="Non lo trovo o non so cosa sia"
+                spiega="Nessun problema: lo verifichiamo noi gratuitamente. Intanto puoi continuare e completare la richiesta"
+                presa={dati.cdc === 'nessuno'}
                 onClick={() => { update({ cdc: 'nessuno' }); setErroreCdc(false) }}
-                errorBorder={erroreCdc}
+                errore={erroreCdc}
               />
             </div>
             <PiedePasso>

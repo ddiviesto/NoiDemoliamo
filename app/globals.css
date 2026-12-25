@@ -381,6 +381,107 @@ body {
   .piede-passo--lungo::after { opacity: 1; }
 }
 
+/* ============================================================
+   PASSO 1, I MEZZI (⭐ 25/12, mockup "mockup-veicolo" B, Davide)
+   Dieci pillole su due colonne con la figura a due toni (FigureMezzi.tsx).
+   Il campo di "Altro mezzo" resta sempre montato: così anche quando si
+   toglie svanisce in modo morbido, senza scatto.
+   ============================================================ */
+.mezzi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mezzo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 8px 0 9px;
+  background: #fff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 999px;
+  color: #334155;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 27, 51, .04);
+  transition: border-color .15s, background-color .15s, color .15s, box-shadow .15s, transform .1s;
+}
+.mezzo:hover { border-color: #93C5FD; background: #F8FBFF; }
+.mezzo:active { transform: scale(.985); }
+.mezzo--preso, .mezzo--preso:hover { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; box-shadow: 0 0 0 3px rgba(37, 99, 235, .13); }
+.mezzo-spunta { flex: none; position: absolute; top: -5px; right: 10px; width: 16px; height: 16px; border-radius: 999px; background: #2563EB; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .15s; }
+.mezzo--preso .mezzo-spunta { opacity: 1; }
+
+.figura-mezzo { display: block; flex: none; width: 48px; height: 32px; --linea: #1E3A6E; --corpo: #CFE0FC; }
+.figura-mezzo * { fill: none; stroke: var(--linea); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+.figura-mezzo .c { fill: var(--corpo); }
+.figura-mezzo .v { fill: #fff; stroke: none; }
+.figura-mezzo .r { fill: #fff; }
+.figura-mezzo .m { fill: var(--linea); stroke: none; }
+.figura-mezzo .t { stroke-dasharray: 3 4; }
+.mezzo--preso .figura-mezzo { --linea: #1D4ED8; --corpo: #93BBFB; }
+
+/* PASSO 2 e scelte con la spiegazione (SceltaRiga, ⭐ 25/12, mockup
+   "mockup-intestazione" A): una per riga, tutte alte uguali */
+.scelte-righe { display: grid; grid-auto-rows: 1fr; gap: 8px; }
+.scelta-riga {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 66px;
+  padding: 7px 14px 7px 12px;
+  background: #fff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 20px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 27, 51, .04);
+  transition: border-color .15s, background-color .15s, box-shadow .15s, transform .1s;
+}
+.scelta-riga b { display: block; font-size: 14px; line-height: 18px; font-weight: 600; color: #334155; transition: color .15s; }
+.scelta-riga small { display: block; margin-top: 1px; font-size: 13px; line-height: 17px; color: #55637A; }
+/* la riga della cifra (PassoPrezzo): si scrive dentro, su una linea blu */
+.riga-cifra { display: flex; align-items: baseline; gap: 8px; width: 200px; max-width: 100%; margin-top: 2px; border-bottom: 2px solid #93A9D1; font-size: 16px; font-weight: 700; color: #55637A; }
+.riga-cifra input { flex: 1; min-width: 0; padding: 0; border: 0; outline: 0; background: none; font-size: 18px; line-height: 24px; font-weight: 700; color: #0F172A; }
+.riga-cifra input::placeholder { font-size: 14px; font-weight: 500; color: #6B7A92; }
+.scelta-riga--presa .riga-cifra { border-color: #2563EB; }
+.scelta-riga:hover { border-color: #93C5FD; background: #F8FBFF; }
+.scelta-riga:active { transform: scale(.99); }
+.scelta-riga--errore { border-color: #FCA5A5; }
+.scelta-riga--presa, .scelta-riga--presa:hover { border-color: #2563EB; background: #EFF6FF; box-shadow: 0 0 0 3px rgba(37, 99, 235, .13); }
+.scelta-riga--presa b { color: #1D4ED8; }
+.scelta-riga--presa small { color: #1E4E8C; }
+.scelta-riga--presa .mezzo-spunta { opacity: 1; }
+.scelta-riga--presa .figura-mezzo { --linea: #1D4ED8; --corpo: #93BBFB; }
+@media (min-width: 640px) {
+  .scelte-righe { gap: 10px; }
+  .scelta-riga { gap: 16px; min-height: 62px; padding: 5px 22px; border-radius: 999px; }
+  .scelta-riga b { font-size: 15px; line-height: 20px; }
+  .scelta-riga small { font-size: 13.5px; line-height: 18px; }
+}
+
+.mezzo-scritto { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .26s ease, opacity .2s ease, visibility 0s linear .26s; }
+.mezzo-scritto--aperto { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows .26s ease, opacity .26s ease, visibility 0s; }
+/* i 4px intorno lasciano spazio all'alone del campo, che qui verrebbe tagliato */
+.mezzo-scritto > div { min-height: 0; overflow: hidden; margin: 0 -4px; padding: 0 4px; }
+.mezzo-scritto .campo-etichetta { margin-top: 18px; }
+.mezzo-scritto .campo-pillola { margin-bottom: 4px; scroll-margin-bottom: 110px; }
+@media (max-width: 374px) {
+  .mezzo { gap: 6px; padding: 0 6px 0 8px; font-size: 13px; }
+  .mezzo .figura-mezzo { width: 40px; }
+  .mezzo .figura-mezzo * { vector-effect: non-scaling-stroke; }
+}
+@media (min-width: 640px) {
+  .mezzi { gap: 10px; }
+  .mezzo { height: 52px; gap: 14px; padding: 0 20px; font-size: 15px; }
+  .mezzo-spunta { position: static; margin-left: auto; width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mezzo-scritto, .mezzo-scritto--aperto { transition: none; }
+}
+
 /* LA SCELTA A PILLOLA */
 .scelta-pillola {
   display: flex;
@@ -748,17 +849,6 @@ body {
 .schede-sfumano { animation: schede-sfumano .22s ease; }
 .schede-sfumano > div { min-height: 210px; }
 
-
-/* ⭐ 07/11 (mockup B1 + B, Davide): LE CASELLE A SCELTA dei flussi (RuoloButton)
-   al passaggio del mouse. Prima della scelta: fondo azzurro della selezione e
-   bordo celeste pieno. Dopo una scelta: le altre si affievoliscono e al
-   passaggio tornano piene col solo bordo celeste (l'azzurro di fondo resta
-   uno solo, quello della scelta). I bordi sono in linea nel componente,
-   quindi qui servono gli !important. */
-.scelta { transition: background-color .15s, border-color .15s, opacity .15s, transform .1s; }
-.scelta:not(.scelta--presa):hover { background: #EFF6FF !important; border-color: #93C5FD !important; }
-:has(> .scelta--presa) > .scelta:not(.scelta--presa) { opacity: .7; }
-:has(> .scelta--presa) > .scelta:not(.scelta--presa):hover { opacity: 1; background: #fff !important; border-color: #93C5FD !important; }
 
 
 /* ⭐ 07/11: la nuvoletta "Installa l'app" della home sta di fianco al bottone;
