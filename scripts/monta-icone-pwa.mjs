@@ -28,6 +28,7 @@ const linguetta = (S) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" wi
 </svg>`)
 await sharp(linguetta(64)).png().toFile('app/icon.png')
 await sharp(linguetta(32)).png().toFile('public/icone/linguetta-32.png')
+await import('./monta-favicon.mjs')   // app/favicon.ico, dalla stessa foglia
 
 // 2 · il manifesto: l'icona intera (dalla copia a 1024 già montata)
 await sharp('public/icona-blu.png').resize(192, 192, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-192.png')
