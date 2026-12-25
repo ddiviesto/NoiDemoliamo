@@ -17,10 +17,10 @@
 </style>
 </head>
 <body>
-<div class="nota"><b>L&rsquo;ICONA A3 COL CARATTERE VERO</b> &middot; fondo lilla con gli aloni della home, &ldquo;Noi&rdquo; leggero al centro, &ldquo;Demoliamo&rdquo; pieno sotto, fogliolina sulla i con le proporzioni della barra. Disegnata qui con le lettere Outfit vere: i bottoni la scaricano gi&agrave; pronta.</div>
+<div class="nota"><b>L&rsquo;ICONA A3 COL CARATTERE VERO</b> &middot; fondo blu del sito, &ldquo;Noi&rdquo; leggero al centro, &ldquo;Demoliamo&rdquo; pieno sotto, fogliolina sulla i con le proporzioni della barra. Disegnata qui con le lettere Outfit vere: i bottoni la scaricano gi&agrave; pronta.</div>
 <div class="fila" id="fila"></div>
 <div>
-  <button class="btn" onclick="scarica(1024,'icona-app.png')">Scarica 1024</button>
+  <button class="btn" onclick="scarica(1024,'icona-blu.png')">Scarica 1024</button>
   <button class="btn" onclick="scarica(512,'icon.png')">512</button>
   <button class="btn" onclick="scarica(180,'apple-icon.png')">180</button>
   <button class="btn" onclick="scarica(32,'icona-32.png')">32</button>
@@ -53,17 +53,10 @@
     const r = S * 0.22
     ctx.beginPath(); ctx.roundRect(0, 0, S, S, r); ctx.clip()
 
-    // il fondo lilla con gli aloni della home
-    ctx.fillStyle = '#F5F3FE'; ctx.fillRect(0, 0, S, S)
-    const alone = (cx, cy, rx, ry, col) => {
-      ctx.save(); ctx.translate(cx, cy); ctx.scale(rx, ry)
-      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1)
-      g.addColorStop(0, col); g.addColorStop(0.7, col.replace(')', ',0)').replace('rgb', 'rgba'))
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 1, 0, Math.PI * 2); ctx.fill(); ctx.restore()
-    }
-    alone(S * 0.15, S * 0.05, S * 0.60, S * 0.45, 'rgb(228,236,255)')
-    alone(S * 0.90, S * 0.30, S * 0.55, S * 0.50, 'rgb(233,227,255)')
-    alone(S * 0.30, S * 1.00, S * 0.60, S * 0.55, 'rgb(222,214,251)')
+    // il fondo: il blu del sito (25/12, Davide), dall'alto in basso
+    const blu = ctx.createLinearGradient(0, 0, 0, S)
+    blu.addColorStop(0, '#2563eb'); blu.addColorStop(1, '#1d4ed8')
+    ctx.fillStyle = blu; ctx.fillRect(0, 0, S, S)
 
     // la scritta su due righe, centrata
     const em = S * 0.158
@@ -72,9 +65,9 @@
     const yTop = (S - altezzaBlocco) / 2
     ctx.textBaseline = 'alphabetic'
 
-    // "Noi": 500, grigio-blu
+    // "Noi": 500, azzurro chiaro (come il marchio sulle testate blu)
     ctx.font = `500 ${em}px Outfit`
-    ctx.fillStyle = '#46536B'
+    ctx.fillStyle = '#BFD3F5'
     const wNoi = larghezza(ctx, 'Noi', em)
     const xNoi = (S - wNoi) / 2
     const yNoi = yTop + em * 0.80
@@ -84,13 +77,13 @@
     const wI = ctx.measureText('i').width
     const xI = xNoi + wNo
 
-    // "Demoliamo": 800, blu scuro
+    // "Demoliamo": 800, bianco
     ctx.font = `800 ${em}px Outfit`
-    ctx.fillStyle = '#0F1B33'
+    ctx.fillStyle = '#fff'
     const wDem = larghezza(ctx, 'Demoliamo', em)
     scrivi(ctx, 'Demoliamo', (S - wDem) / 2, yNoi + interlinea, em)
 
-    // la fogliolina al posto del puntino: piena bianca sotto, contorno verde sopra
+    // la fogliolina al posto del puntino: piena azzurra sotto, contorno verde sopra
     const lato = em * FOGLIA.larga
     const cx = xI + wI / 2 + em * FOGLIA.lato
     const top = (yNoi - em * 0.80) + em * FOGLIA.alto   // yTop della riga + alto
@@ -98,7 +91,7 @@
     ctx.translate(cx - lato / 2, top)
     ctx.scale(lato / 960, lato / 960)
     ctx.translate(0, 960)
-    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(P))
+    ctx.fillStyle = '#BFD3F5'; ctx.fill(new Path2D(P))
     ctx.fillStyle = '#16A34A'; ctx.fill(new Path2D(C))
     ctx.restore()
   }
@@ -124,23 +117,23 @@
 </html>
 <script>
   // Solo lo STRATO delle lettere e della foglia su fondo trasparente: lo
-  // script di montaggio (sharp) ci mette sotto il lilla con gli aloni e gli
+  // script di montaggio (sharp) ci mette sotto il blu del sito e gli
   // angoli tondi, e ricava le misure piccole dal 1024.
   window.stratoBase64 = (S) => {
     const c = document.createElement('canvas'); c.width = S; c.height = S
     const ctx = c.getContext('2d')
     const em = S * 0.158, interlinea = em * 0.98, yTop = (S - interlinea * 2) / 2
     ctx.textBaseline = 'alphabetic'
-    ctx.font = `500 ${em}px Outfit`; ctx.fillStyle = '#46536B'
+    ctx.font = `500 ${em}px Outfit`; ctx.fillStyle = '#BFD3F5'
     const wNoi = larghezza(ctx, 'Noi', em), xNoi = (S - wNoi) / 2, yNoi = yTop + em * 0.80
     scrivi(ctx, 'Noi', xNoi, yNoi, em)
     const wNo = larghezza(ctx, 'No', em) + TRACKING * em, wI = ctx.measureText('i').width, xI = xNoi + wNo
-    ctx.font = `800 ${em}px Outfit`; ctx.fillStyle = '#0F1B33'
+    ctx.font = `800 ${em}px Outfit`; ctx.fillStyle = '#fff'
     const wDem = larghezza(ctx, 'Demoliamo', em)
     scrivi(ctx, 'Demoliamo', (S - wDem) / 2, yNoi + interlinea, em)
     const lato = em * FOGLIA.larga, cx = xI + wI / 2 + em * FOGLIA.lato, top = yTop + em * FOGLIA.alto
     ctx.save(); ctx.translate(cx - lato / 2, top); ctx.scale(lato / 960, lato / 960); ctx.translate(0, 960)
-    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(P)); ctx.fillStyle = '#16A34A'; ctx.fill(new Path2D(C)); ctx.restore()
+    ctx.fillStyle = '#BFD3F5'; ctx.fill(new Path2D(P)); ctx.fillStyle = '#16A34A'; ctx.fill(new Path2D(C)); ctx.restore()
     return c.toDataURL('image/png').split(',')[1]
   }
 </script>

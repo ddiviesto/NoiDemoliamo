@@ -437,7 +437,7 @@ export default function PannelloImpostazioni({ aperto, onChiudi, nome, cognome, 
             <div className="relative">
               <Voce
                 onClick={async () => { if (await installa() === 'foglio') setFoglioInstalla(true) }}
-                tile={<Tile bg="#F5F3FE"><img src="/icona-app.png" alt="" width={24} height={24} style={{ borderRadius: 6 }} /></Tile>}
+                tile={<Tile bg="#EFF6FF"><img src="/icona-blu.png" alt="" width={24} height={24} style={{ borderRadius: 6 }} /></Tile>}
                 label="Installa l'app sul telefono"
               />
               {/* su PC le istruzioni sono la nuvoletta sotto la voce (08/10, mockup A) */}

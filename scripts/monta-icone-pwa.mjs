@@ -1,16 +1,17 @@
 // ============================================================
 // LE ICONE PER LINGUETTA E INSTALLAZIONE (05/10, mockup "installa" C)
 //   app/icon.png (64)            → la LINGUETTA del browser: solo la fogliolina
-//                                  sul quadratino lilla (a 16px la scritta
+//                                  senza quadratino (a 16px la scritta
 //                                  non si legge, la foglia sì)
 //   public/icone/icona-192.png · icona-512.png → il manifesto (icona intera)
-//   public/icone/icona-maskable-512.png → Android "maskable": lilla a tutto
+//   public/icone/icona-maskable-512.png → Android "maskable": blu a tutto
 //                                  quadrato (niente angoli trasparenti) e
 //                                  scritta ridotta nella zona sicura
 // Uso: node scripts/monta-icone-pwa.mjs <strato-1024.png>
 // (lo strato delle lettere viene da docs/mockup/icona-a3.html)
 // ============================================================
 import sharp from 'sharp'
+import { fondoIcona } from './fondo-icona.mjs'
 import { mkdirSync } from 'node:fs'
 
 const strato = process.argv[2]
@@ -29,20 +30,12 @@ await sharp(linguetta(64)).png().toFile('app/icon.png')
 await sharp(linguetta(32)).png().toFile('public/icone/linguetta-32.png')
 
 // 2 · il manifesto: l'icona intera (dalla copia a 1024 già montata)
-await sharp('public/icona-app.png').resize(192, 192, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-192.png')
-await sharp('public/icona-app.png').resize(512, 512, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-512.png')
+await sharp('public/icona-blu.png').resize(192, 192, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-192.png')
+await sharp('public/icona-blu.png').resize(512, 512, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-512.png')
 
-// 3 · maskable: fondo lilla a tutto quadrato + scritta all'80% (zona sicura)
+// 3 · maskable: fondo blu a tutto quadrato + scritta all'80% (zona sicura)
 const S = 1024
-const fondo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}">
-  <defs>
-    <radialGradient id="a" cx="15%" cy="5%" r="60%"><stop offset="0" stop-color="#E4ECFF"/><stop offset="0.7" stop-color="#E4ECFF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="b" cx="90%" cy="30%" r="55%"><stop offset="0" stop-color="#E9E3FF"/><stop offset="0.7" stop-color="#E9E3FF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="c" cx="30%" cy="100%" r="60%"><stop offset="0" stop-color="#DED6FB"/><stop offset="0.72" stop-color="#DED6FB" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="${S}" height="${S}" fill="#F5F3FE"/>
-  <rect width="${S}" height="${S}" fill="url(#a)"/><rect width="${S}" height="${S}" fill="url(#b)"/><rect width="${S}" height="${S}" fill="url(#c)"/>
-</svg>`)
+const fondo = fondoIcona(S)
 const lettere = await sharp(strato).resize(Math.round(S * 0.8), Math.round(S * 0.8), { kernel: 'lanczos3' }).png().toBuffer()
 const maskable = await sharp(fondo).composite([{ input: lettere, gravity: 'centre' }]).png().toBuffer()
 await sharp(maskable).resize(512, 512, { kernel: 'lanczos3' }).png().toFile('public/icone/icona-maskable-512.png')

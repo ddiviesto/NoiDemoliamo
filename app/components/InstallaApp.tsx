@@ -198,19 +198,21 @@ const SCARICA = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stro
 
 /** Il telefonino con l'icona di NoiDemoliamo già nella home (disegno puro,
  *  niente immagine): grande nella sezione della home, piccolo nella striscia
- *  dell'accesso. `larghezza` 150 = la misura della home. */
+ *  dell'accesso. `larghezza` 150 = la misura della home.
+ *  ⚠️ I nomi sotto le icone sono a 7px apposta: è un disegno in miniatura, non
+ *  testo da leggere. A 11px (25/12) spingevano le icone fuori dal telefono. */
 function Telefonino({ larghezza = 150 }: { larghezza?: number }) {
   const k = larghezza / 150
   const ico = Math.round(32 * k)
   return (
-    <div className="flex-shrink-0" aria-hidden="true" style={{ width: larghezza, height: larghezza * 2, borderRadius: 26 * k, border: `${Math.max(2, 7 * k)}px solid #0F172A`, background: 'linear-gradient(160deg,#1e293b,#0f172a)', padding: `${26 * k}px ${12 * k}px`, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${10 * k}px ${8 * k}px`, alignContent: 'start' }}>
+    <div className="flex-shrink-0" aria-hidden="true" style={{ width: larghezza, height: larghezza * 2, borderRadius: 26 * k, border: `${Math.max(2, 7 * k)}px solid #0F172A`, background: 'linear-gradient(160deg,#1e293b,#0f172a)', padding: `${26 * k}px ${12 * k}px`, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: `${10 * k}px ${8 * k}px`, alignContent: 'start' }}>
       {[0, 1, 2, 3, 4, 5].map(i => (
         <div key={i}>
           {i === 2
             /* eslint-disable-next-line @next/next/no-img-element */
-            ? <img src="/icona-app.png" alt="" width={ico} height={ico} style={{ display: 'block', margin: '0 auto', borderRadius: 9 * k }} />
+            ? <img src="/icona-blu.png" alt="" width={ico} height={ico} style={{ display: 'block', margin: '0 auto', borderRadius: 9 * k }} />
             : <span style={{ display: 'block', width: ico, height: ico, borderRadius: 9 * k, background: '#94A3B8', opacity: 0.45, margin: '0 auto' }} />}
-          {k >= 0.8 && <span style={{ display: 'block', textAlign: 'center', fontSize: 11, color: '#E2E8F0', marginTop: 3 }}>{i === 2 ? 'NoiDemoliamo' : ['Messaggi', 'Foto', '', 'Mappe', 'Meteo', 'Note'][i]}</span>}
+          {k >= 0.8 && <span style={{ display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', fontSize: 7, color: '#E2E8F0', marginTop: 3 }}>{i === 2 ? 'NoiDemoliamo' : ['Messaggi', 'Foto', '', 'Mappe', 'Meteo', 'Note'][i]}</span>}
         </div>
       ))}
     </div>
