@@ -15,6 +15,7 @@
 // parola in sfumatura lo mette TitoloPasso.
 // ============================================================
 
+import { useEffect } from 'react'
 import { TitoloPasso } from './PezziFlusso'
 import Link from 'next/link'
 import Marchio from '../../components/Marchio'
@@ -36,6 +37,15 @@ export function GuscioFlusso({ servizio, mezzo, passo, totale, titoloBanner, tit
   children: React.ReactNode
 }) {
   const pct = Math.round((passo / totale) * 100)
+
+  // iPhone: mentre si tira giù la pagina oltre la cima lo scorrimento è sotto
+  // zero, e lo spazio che si apre sopra la testata diventa blu (globals.css)
+  useEffect(() => {
+    const radice = document.documentElement
+    const segna = () => radice.classList.toggle('modulo-tirato', window.scrollY < 0)
+    window.addEventListener('scroll', segna, { passive: true })
+    return () => { window.removeEventListener('scroll', segna); radice.classList.remove('modulo-tirato') }
+  }, [])
 
   // "A che punto sei": il passo attuale e i tre successivi, poi quanti ne restano
   const daMostrare = passiEtichette?.slice(passo - 1, passo + 3) ?? []

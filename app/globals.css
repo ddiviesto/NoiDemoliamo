@@ -402,11 +402,13 @@ body {
    - su PC la cima del titolo sta alla stessa altezza del primo campo.
    ============================================================ */
 .flusso-modulo { min-height: 100vh; min-height: 100dvh; overflow-x: clip; }
-/* ⭐ 25/12 (Davide, iPhone): sul telefono il modulo non ha l'effetto elastico.
-   Tirando giù col dito la testata blu si staccava dalla zona dell'orario e
-   in mezzo si vedeva il fondo chiaro. */
+/* ⭐ 25/12 (Davide, iPhone): tirando giù col dito, sopra la testata blu si
+   apriva uno spazio chiaro. Mentre si tira (classe messa da GuscioFlusso) lo
+   sfondo dietro la pagina è il blu della testata.
+   ⚠️ L'effetto elastico NON si spegne: provato e bocciato, la pagina si
+   bloccava di colpo. */
 @media (max-width: 639.98px) {
-  html:has(main.flusso-modulo) { overscroll-behavior-y: none; }
+  html.modulo-tirato:has(main.flusso-modulo) { background: #1d4ed8; }
 }
 .flusso-destra, .passo-campi { display: flex; flex-direction: column; gap: 18px; }
 .flusso-destra > :has(> .piede-passo) { flex: 1; }
